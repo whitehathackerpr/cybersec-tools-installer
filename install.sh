@@ -166,7 +166,7 @@ fi
 # Exploit-DB
 if [ ! -d "/opt/exploitdb" ]; then
   echo "[+] Cloning Exploit-DB..."
-  sudo git clone https://github.com/offensive-security/exploitdb.git /opt/exploitdb
+  sudo git clone https://gitlab.com/exploit-database/exploitdb.git /opt/exploitdb
   sudo ln -sf /opt/exploitdb/searchsploit /usr/local/bin/searchsploit
   echo "[+] Exploit-DB installed."
 else
