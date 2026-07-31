@@ -31,10 +31,41 @@ cargo run -p cybersec -- workflow run --id recon-basic
 | `url-triage` | URLx + headers |
 | `secrets-scan-repo` | Secrets scanner |
 | `jwt-audit` | JWT inspect |
-| `web-enum` | httpx → nuclei (`install --profile web`) |
+| `web-audit` | First-party web assessment (scope → recon → headers/tls/urlx → webscan → authprobe) |
+| `web-deep-enum` | Catalog chain: scope → httpx → ffuf → nuclei → nikto (`install --profile web`) |
+| `web-full` | First-party audit then catalog deep enum (`continue_on_error` if catalog missing) |
+| `offensive-web` | **AUTHORIZED ONLY** — scope → webscan → httpx → nuclei → sqlmap (`--i-am-authorized` required) |
+| `offensive-creds` | **AUTHORIZED ONLY** — scope → Hydra (operator supplies wordlists) |
+| `offensive-msf-help` | **AUTHORIZED ONLY** — msfconsole version smoke (no auto-exploit) |
+| `web-enum` | Scope + httpx → nuclei (`install --profile web`) |
 | `ssl-audit` | testssl against host:port |
 | `hash-crack-assist` | cybersec-hashident |
 | `docker-nmap` | nmap via Docker/Podman |
+
+## Web assessment examples
+
+```bash
+# First-party only (authorized)
+cybersec install --profile daily
+cybersec workflow run web-audit --var target=https://example.com --dry-run
+
+# Catalog deep enum (install scanners first)
+cybersec install --profile web
+cybersec workflow run web-deep-enum --var target=https://example.com --dry-run
+
+# Combined
+cybersec workflow run web-full --var target=https://example.com --dry-run
+```
+
+**sqlmap** and other offensive catalog tools: install `--profile offensive`, then launch with acknowledgment:
+
+```bash
+cybersec install --profile offensive
+cybersec launch cybersec-sqli --i-am-authorized -- -u 'https://authorized.example/?id=1' --batch --level=1 --risk=1
+cybersec workflow run offensive-web --i-am-authorized --var target=https://authorized.example
+```
+
+Unauthorized use is illegal. See [responsible-use.md](responsible-use.md).
 
 ## Features
 

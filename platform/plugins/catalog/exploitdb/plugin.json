@@ -20,7 +20,9 @@
   "category": "exploitation",
   "tags": [
     "exploitation",
-    "git"
+    "git",
+    "offensive",
+    "authorized-only"
   ],
   "install": {
     "method": "git",

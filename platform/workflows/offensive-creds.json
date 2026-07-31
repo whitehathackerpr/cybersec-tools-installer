@@ -1,0 +1,52 @@
+{
+  "id": "offensive-creds",
+  "name": "Offensive credential check (authorized)",
+  "description": "AUTHORIZED ONLY — scope then Hydra. Bring your own user/pass lists. Do not use against systems without permission.",
+  "version": "1.2.0",
+  "variables": {
+    "target": "127.0.0.1",
+    "service": "ssh",
+    "userlist": "users.txt",
+    "passlist": "pass.txt",
+    "scope_file": "platform/plugins/first-party/cybersec-scope/scope.example.json"
+  },
+  "steps": [
+    {
+      "id": "scope",
+      "name": "Confirm target in scope",
+      "plugin": "cybersec-scope",
+      "command": ["--scope", "{{scope_file}}", "{{target}}", "--json"],
+      "depends_on": [],
+      "condition": "always",
+      "capture_as": "scope_json",
+      "continue_on_error": true,
+      "timeout_secs": 30
+    },
+    {
+      "id": "warn",
+      "name": "Legal reminder",
+      "command": ["python", "-c", "print('AUTHORIZED USE ONLY — credential attacks without permission are illegal')"],
+      "depends_on": ["scope"],
+      "condition": "always",
+      "timeout_secs": 10
+    },
+    {
+      "id": "hydra",
+      "name": "Hydra (operator wordlists)",
+      "plugin": "hydra",
+      "command": ["-L", "{{userlist}}", "-P", "{{passlist}}", "{{target}}", "{{service}}"],
+      "depends_on": ["warn"],
+      "capture_as": "hydra_out",
+      "continue_on_error": true,
+      "timeout_secs": 600
+    },
+    {
+      "id": "done",
+      "name": "Complete",
+      "command": ["python", "-c", "print('offensive-creds-complete')"],
+      "depends_on": ["hydra"],
+      "condition": "always",
+      "timeout_secs": 10
+    }
+  ]
+}
