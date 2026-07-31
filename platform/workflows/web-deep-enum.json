@@ -1,0 +1,72 @@
+{
+  "id": "web-deep-enum",
+  "name": "Web deep enumeration (catalog)",
+  "description": "Scope then httpx → ffuf → nuclei → nikto. Requires: cybersec install --profile web",
+  "version": "1.2.0",
+  "variables": {
+    "target": "https://example.com",
+    "scope_file": "platform/plugins/first-party/cybersec-scope/scope.example.json",
+    "wordlist": "platform/workflows/wordlists/web-mini.txt"
+  },
+  "steps": [
+    {
+      "id": "scope",
+      "name": "Confirm target in scope",
+      "plugin": "cybersec-scope",
+      "command": ["--scope", "{{scope_file}}", "{{target}}", "--json"],
+      "depends_on": [],
+      "condition": "always",
+      "capture_as": "scope_json",
+      "continue_on_error": true,
+      "timeout_secs": 30
+    },
+    {
+      "id": "httpx",
+      "name": "HTTP probe",
+      "plugin": "httpx",
+      "command": ["-u", "{{target}}", "-silent", "-status-code", "-tech-detect"],
+      "depends_on": [],
+      "capture_as": "httpx_out",
+      "continue_on_error": true,
+      "timeout_secs": 120
+    },
+    {
+      "id": "ffuf",
+      "name": "Content discovery",
+      "plugin": "ffuf",
+      "command": ["-u", "{{target}}/FUZZ", "-w", "{{wordlist}}", "-mc", "200,204,301,302,401,403", "-t", "20"],
+      "depends_on": ["httpx"],
+      "capture_as": "ffuf_out",
+      "continue_on_error": true,
+      "timeout_secs": 300
+    },
+    {
+      "id": "nuclei",
+      "name": "Nuclei templates",
+      "plugin": "nuclei",
+      "command": ["-u", "{{target}}", "-severity", "medium,high,critical", "-silent"],
+      "depends_on": ["ffuf"],
+      "capture_as": "nuclei_out",
+      "continue_on_error": true,
+      "timeout_secs": 600
+    },
+    {
+      "id": "nikto",
+      "name": "Nikto scan",
+      "plugin": "nikto",
+      "command": ["-h", "{{target}}", "-ask", "no"],
+      "depends_on": ["nuclei"],
+      "capture_as": "nikto_out",
+      "continue_on_error": true,
+      "timeout_secs": 600
+    },
+    {
+      "id": "done",
+      "name": "Complete",
+      "command": ["python", "-c", "print('web-deep-enum-complete')"],
+      "depends_on": ["nikto"],
+      "condition": "always",
+      "timeout_secs": 10
+    }
+  ]
+}

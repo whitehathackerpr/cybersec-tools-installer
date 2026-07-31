@@ -1,4 +1,4 @@
-# CyberSec OS — one-command bootstrap installer (Windows PowerShell)
+# CyberSec OS - one-command bootstrap installer (Windows PowerShell)
 #
 # Remote:
 #   irm https://raw.githubusercontent.com/whitehathackerpr/cybersec-tools-installer/main/scripts/install-cybersec.ps1 | iex
@@ -127,7 +127,7 @@ function Sync-Plugins([string]$src) {
     $dest = Join-Path (Get-DataDir) "plugins"
     New-Item -ItemType Directory -Path (Join-Path $dest "catalog") -Force | Out-Null
     New-Item -ItemType Directory -Path (Join-Path $dest "first-party") -Force | Out-Null
-    Write-Info "Syncing plugin catalog → $dest"
+    Write-Info "Syncing plugin catalog -> $dest"
     Copy-Item -Path (Join-Path $src "platform\plugins\catalog\*") -Destination (Join-Path $dest "catalog") -Recurse -Force
     Copy-Item -Path (Join-Path $src "platform\plugins\first-party\*") -Destination (Join-Path $dest "first-party") -Recurse -Force
     Write-Ok "Plugins synced"
@@ -192,7 +192,7 @@ Write-Info "Running doctor..."
 $cybersec = Join-Path $BinDir "cybersec.exe"
 & $cybersec doctor
 if ($LASTEXITCODE -ne 0) {
-    Write-Warn "doctor reported issues — open a new terminal and run: cybersec doctor"
+    Write-Warn "doctor reported issues - open a new terminal and run: cybersec doctor"
 }
 
 Write-Host ""
@@ -200,6 +200,10 @@ Write-Host "CyberSec OS is ready." -ForegroundColor Green
 Write-Host "  Binary:  $BinDir\cybersec.exe"
 Write-Host "  Source:  $src"
 Write-Host "  Data:    $(Get-DataDir)"
+Write-Host ""
+Write-Host "AUTHORIZED USE ONLY — unauthorized hacking is illegal." -ForegroundColor Yellow
+Write-Host "Offensive tools require: cybersec launch <tool> --i-am-authorized"
+Write-Host "See platform/docs/responsible-use.md"
 Write-Host ""
 Write-Host "Open a new terminal, then try:"
 Write-Host "  cybersec doctor"

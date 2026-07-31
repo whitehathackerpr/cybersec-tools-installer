@@ -9,6 +9,11 @@ Root `custom_tools/` contains **compatibility shims** only — do not add new lo
 | Tool | Purpose | JSON | Findings |
 |------|---------|------|----------|
 | `cybersec-recon` | DNS (A/AAAA/MX/NS/TXT/CNAME/SOA), ports, HTTP, TLS (verify default), RDAP | yes | security headers |
+| `cybersec-webscan` | Modular authorized web assessment: CORS, open redirect, methods, surface, tech, sensitive paths | yes | yes |
+| `cybersec-authprobe` | Auth surface discovery (login forms, WWW-Authenticate, common auth paths) — non-brute | yes | yes |
+| `cybersec-msf` | Consent-gated Metasploit pass-through (no bundled payloads) | yes | — |
+| `cybersec-bruteforce` | Consent-gated Hydra pass-through (operator wordlists) | yes | — |
+| `cybersec-sqli` | Consent-gated sqlmap pass-through | yes | — |
 | `cybersec-hashident` | Ranked hash/token ID + hashcat/john fields | yes | — |
 | `cybersec-encoder` | Chain encode/decode, binary I/O, detect | yes | — |
 | `cybersec-subnet` | CIDR calc/expand/split/summarize/discover | yes | — |
@@ -43,11 +48,17 @@ Root `custom_tools/` contains **compatibility shims** only — do not add new lo
 }
 ```
 
-Exit codes: `0` ok, `1` soft fail / out of scope, `2` usage/error.
+Exit codes: `0` ok, `1` soft fail / out of scope, `2` usage/error (including missing `--i-am-authorized` on active scanners).
 
 ## Ethics
 
-Use recon, headers, urlx, tls, and discovery **only** on systems you are authorized to test. Prefer `--i-am-authorized` and `cybersec-scope` with a signed allowlist before workflows that touch the network.
+Use recon, webscan, authprobe, headers, urlx, tls, and discovery **only** on systems you are authorized to test.
+
+- Prefer `cybersec-scope` with an allowlist before network workflows.
+- `cybersec-webscan` and `cybersec-authprobe` **require** `--i-am-authorized` (hard fail without it).
+- `cybersec-msf`, `cybersec-bruteforce`, and `cybersec-sqli` **require** `--i-am-authorized` and only forward to installed catalog binaries.
+- These tools find misconfigurations / launch third-party scanners; CyberSec OS does **not** embed custom malware or shell droppers.
+- Full policy: [responsible-use.md](responsible-use.md).
 
 ## Examples
 
@@ -56,6 +67,8 @@ python platform/plugins/first-party/cybersec-hashident/cybersec_hashident.py 5f4
 python platform/plugins/first-party/cybersec-encoder/cybersec_encoder.py -e base64,url 'hello' --json
 python platform/plugins/first-party/cybersec-jwt/cybersec_jwt.py "$TOKEN" --json
 python platform/plugins/first-party/cybersec-scope/cybersec_scope.py --scope scope.json app.example.com --json
+python platform/plugins/first-party/cybersec-webscan/cybersec_webscan.py https://example.com --i-am-authorized --only cors,tech --json
+python platform/plugins/first-party/cybersec-authprobe/cybersec_authprobe.py https://example.com --i-am-authorized --json
 ```
 
 ## Tests

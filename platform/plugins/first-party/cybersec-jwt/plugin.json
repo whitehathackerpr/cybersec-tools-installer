@@ -3,7 +3,7 @@
   "name": "cybersec-jwt",
   "version": "1.1.0",
   "author": "CyberSec OS",
-  "description": "JWT decode/inspect — alg=none, kid quirks, expiry, privileged roles",
+  "description": "JWT decode/inspect \u2014 alg=none, kid quirks, expiry, privileged roles",
   "homepage": null,
   "icon": null,
   "license": "MIT",
@@ -58,7 +58,7 @@
   },
   "docker": null,
   "ai": {
-    "summary": "JWT decode/inspect — alg=none, kid quirks, expiry, privileged roles",
+    "summary": "JWT decode/inspect \u2014 alg=none, kid quirks, expiry, privileged roles",
     "capabilities": [
       "jwt-decode",
       "jwt-audit",

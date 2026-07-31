@@ -2,7 +2,22 @@
 
 from __future__ import annotations
 
-from . import encoder, hashident, headers, jwt_tool, passcheck, recon, scope, secrets, subnet, tls_tool, urlx
+from . import (
+    authprobe,
+    encoder,
+    hashident,
+    headers,
+    jwt_tool,
+    offensive_launch,
+    passcheck,
+    recon,
+    scope,
+    secrets,
+    subnet,
+    tls_tool,
+    urlx,
+    webscan,
+)
 from .plugin_adapter import make_plugin
 
 ReconPlugin = make_plugin(
@@ -87,6 +102,41 @@ ScopePlugin = make_plugin(
     capabilities=["scope-check", "allowlist", "denylist", "findings"],
     permissions=["process:spawn", "fs:read"],
 )
+WebscanPlugin = make_plugin(
+    plugin_id="cybersec-webscan",
+    name="CyberSec Webscan",
+    description="Authorized modular web assessment scanner",
+    main_fn=webscan.main,
+    capabilities=["cors-audit", "open-redirect", "http-methods", "tech-fingerprint", "path-discovery", "findings"],
+)
+AuthprobePlugin = make_plugin(
+    plugin_id="cybersec-authprobe",
+    name="CyberSec Authprobe",
+    description="Auth surface discovery without credential attacks",
+    main_fn=authprobe.main,
+    capabilities=["auth-discovery", "login-form-detect", "findings"],
+)
+MsfPlugin = make_plugin(
+    plugin_id="cybersec-msf",
+    name="CyberSec MSF",
+    description="Authorized Metasploit pass-through launcher",
+    main_fn=offensive_launch.main_msf,
+    capabilities=["metasploit-launch", "authorized-only"],
+)
+BruteforcePlugin = make_plugin(
+    plugin_id="cybersec-bruteforce",
+    name="CyberSec Bruteforce",
+    description="Authorized Hydra pass-through launcher",
+    main_fn=offensive_launch.main_bruteforce,
+    capabilities=["bruteforce-launch", "authorized-only"],
+)
+SqliPlugin = make_plugin(
+    plugin_id="cybersec-sqli",
+    name="CyberSec SQLi",
+    description="Authorized sqlmap pass-through launcher",
+    main_fn=offensive_launch.main_sqli,
+    capabilities=["sqli-launch", "authorized-only"],
+)
 
 ALL_PLUGINS = [
     ReconPlugin,
@@ -100,4 +150,9 @@ ALL_PLUGINS = [
     TlsPlugin,
     PasscheckPlugin,
     ScopePlugin,
+    WebscanPlugin,
+    AuthprobePlugin,
+    MsfPlugin,
+    BruteforcePlugin,
+    SqliPlugin,
 ]
