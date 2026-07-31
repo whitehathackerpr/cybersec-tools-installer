@@ -21,7 +21,9 @@
   "category": "passwords",
   "tags": [
     "passwords",
-    "apt"
+    "apt",
+    "offensive",
+    "authorized-only"
   ],
   "install": {
     "method": "apt",

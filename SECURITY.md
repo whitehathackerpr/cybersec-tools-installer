@@ -39,6 +39,17 @@ export CYBERSEC_REQUIRE_SIGNATURE=1
 
 See [platform/docs/signing.md](platform/docs/signing.md) and [platform/docs/comparison.md](platform/docs/comparison.md).
 
+## Authorized use only
+
+CyberSec OS includes **dual-use** offensive plugins (Metasploit, Hydra, sqlmap, etc.) for **authorized** security testing.
+
+- Unauthorized access to systems you do not own or lack permission to test is **illegal**.
+- Misuse can cause harm and legal liability.
+- Offensive-tagged launches and `offensive-*` workflows require `--i-am-authorized` or `CYBERSEC_I_AM_AUTHORIZED=1`.
+- Prefer `cybersec-scope` allowlists before engagement.
+
+See [platform/docs/responsible-use.md](platform/docs/responsible-use.md).
+
 ## Hardening notes
 
 - Never execute untrusted `plugin.json` shell fields.

@@ -45,7 +45,7 @@ enum Commands {
         category: Option<String>,
         #[arg(long)]
         tool: Option<String>,
-        /// Daily-driver profile: daily|recon|web|password|forensics
+        /// Daily-driver profile: daily|recon|web|password|forensics|offensive
         #[arg(long)]
         profile: Option<String>,
         #[arg(long)]
@@ -90,6 +90,9 @@ enum Commands {
     /// Launch a tool
     Launch {
         tool: String,
+        /// Acknowledge authorized / legal use (required for offensive-tagged tools)
+        #[arg(long)]
+        i_am_authorized: bool,
         #[arg(trailing_var_arg = true, allow_hyphen_values = true)]
         args: Vec<String>,
     },
@@ -209,6 +212,9 @@ enum WorkflowCmd {
         id: Option<String>,
         #[arg(long)]
         dry_run: bool,
+        /// Acknowledge authorized use (required for offensive-* workflows when not dry-run)
+        #[arg(long)]
+        i_am_authorized: bool,
         /// Override variables as key=value (repeatable)
         #[arg(long = "var", value_name = "KEY=VALUE")]
         vars: Vec<String>,
@@ -323,6 +329,12 @@ async fn main() -> anyhow::Result<()> {
             let results = if all {
                 platform.install_all(force).await?
             } else if let Some(prof) = profile {
+                if prof == "offensive" {
+                    cybersec_core::ethics::print_warning();
+                    eprintln!(
+                        "Installing offensive profile — authorized penetration testing only."
+                    );
+                }
                 platform.install_profile(&prof, force).await?
             } else if let Some(cat) = category {
                 platform.install_category(&cat, force).await?
@@ -497,8 +509,12 @@ async fn main() -> anyhow::Result<()> {
                 }
             }
         }
-        Commands::Launch { tool, args } => {
-            let status = platform.launch(&tool, &args)?;
+        Commands::Launch {
+            tool,
+            i_am_authorized,
+            args,
+        } => {
+            let status = platform.launch_with_auth(&tool, &args, i_am_authorized)?;
             std::process::exit(status.code().unwrap_or(1));
         }
         Commands::Plugin { action } => match action {
@@ -702,6 +718,7 @@ async fn main() -> anyhow::Result<()> {
                 path,
                 id,
                 dry_run,
+                i_am_authorized,
                 vars,
                 work_dir,
                 report,
@@ -714,6 +731,16 @@ async fn main() -> anyhow::Result<()> {
                 } else {
                     anyhow::bail!("provide workflow path/name or --id");
                 };
+                if cybersec_core::ethics::workflow_requires_authorization(&wf.id)
+                    && !dry_run
+                    && !cybersec_core::ethics::is_authorized(i_am_authorized)
+                {
+                    cybersec_core::ethics::print_warning();
+                    anyhow::bail!("{}", cybersec_core::ethics::deny_message(&format!("workflow {}", wf.id)));
+                }
+                if cybersec_core::ethics::workflow_requires_authorization(&wf.id) && !dry_run {
+                    cybersec_core::ethics::print_warning();
+                }
                 let mut overrides = std::collections::HashMap::new();
                 for v in vars {
                     let (k, val) = v
@@ -739,6 +766,7 @@ async fn main() -> anyhow::Result<()> {
                     dry_run,
                     variables: overrides,
                     work_dir,
+                    i_am_authorized,
                 };
                 let result = cybersec_core::workflow::run(&platform, &wf, opts).await?;
                 if cli.json {

@@ -20,7 +20,9 @@
   "category": "exploitation",
   "tags": [
     "exploitation",
-    "script"
+    "script",
+    "offensive",
+    "authorized-only"
   ],
   "install": {
     "method": "binary",

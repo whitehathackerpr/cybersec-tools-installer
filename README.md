@@ -46,6 +46,7 @@ cybersec install --profile web        # web app testing core
 cybersec install --profile password   # cracking / hash helpers
 cybersec install --profile forensics  # DFIR essentials
 cybersec install --profile daily      # first-party utils + recon starter
+cybersec install --profile offensive  # AUTHORIZED ONLY — Metasploit/sqlmap/hydra/…
 ```
 
 ## One-command install
@@ -125,6 +126,10 @@ pnpm tauri dev
 | `cybersec search <query>` | Search catalog |
 | `cybersec workflow list` | Bundled + saved workflows |
 | `cybersec workflow run <name>` | Run by name or path |
+| `cybersec workflow run web-audit --var target=https://…` | First-party web assessment |
+| `cybersec launch cybersec-webscan -- https://… --i-am-authorized` | Modular web vuln/misconfig scan |
+| `cybersec launch hydra --i-am-authorized -- …` | Offensive catalog tool (gated) |
+| `cybersec workflow run offensive-web --i-am-authorized --var target=…` | Authorized offensive web workflow |
 | `cybersec ai chat "..."` | AI assistant |
 | `cybersec report generate --title T --summary S` | Create a report |
 | `cybersec marketplace search <q>` | Local marketplace |
@@ -149,12 +154,15 @@ platform/
 
 ## Contributing
 
-Open a pull request against `main` — direct pushes, force pushes, and deleting `main` are blocked by repository rulesets. Required CI must pass before merge. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+Open a pull request against `main` — direct pushes, force pushes, and deleting `main` are blocked by repository rulesets. Required CI must pass before merge.
+
+Community standards: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [SUPPORT.md](SUPPORT.md) · [GOVERNANCE.md](GOVERNANCE.md) · [SECURITY.md](SECURITY.md)
 
 ## Documentation
 
 - [Architecture](platform/docs/architecture.md)
 - [Custom tools](platform/docs/custom-tools.md)
+- [Responsible use](platform/docs/responsible-use.md)
 - [Comparison vs Kali / PTF / Katoolin](platform/docs/comparison.md)
 - [Migration](platform/docs/migration.md)
 - [Plugin guide](platform/docs/plugin-guide.md)
@@ -162,6 +170,9 @@ Open a pull request against `main` — direct pushes, force pushes, and deleting
 - [Signing](platform/docs/signing.md)
 - [Docker](platform/docs/docker.md)
 - [Contributing](CONTRIBUTING.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Support](SUPPORT.md)
+- [Governance](GOVERNANCE.md)
 - [Security](SECURITY.md)
 
 ## Legacy installer
@@ -170,7 +181,9 @@ The previous Bash suite (`install.sh`, `update_tools.sh`, …) still works via `
 
 ## Disclaimer
 
-For educational and authorized security testing only. Use only on systems you own or have explicit permission to test.
+For educational and **authorized** security testing only. Use only on systems you own or have explicit permission to test.
+
+**Unauthorized hacking is illegal.** CyberSec OS is dual-use: it can install and launch powerful offensive tools (Metasploit, Hydra, sqlmap, …). Those launches require `--i-am-authorized` (or `CYBERSEC_I_AM_AUTHORIZED=1`). You are responsible for lawful use. See [platform/docs/responsible-use.md](platform/docs/responsible-use.md) and [SECURITY.md](SECURITY.md).
 
 ## License
 
