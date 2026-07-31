@@ -40,6 +40,8 @@ fn builtin_profiles() -> BTreeMap<String, InstallProfile> {
                 "cybersec-tls".into(),
                 "cybersec-passcheck".into(),
                 "cybersec-scope".into(),
+                "cybersec-webscan".into(),
+                "cybersec-authprobe".into(),
                 "nmap".into(),
             ],
         },
@@ -81,6 +83,9 @@ fn builtin_profiles() -> BTreeMap<String, InstallProfile> {
                 "cybersec-jwt".into(),
                 "cybersec-urlx".into(),
                 "cybersec-tls".into(),
+                "cybersec-webscan".into(),
+                "cybersec-authprobe".into(),
+                "cybersec-scope".into(),
             ],
         },
     );
@@ -109,6 +114,29 @@ fn builtin_profiles() -> BTreeMap<String, InstallProfile> {
                 "binwalk".into(),
                 "sleuthkit".into(),
                 "foremost".into(),
+            ],
+        },
+    );
+    add(
+        &mut m,
+        InstallProfile {
+            id: "offensive".into(),
+            name: "Offensive / authorized pentest".into(),
+            description: "AUTHORIZED TESTING ONLY — Metasploit, sqlmap, hydra, nuclei, and related tools. Unauthorized use is illegal.".into(),
+            tools: vec![
+                "metasploit-framework".into(),
+                "sqlmap".into(),
+                "hydra".into(),
+                "nuclei".into(),
+                "nikto".into(),
+                "set".into(),
+                "exploitdb".into(),
+                "netexec".into(),
+                "cybersec-scope".into(),
+                "cybersec-webscan".into(),
+                "cybersec-msf".into(),
+                "cybersec-bruteforce".into(),
+                "cybersec-sqli".into(),
             ],
         },
     );
@@ -188,6 +216,7 @@ mod tests {
     fn builtins_resolve() {
         assert!(resolve("daily").unwrap().contains(&"cybersec-recon".into()));
         assert!(resolve("web").unwrap().contains(&"nuclei".into()));
+        assert!(resolve("offensive").unwrap().contains(&"metasploit-framework".into()));
         assert!(resolve("nope").is_err());
     }
 }

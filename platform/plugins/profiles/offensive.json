@@ -1,0 +1,20 @@
+{
+  "id": "offensive",
+  "name": "Offensive / authorized pentest",
+  "description": "AUTHORIZED TESTING ONLY — Metasploit, sqlmap, hydra, nuclei, and related tools. Unauthorized use is illegal.",
+  "tools": [
+    "metasploit-framework",
+    "sqlmap",
+    "hydra",
+    "nuclei",
+    "nikto",
+    "set",
+    "exploitdb",
+    "netexec",
+    "cybersec-scope",
+    "cybersec-webscan",
+    "cybersec-msf",
+    "cybersec-bruteforce",
+    "cybersec-sqli"
+  ]
+}
