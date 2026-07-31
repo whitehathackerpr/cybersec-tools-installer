@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/whitehathackerpr/cybersec-tools-installer/security/advisories/new
+    about: Report a vulnerability in CyberSec OS privately (do not file a public issue).
+  - name: Responsible use / authorized testing policy
+    url: https://github.com/whitehathackerpr/cybersec-tools-installer/blob/main/platform/docs/responsible-use.md
+    about: Dual-use tooling rules and --i-am-authorized gates.
+  - name: Support guide
+    url: https://github.com/whitehathackerpr/cybersec-tools-installer/blob/main/SUPPORT.md
+    about: Where to ask for help.

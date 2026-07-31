@@ -12,6 +12,7 @@ pub mod db;
 pub mod doctor;
 pub mod docker;
 pub mod error;
+pub mod ethics;
 pub mod events;
 pub mod install;
 pub mod paths;
