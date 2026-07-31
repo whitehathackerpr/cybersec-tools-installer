@@ -278,6 +278,32 @@ impl Database {
         Ok(())
     }
 
+    pub async fn list_workflows(&self) -> Result<Vec<(String, String)>> {
+        let rows = sqlx::query("SELECT id, name FROM workflows ORDER BY name")
+            .fetch_all(&self.pool)
+            .await?;
+        Ok(rows
+            .into_iter()
+            .map(|r| (r.get::<String, _>("id"), r.get::<String, _>("name")))
+            .collect())
+    }
+
+    pub async fn get_workflow(&self, id: &str) -> Result<Option<String>> {
+        let row = sqlx::query("SELECT definition_json FROM workflows WHERE id = ?1")
+            .bind(id)
+            .fetch_optional(&self.pool)
+            .await?;
+        Ok(row.map(|r| r.get("definition_json")))
+    }
+
+    pub async fn delete_workflow(&self, id: &str) -> Result<()> {
+        sqlx::query("DELETE FROM workflows WHERE id = ?1")
+            .bind(id)
+            .execute(&self.pool)
+            .await?;
+        Ok(())
+    }
+
     pub async fn save_report(
         &self,
         id: &str,

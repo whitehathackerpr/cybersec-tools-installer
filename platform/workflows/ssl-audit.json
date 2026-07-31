@@ -1,0 +1,20 @@
+{
+  "id": "ssl-audit",
+  "name": "SSL / TLS audit",
+  "description": "testssl against a host:port",
+  "version": "1.0.0",
+  "variables": { "target": "example.com:443" },
+  "steps": [
+    {
+      "id": "testssl",
+      "name": "testssl.sh",
+      "plugin": "testssl",
+      "command": ["--fast", "{{target}}"],
+      "depends_on": [],
+      "condition": "always",
+      "capture_as": "ssl_out",
+      "continue_on_error": true,
+      "timeout_secs": 300
+    }
+  ]
+}

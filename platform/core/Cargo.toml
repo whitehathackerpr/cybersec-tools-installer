@@ -25,6 +25,12 @@ which.workspace = true
 toml.workspace = true
 futures-util.workspace = true
 regex.workspace = true
+aes-gcm.workspace = true
+argon2.workspace = true
+rand.workspace = true
+flate2.workspace = true
+tar.workspace = true
+zeroize.workspace = true
 
 [dev-dependencies]
 tempfile.workspace = true

@@ -7,6 +7,25 @@
 3. Validate: `cybersec plugin validate my-plugin`
 4. Install from a directory: place under `platform/plugins/` or pass `--plugin-dir`.
 
+## Signing
+
+```bash
+cybersec plugin keygen
+cybersec plugin sign my-plugin
+cybersec plugin verify my-plugin
+```
+
+Set `CYBERSEC_REQUIRE_SIGNATURE=1` to reject unsigned installs. See `platform/docs/signing.md`.
+
+## Docker plugins
+
+Declare `"docker": { "image": "...", "tag": "latest" }` then:
+
+```bash
+cybersec docker install my-plugin
+cybersec docker run my-plugin -- --help
+```
+
 ## Python SDK
 
 ```bash
@@ -14,29 +33,23 @@ pip install -e platform/sdk/python
 ```
 
 ```python
-from cybersec_sdk import PluginBase
+from cybersec_sdk import PluginBase, PluginContext, run_plugin_cli
 
 class MyPlugin(PluginBase):
     plugin_id = "my-plugin"
     name = "My Plugin"
     version = "0.1.0"
 
-    def install(self, ctx):
+    def install(self, ctx: PluginContext):
         return {"status": "installed"}
 
-    def launch(self, args, ctx):
+    def launch(self, args, ctx: PluginContext) -> int:
         print(args)
         return 0
+
+if __name__ == "__main__":
+    run_plugin_cli(MyPlugin)
 ```
 
-## Permissions
+See `platform/sdk/python/README.md` and `examples/echo_plugin.py`.
 
-Declare only what you need: `net`, `fs:read`, `fs:write`, `process:spawn`, `pkg:*`, `docker`, `root`.
-
-## Signing
-
-```bash
-cybersec plugin sign my-plugin
-```
-
-Set `CYBERSEC_SIGNING_SECRET` for non-default HMAC material.

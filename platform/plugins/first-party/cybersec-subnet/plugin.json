@@ -1,9 +1,11 @@
 {
   "id": "cybersec-subnet",
   "name": "cybersec-subnet",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "CyberSec OS",
-  "description": "CIDR/Subnet calculator and live host discovery",
+  "description": "CIDR calculator with expand caps, split/summarize, IPv6 tags, TCP discovery",
+  "homepage": null,
+  "icon": null,
   "license": "MIT",
   "min_platform_version": "0.1.0",
   "os": [
@@ -19,22 +21,57 @@
   "category": "custom",
   "tags": [
     "custom",
-    "first-party"
+    "first-party",
+    "network",
+    "cidr"
   ],
+  "dependencies": [],
   "install": {
     "method": "python",
+    "package": null,
+    "aliases": [],
+    "go_package": null,
+    "repository": null,
+    "git_host": null,
+    "download_url": null,
+    "download_urls": null,
+    "binary": "cybersec-subnet",
+    "version_args": [],
+    "checksum_sha256": null,
+    "snap_flags": [],
     "script_path": "cybersec_subnet.py",
-    "binary": "cybersec-subnet"
+    "docker_image": null,
+    "packages": null
   },
   "entrypoints": {
+    "install": null,
+    "uninstall": null,
+    "update": null,
     "launch": "cybersec-subnet",
+    "configure": null,
+    "validate": null,
     "healthCheck": "cybersec-subnet",
+    "selfTest": "cybersec-subnet",
+    "generateReport": null,
     "aiContext": "first-party utility"
   },
+  "docker": null,
   "ai": {
-    "summary": "CIDR/Subnet calculator and live host discovery",
+    "summary": "CIDR calculator with expand caps, split/summarize, IPv6 tags, TCP discovery",
     "capabilities": [
-      "utility"
-    ]
-  }
+      "cidr-calc",
+      "expand",
+      "split",
+      "summarize",
+      "host-discovery",
+      "json-output"
+    ],
+    "mitre": [],
+    "owasp": []
+  },
+  "documentation": null,
+  "examples": [],
+  "update_url": null,
+  "signature": "cybersec-dev:cf74a64467b4236a5c17b3a0a7592546ed48d86dd1b0ebc26001e43f240954d2",
+  "checksum_sha256": "530ed05d90e377269c04d3d8a561a5652d1960d296c73f300d650f96f959009f"
 }

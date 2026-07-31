@@ -1,7 +1,8 @@
 use serde::Serialize;
 
-use crate::platform::HostPlatform;
 use crate::paths::PlatformPaths;
+use crate::platform::HostPlatform;
+use crate::signing::PluginSigner;
 use crate::Result;
 
 #[derive(Debug, Serialize)]
@@ -12,6 +13,7 @@ pub struct DoctorReport {
     pub paths: DoctorPaths,
     pub runtimes: Vec<DoctorCheck>,
     pub package_managers: Vec<DoctorCheck>,
+    pub trust: Vec<DoctorCheck>,
     pub ok: bool,
 }
 
@@ -34,6 +36,7 @@ pub struct DoctorCheck {
 pub fn run_doctor(paths: &PlatformPaths, host: &HostPlatform) -> Result<DoctorReport> {
     let mut checks = Vec::new();
     let mut pms = Vec::new();
+    let mut trust = Vec::new();
 
     let push = |list: &mut Vec<DoctorCheck>, name: &str, available: bool, detail: &str| {
         list.push(DoctorCheck {
@@ -71,6 +74,72 @@ pub fn run_doctor(paths: &PlatformPaths, host: &HostPlatform) -> Result<DoctorRe
     push(&mut pms, "pacman", host.has_pacman, host.os.as_str());
     push(&mut pms, "snap", host.has_snap, host.os.as_str());
 
+    let require_sig = PluginSigner::require_signature_env();
+    push(
+        &mut trust,
+        "signature_enforce",
+        require_sig,
+        if require_sig {
+            "CYBERSEC_REQUIRE_SIGNATURE=1"
+        } else {
+            "optional (set CYBERSEC_REQUIRE_SIGNATURE=1 to enforce)"
+        },
+    );
+
+    let key_path = PluginSigner::key_path(paths);
+    let keystore_ok = key_path.exists();
+    let keystore_detail = if keystore_ok {
+        key_path.display().to_string()
+    } else {
+        "missing (created on first sign/keygen)".to_string()
+    };
+    push(
+        &mut trust,
+        "signing_keystore",
+        keystore_ok,
+        &keystore_detail,
+    );
+
+    let require_checksum = PluginSigner::require_checksum_env();
+    push(
+        &mut trust,
+        "checksum_enforce",
+        require_checksum,
+        if require_checksum {
+            "binary downloads require SHA-256"
+        } else {
+            "optional (enabled with REQUIRE_SIGNATURE or CYBERSEC_REQUIRE_CHECKSUM=1)"
+        },
+    );
+
+    let backup_pw = std::env::var("CYBERSEC_BACKUP_PASSWORD")
+        .map(|v| !v.is_empty())
+        .unwrap_or(false);
+    push(
+        &mut trust,
+        "backup_password_env",
+        backup_pw,
+        if backup_pw {
+            "CYBERSEC_BACKUP_PASSWORD set"
+        } else {
+            "unset (pass --password to backup create)"
+        },
+    );
+
+    let containers = host.has_docker || host.has_podman;
+    push(
+        &mut trust,
+        "container_engine",
+        containers,
+        if host.has_docker {
+            "docker"
+        } else if host.has_podman {
+            "podman"
+        } else {
+            "none (Docker fallback unavailable)"
+        },
+    );
+
     let ok = paths.data.exists() && (host.has_python || host.has_git);
 
     Ok(DoctorReport {
@@ -86,6 +155,7 @@ pub fn run_doctor(paths: &PlatformPaths, host: &HostPlatform) -> Result<DoctorRe
         },
         runtimes: checks,
         package_managers: pms,
+        trust,
         ok,
     })
 }

@@ -1,0 +1,11 @@
+{
+  "id": "forensics",
+  "name": "DFIR essentials",
+  "description": "Memory and disk forensics starters",
+  "tools": [
+    "volatility3",
+    "binwalk",
+    "sleuthkit",
+    "foremost"
+  ]
+}

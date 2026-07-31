@@ -1,0 +1,19 @@
+{
+  "id": "web",
+  "name": "Web application testing",
+  "description": "Scanners and first-party web/appsec helpers for authorized assessments",
+  "tools": [
+    "nuclei",
+    "httpx",
+    "ffuf",
+    "sqlmap",
+    "nikto",
+    "wpscan",
+    "testssl",
+    "mitmproxy",
+    "cybersec-headers",
+    "cybersec-jwt",
+    "cybersec-urlx",
+    "cybersec-tls"
+  ]
+}

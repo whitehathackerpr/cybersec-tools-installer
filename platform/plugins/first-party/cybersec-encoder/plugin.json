@@ -1,9 +1,11 @@
 {
   "id": "cybersec-encoder",
   "name": "cybersec-encoder",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "CyberSec OS",
-  "description": "Multi-format encoder/decoder (Base64, Hex, URL, HTML, Rot13, XOR, JWT)",
+  "description": "Chainable multi-codec encoder/decoder with binary-safe I/O and auto-detect",
+  "homepage": null,
+  "icon": null,
   "license": "MIT",
   "min_platform_version": "0.1.0",
   "os": [
@@ -13,28 +15,61 @@
   ],
   "permissions": [
     "process:spawn",
-    "fs:read",
-    "net"
+    "fs:read"
   ],
   "category": "custom",
   "tags": [
     "custom",
-    "first-party"
+    "first-party",
+    "encoding",
+    "web"
   ],
+  "dependencies": [],
   "install": {
     "method": "python",
+    "package": null,
+    "aliases": [],
+    "go_package": null,
+    "repository": null,
+    "git_host": null,
+    "download_url": null,
+    "download_urls": null,
+    "binary": "cybersec-encoder",
+    "version_args": [],
+    "checksum_sha256": null,
+    "snap_flags": [],
     "script_path": "cybersec_encoder.py",
-    "binary": "cybersec-encoder"
+    "docker_image": null,
+    "packages": null
   },
   "entrypoints": {
+    "install": null,
+    "uninstall": null,
+    "update": null,
     "launch": "cybersec-encoder",
+    "configure": null,
+    "validate": null,
     "healthCheck": "cybersec-encoder",
+    "selfTest": "cybersec-encoder",
+    "generateReport": null,
     "aiContext": "first-party utility"
   },
+  "docker": null,
   "ai": {
-    "summary": "Multi-format encoder/decoder (Base64, Hex, URL, HTML, Rot13, XOR, JWT)",
+    "summary": "Chainable multi-codec encoder/decoder with binary-safe I/O and auto-detect",
     "capabilities": [
-      "utility"
-    ]
-  }
+      "encode",
+      "decode",
+      "chain",
+      "detect",
+      "json-output"
+    ],
+    "mitre": [],
+    "owasp": []
+  },
+  "documentation": null,
+  "examples": [],
+  "update_url": null,
+  "signature": "cybersec-dev:ce21034f66d464e5ae864b738da13d7d1641306731b76128fb57e3ea9949bc08",
+  "checksum_sha256": "a1dca11d0023c16c664ad3f8ee696d3d6690157d99595917d9f9ae5135f7a1b4"
 }

@@ -1,0 +1,37 @@
+{
+  "id": "url-triage",
+  "name": "URL Triage",
+  "description": "Unfurl URL, follow redirects, TLS check on hostname",
+  "version": "1.1.0",
+  "variables": { "url": "https://example.com" },
+  "steps": [
+    {
+      "id": "urlx",
+      "name": "URL heuristics",
+      "plugin": "cybersec-urlx",
+      "command": ["{{url}}", "--json"],
+      "depends_on": [],
+      "capture_as": "urlx_json",
+      "continue_on_error": true,
+      "timeout_secs": 60
+    },
+    {
+      "id": "headers",
+      "name": "Headers",
+      "plugin": "cybersec-headers",
+      "command": ["{{url}}", "--json"],
+      "depends_on": [],
+      "parallel_group": "checks",
+      "capture_as": "headers_json",
+      "continue_on_error": true,
+      "timeout_secs": 60
+    },
+    {
+      "id": "done",
+      "name": "Complete",
+      "command": ["python", "-c", "print('url-triage-complete')"],
+      "depends_on": ["urlx", "headers"],
+      "timeout_secs": 10
+    }
+  ]
+}

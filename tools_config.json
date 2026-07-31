@@ -9,7 +9,7 @@
     "categories": {
         "network": {
             "label": "Network Analysis & Scanning",
-            "icon": "🌐",
+            "icon": "\ud83c\udf10",
             "tools": {
                 "nmap": {
                     "description": "Network scanner for security auditing and port scanning",
@@ -96,7 +96,10 @@
                     "description": "TCP/UDP networking utility (Swiss army knife)",
                     "install_method": "apt",
                     "apt_package": "ncat",
-                    "apt_aliases": ["netcat-openbsd", "ncat"],
+                    "apt_aliases": [
+                        "netcat-openbsd",
+                        "ncat"
+                    ],
                     "binary": "ncat",
                     "version_cmd": "ncat --version 2>&1 | head -1",
                     "homepage": "https://nmap.org/ncat/"
@@ -137,7 +140,7 @@
         },
         "web": {
             "label": "Web Application Security",
-            "icon": "🕸️",
+            "icon": "\ud83d\udd78\ufe0f",
             "tools": {
                 "burpsuite": {
                     "description": "Web application security testing platform (Community Edition)",
@@ -281,7 +284,7 @@
         },
         "wireless": {
             "label": "Wireless Security",
-            "icon": "📡",
+            "icon": "\ud83d\udce1",
             "tools": {
                 "aircrack-ng": {
                     "description": "Complete suite for 802.11 WEP/WPA/WPA2 cracking",
@@ -343,7 +346,7 @@
         },
         "passwords": {
             "label": "Password Cracking & Recovery",
-            "icon": "🔑",
+            "icon": "\ud83d\udd11",
             "tools": {
                 "john": {
                     "description": "John the Ripper password cracker",
@@ -398,7 +401,7 @@
         },
         "exploitation": {
             "label": "Exploitation Frameworks",
-            "icon": "💣",
+            "icon": "\ud83d\udca3",
             "tools": {
                 "metasploit-framework": {
                     "description": "World's most used penetration testing framework",
@@ -449,7 +452,7 @@
         },
         "forensics": {
             "label": "Digital Forensics",
-            "icon": "🔍",
+            "icon": "\ud83d\udd0d",
             "tools": {
                 "autopsy": {
                     "description": "Digital forensics platform (GUI front-end for SleuthKit)",
@@ -495,7 +498,7 @@
         },
         "osint": {
             "label": "OSINT & Reconnaissance",
-            "icon": "🔎",
+            "icon": "\ud83d\udd0e",
             "tools": {
                 "theharvester": {
                     "description": "Email, subdomain, IP, and URL harvester",
@@ -577,7 +580,7 @@
         },
         "audit": {
             "label": "System Auditing & Hardening",
-            "icon": "🛡️",
+            "icon": "\ud83d\udee1\ufe0f",
             "tools": {
                 "lynis": {
                     "description": "Security auditing tool for Unix/Linux systems",
@@ -591,7 +594,7 @@
         },
         "sdr": {
             "label": "Software Defined Radio",
-            "icon": "📻",
+            "icon": "\ud83d\udcfb",
             "tools": {
                 "rtl-sdr": {
                     "description": "RTL-SDR hardware support and utilities",
@@ -613,7 +616,7 @@
         },
         "social_engineering": {
             "label": "Social Engineering & Phishing",
-            "icon": "🎣",
+            "icon": "\ud83c\udfa3",
             "tools": {
                 "gophish": {
                     "description": "Open-source phishing toolkit with web UI",
@@ -637,24 +640,59 @@
     },
     "custom_tools": {
         "cybersec-recon": {
-            "description": "Multi-threaded target reconnaissance (DNS, ports, HTTP, SSL, tech stack)",
-            "script": "custom_tools/cybersec_recon.py",
+            "description": "Hardened multi-module recon (DNS MX/NS/TXT/SOA, ports, HTTP, TLS verify-by-default, RDAP)",
+            "script": "platform/plugins/first-party/cybersec-recon/cybersec_recon.py",
             "binary": "cybersec-recon"
         },
         "cybersec-hashident": {
-            "description": "Fast multi-hash identifier and analyzer",
-            "script": "custom_tools/cybersec_hashident.py",
+            "description": "Ranked hash/token identifier with ambiguity groups and hashcat/john snippets",
+            "script": "platform/plugins/first-party/cybersec-hashident/cybersec_hashident.py",
             "binary": "cybersec-hashident"
         },
         "cybersec-encoder": {
-            "description": "Multi-format encoder/decoder (Base64, Hex, URL, HTML, Rot13, XOR, JWT)",
-            "script": "custom_tools/cybersec_encoder.py",
+            "description": "Chainable multi-codec encoder/decoder with binary-safe I/O and auto-detect",
+            "script": "platform/plugins/first-party/cybersec-encoder/cybersec_encoder.py",
             "binary": "cybersec-encoder"
         },
         "cybersec-subnet": {
-            "description": "CIDR/Subnet calculator and live host discovery",
-            "script": "custom_tools/cybersec_subnet.py",
+            "description": "CIDR calculator with expand caps, split/summarize, IPv6 tags, TCP discovery",
+            "script": "platform/plugins/first-party/cybersec-subnet/cybersec_subnet.py",
             "binary": "cybersec-subnet"
+        },
+        "cybersec-jwt": {
+            "description": "JWT decode/inspect \u2014 alg=none, kid quirks, expiry, privileged roles",
+            "script": "platform/plugins/first-party/cybersec-jwt/cybersec_jwt.py",
+            "binary": "cybersec-jwt"
+        },
+        "cybersec-secrets": {
+            "description": "Scan files/dirs for API keys/tokens via regex and entropy",
+            "script": "platform/plugins/first-party/cybersec-secrets/cybersec_secrets.py",
+            "binary": "cybersec-secrets"
+        },
+        "cybersec-headers": {
+            "description": "Deep HTTP security header and cookie flag auditor",
+            "script": "platform/plugins/first-party/cybersec-headers/cybersec_headers.py",
+            "binary": "cybersec-headers"
+        },
+        "cybersec-urlx": {
+            "description": "URL unfurl, redirect chain, phishing heuristics",
+            "script": "platform/plugins/first-party/cybersec-urlx/cybersec_urlx.py",
+            "binary": "cybersec-urlx"
+        },
+        "cybersec-tls": {
+            "description": "TLS certificate chain/protocol summary and expiry risk",
+            "script": "platform/plugins/first-party/cybersec-tls/cybersec_tls.py",
+            "binary": "cybersec-tls"
+        },
+        "cybersec-passcheck": {
+            "description": "Password entropy/policy checks with optional HIBP k-anonymity",
+            "script": "platform/plugins/first-party/cybersec-passcheck/cybersec_passcheck.py",
+            "binary": "cybersec-passcheck"
+        },
+        "cybersec-scope": {
+            "description": "Engagement allowlist/denylist guardrail for out-of-scope blocking",
+            "script": "platform/plugins/first-party/cybersec-scope/cybersec_scope.py",
+            "binary": "cybersec-scope"
         }
     }
 }

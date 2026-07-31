@@ -1,9 +1,11 @@
 {
   "id": "cybersec-recon",
   "name": "cybersec-recon",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "CyberSec OS",
-  "description": "Multi-threaded target reconnaissance (DNS, ports, HTTP, SSL, tech stack)",
+  "description": "Hardened multi-module recon (DNS MX/NS/TXT/SOA, ports, HTTP, TLS verify-by-default, RDAP)",
+  "homepage": null,
+  "icon": null,
   "license": "MIT",
   "min_platform_version": "0.1.0",
   "os": [
@@ -19,22 +21,60 @@
   "category": "custom",
   "tags": [
     "custom",
-    "first-party"
+    "first-party",
+    "recon",
+    "network",
+    "OWASP",
+    "MITRE-T1046"
   ],
+  "dependencies": [],
   "install": {
     "method": "python",
+    "package": null,
+    "aliases": [],
+    "go_package": null,
+    "repository": null,
+    "git_host": null,
+    "download_url": null,
+    "download_urls": null,
+    "binary": "cybersec-recon",
+    "version_args": [],
+    "checksum_sha256": null,
+    "snap_flags": [],
     "script_path": "cybersec_recon.py",
-    "binary": "cybersec-recon"
+    "docker_image": null,
+    "packages": null
   },
   "entrypoints": {
+    "install": null,
+    "uninstall": null,
+    "update": null,
     "launch": "cybersec-recon",
+    "configure": null,
+    "validate": null,
     "healthCheck": "cybersec-recon",
+    "selfTest": "cybersec-recon",
+    "generateReport": null,
     "aiContext": "first-party utility"
   },
+  "docker": null,
   "ai": {
-    "summary": "Multi-threaded target reconnaissance (DNS, ports, HTTP, SSL, tech stack)",
+    "summary": "Hardened multi-module recon (DNS MX/NS/TXT/SOA, ports, HTTP, TLS verify-by-default, RDAP)",
     "capabilities": [
-      "utility"
-    ]
-  }
+      "dns-recon",
+      "port-scan",
+      "http-audit",
+      "tls-inspect",
+      "rdap",
+      "json-output",
+      "findings"
+    ],
+    "mitre": [],
+    "owasp": []
+  },
+  "documentation": null,
+  "examples": [],
+  "update_url": null,
+  "signature": "cybersec-dev:73c53c987cdf2036169764948d5a2e075fb232b9f8b1bbc9d448463b7b24bcc7",
+  "checksum_sha256": "aab9cb4842950ec09f2f7f8ab526995188d9f42f45e73f0a9fa72209f850352d"
 }

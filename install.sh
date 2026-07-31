@@ -385,24 +385,41 @@ install_tool() {
 
 install_custom_tools() {
     info "Installing custom CyberSec utilities..."
-    local custom_dir="${SCRIPT_DIR}/custom_tools"
-    if [[ ! -d "$custom_dir" ]]; then
-        warn "No custom_tools/ directory found, skipping"
-        return
-    fi
-
-    for script in "${custom_dir}"/*.py; do
-        [[ ! -f "$script" ]] && continue
-        local name
-        name="$(basename "$script" .py | tr '_' '-')"
-        # Create wrapper in /usr/local/bin
-        cat > "/usr/local/bin/${name}" << WRAPPER
+    if ! command -v jq &>/dev/null || [[ ! -f "${CONFIG_FILE}" ]]; then
+        warn "jq/config missing; falling back to custom_tools/ shims"
+        local custom_dir="${SCRIPT_DIR}/custom_tools"
+        [[ -d "$custom_dir" ]] || return
+        for script in "${custom_dir}"/*.py; do
+            [[ -f "$script" ]] || continue
+            local name
+            name="$(basename "$script" .py | tr '_' '-')"
+            cat > "/usr/local/bin/${name}" << WRAPPER
 #!/bin/bash
 exec python3 "${script}" "\$@"
 WRAPPER
-        chmod +x "/usr/local/bin/${name}"
-        success "  Installed custom tool: ${name}"
-    done
+            chmod +x "/usr/local/bin/${name}"
+            success "  Installed custom tool: ${name}"
+        done
+        return
+    fi
+
+    local tool script abs
+    while IFS= read -r tool; do
+        [[ -z "$tool" ]] && continue
+        script="$(jq -r ".custom_tools.\"${tool}\".script // empty" "${CONFIG_FILE}")"
+        [[ -z "$script" ]] && continue
+        abs="${SCRIPT_DIR}/${script}"
+        if [[ ! -f "$abs" ]]; then
+            warn "  Missing script for ${tool}: ${script}"
+            continue
+        fi
+        cat > "/usr/local/bin/${tool}" << WRAPPER
+#!/bin/bash
+exec python3 "${abs}" "\$@"
+WRAPPER
+        chmod +x "/usr/local/bin/${tool}"
+        success "  Installed custom tool: ${tool}"
+    done < <(jq -r '.custom_tools | keys[]' "${CONFIG_FILE}")
 }
 
 # ============================================================================

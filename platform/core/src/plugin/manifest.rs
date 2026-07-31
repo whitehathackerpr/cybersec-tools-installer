@@ -113,11 +113,17 @@ pub struct DockerSpec {
     #[serde(default)]
     pub tag: Option<String>,
     #[serde(default)]
+    pub entrypoint: Option<String>,
+    #[serde(default)]
     pub ports: Vec<String>,
     #[serde(default)]
     pub volumes: Vec<String>,
     #[serde(default)]
     pub env: serde_json::Map<String, serde_json::Value>,
+    #[serde(default)]
+    pub network: Option<String>,
+    #[serde(default)]
+    pub workdir: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]

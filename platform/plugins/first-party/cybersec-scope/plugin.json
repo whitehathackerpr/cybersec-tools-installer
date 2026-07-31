@@ -1,0 +1,76 @@
+{
+  "id": "cybersec-scope",
+  "name": "cybersec-scope",
+  "version": "1.1.0",
+  "author": "CyberSec OS",
+  "description": "Engagement allowlist/denylist guardrail for out-of-scope blocking",
+  "homepage": null,
+  "icon": null,
+  "license": "MIT",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "process:spawn",
+    "fs:read"
+  ],
+  "category": "custom",
+  "tags": [
+    "custom",
+    "first-party",
+    "ethics",
+    "engagement",
+    "guardrail"
+  ],
+  "dependencies": [],
+  "install": {
+    "method": "python",
+    "package": null,
+    "aliases": [],
+    "go_package": null,
+    "repository": null,
+    "git_host": null,
+    "download_url": null,
+    "download_urls": null,
+    "binary": "cybersec-scope",
+    "version_args": [],
+    "checksum_sha256": null,
+    "snap_flags": [],
+    "script_path": "cybersec_scope.py",
+    "docker_image": null,
+    "packages": null
+  },
+  "entrypoints": {
+    "install": null,
+    "uninstall": null,
+    "update": null,
+    "launch": "cybersec-scope",
+    "configure": null,
+    "validate": null,
+    "healthCheck": "cybersec-scope",
+    "selfTest": "cybersec-scope",
+    "generateReport": null,
+    "aiContext": "first-party utility"
+  },
+  "docker": null,
+  "ai": {
+    "summary": "Engagement allowlist/denylist guardrail for out-of-scope blocking",
+    "capabilities": [
+      "scope-check",
+      "allowlist",
+      "denylist",
+      "findings",
+      "json-output"
+    ],
+    "mitre": [],
+    "owasp": []
+  },
+  "documentation": null,
+  "examples": [],
+  "update_url": null,
+  "signature": "cybersec-dev:d30f67aa3b693ddf1212abe4d40389a453992bb3a07a44c6f32aa255397b62b9",
+  "checksum_sha256": "e403793228314394cf1a77261f4281f89e157baf59797dbd49b05bf29efa71bb"
+}

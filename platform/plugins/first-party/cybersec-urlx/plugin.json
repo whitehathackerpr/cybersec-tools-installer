@@ -1,0 +1,77 @@
+{
+  "id": "cybersec-urlx",
+  "name": "cybersec-urlx",
+  "version": "1.1.0",
+  "author": "CyberSec OS",
+  "description": "URL unfurl, redirect chain, phishing heuristics",
+  "homepage": null,
+  "icon": null,
+  "license": "MIT",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "process:spawn",
+    "fs:read",
+    "net"
+  ],
+  "category": "custom",
+  "tags": [
+    "custom",
+    "first-party",
+    "osint",
+    "phishing",
+    "web"
+  ],
+  "dependencies": [],
+  "install": {
+    "method": "python",
+    "package": null,
+    "aliases": [],
+    "go_package": null,
+    "repository": null,
+    "git_host": null,
+    "download_url": null,
+    "download_urls": null,
+    "binary": "cybersec-urlx",
+    "version_args": [],
+    "checksum_sha256": null,
+    "snap_flags": [],
+    "script_path": "cybersec_urlx.py",
+    "docker_image": null,
+    "packages": null
+  },
+  "entrypoints": {
+    "install": null,
+    "uninstall": null,
+    "update": null,
+    "launch": "cybersec-urlx",
+    "configure": null,
+    "validate": null,
+    "healthCheck": "cybersec-urlx",
+    "selfTest": "cybersec-urlx",
+    "generateReport": null,
+    "aiContext": "first-party utility"
+  },
+  "docker": null,
+  "ai": {
+    "summary": "URL unfurl, redirect chain, phishing heuristics",
+    "capabilities": [
+      "url-parse",
+      "redirect-follow",
+      "phishing-heuristics",
+      "findings",
+      "json-output"
+    ],
+    "mitre": [],
+    "owasp": []
+  },
+  "documentation": null,
+  "examples": [],
+  "update_url": null,
+  "signature": "cybersec-dev:d4ef963a1d71b4d508ccaadc60859e23b35d41dc07846f7da02fcd2d042b1cb7",
+  "checksum_sha256": "3199af65f728d8948ad605ed7b9c2e2f5cd864ae3832242c975a64a9f7b068d1"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "hash-crack-assist",
+  "name": "Hash identify assist",
+  "description": "Identify hash type with first-party helper before cracking",
+  "version": "1.0.0",
+  "variables": { "hash": "5f4dcc3b5aa765d61d8327deb882cf99" },
+  "steps": [
+    {
+      "id": "identify",
+      "name": "Identify hash",
+      "plugin": "cybersec-hashident",
+      "command": ["{{hash}}", "--json"],
+      "depends_on": [],
+      "condition": "always",
+      "capture_as": "hash_meta",
+      "timeout_secs": 30
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "cybersec-jwt",
+  "name": "cybersec-jwt",
+  "version": "1.1.0",
+  "author": "CyberSec OS",
+  "description": "JWT decode/inspect — alg=none, kid quirks, expiry, privileged roles",
+  "homepage": null,
+  "icon": null,
+  "license": "MIT",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "process:spawn",
+    "fs:read"
+  ],
+  "category": "custom",
+  "tags": [
+    "custom",
+    "first-party",
+    "web",
+    "appsec",
+    "JWT",
+    "OWASP"
+  ],
+  "dependencies": [],
+  "install": {
+    "method": "python",
+    "package": null,
+    "aliases": [],
+    "go_package": null,
+    "repository": null,
+    "git_host": null,
+    "download_url": null,
+    "download_urls": null,
+    "binary": "cybersec-jwt",
+    "version_args": [],
+    "checksum_sha256": null,
+    "snap_flags": [],
+    "script_path": "cybersec_jwt.py",
+    "docker_image": null,
+    "packages": null
+  },
+  "entrypoints": {
+    "install": null,
+    "uninstall": null,
+    "update": null,
+    "launch": "cybersec-jwt",
+    "configure": null,
+    "validate": null,
+    "healthCheck": "cybersec-jwt",
+    "selfTest": "cybersec-jwt",
+    "generateReport": null,
+    "aiContext": "first-party utility"
+  },
+  "docker": null,
+  "ai": {
+    "summary": "JWT decode/inspect — alg=none, kid quirks, expiry, privileged roles",
+    "capabilities": [
+      "jwt-decode",
+      "jwt-audit",
+      "findings",
+      "json-output"
+    ],
+    "mitre": [],
+    "owasp": []
+  },
+  "documentation": null,
+  "examples": [],
+  "update_url": null,
+  "signature": "cybersec-dev:29bef8981bbc800cf52d96fc7a5d8c7b394b3781a2fd6bc3906a3d168b234045",
+  "checksum_sha256": "ba0cde7e41a01c8000cddf6d27940364768a7703a59a88310084bc6005727358"
+}

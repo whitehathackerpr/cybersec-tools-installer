@@ -1,0 +1,76 @@
+{
+  "id": "cybersec-headers",
+  "name": "cybersec-headers",
+  "version": "1.1.0",
+  "author": "CyberSec OS",
+  "description": "Deep HTTP security header and cookie flag auditor",
+  "homepage": null,
+  "icon": null,
+  "license": "MIT",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "process:spawn",
+    "fs:read",
+    "net"
+  ],
+  "category": "custom",
+  "tags": [
+    "custom",
+    "first-party",
+    "web",
+    "headers",
+    "OWASP"
+  ],
+  "dependencies": [],
+  "install": {
+    "method": "python",
+    "package": null,
+    "aliases": [],
+    "go_package": null,
+    "repository": null,
+    "git_host": null,
+    "download_url": null,
+    "download_urls": null,
+    "binary": "cybersec-headers",
+    "version_args": [],
+    "checksum_sha256": null,
+    "snap_flags": [],
+    "script_path": "cybersec_headers.py",
+    "docker_image": null,
+    "packages": null
+  },
+  "entrypoints": {
+    "install": null,
+    "uninstall": null,
+    "update": null,
+    "launch": "cybersec-headers",
+    "configure": null,
+    "validate": null,
+    "healthCheck": "cybersec-headers",
+    "selfTest": "cybersec-headers",
+    "generateReport": null,
+    "aiContext": "first-party utility"
+  },
+  "docker": null,
+  "ai": {
+    "summary": "Deep HTTP security header and cookie flag auditor",
+    "capabilities": [
+      "header-audit",
+      "cookie-audit",
+      "findings",
+      "json-output"
+    ],
+    "mitre": [],
+    "owasp": []
+  },
+  "documentation": null,
+  "examples": [],
+  "update_url": null,
+  "signature": "cybersec-dev:02c7a5ddd795492f1ec813cc6426d1e031034e6eb411aceb76865517e1e58142",
+  "checksum_sha256": "dc396b81e9505cda9595848f0ec97df6bc60599b10dfa2c27936dcfdb1c554ad"
+}

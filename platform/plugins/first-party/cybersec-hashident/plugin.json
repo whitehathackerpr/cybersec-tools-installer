@@ -1,9 +1,11 @@
 {
   "id": "cybersec-hashident",
   "name": "cybersec-hashident",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "CyberSec OS",
-  "description": "Fast multi-hash identifier and analyzer",
+  "description": "Ranked hash/token identifier with ambiguity groups and hashcat/john snippets",
+  "homepage": null,
+  "icon": null,
   "license": "MIT",
   "min_platform_version": "0.1.0",
   "os": [
@@ -13,28 +15,59 @@
   ],
   "permissions": [
     "process:spawn",
-    "fs:read",
-    "net"
+    "fs:read"
   ],
   "category": "custom",
   "tags": [
     "custom",
-    "first-party"
+    "first-party",
+    "crypto",
+    "forensics"
   ],
+  "dependencies": [],
   "install": {
     "method": "python",
+    "package": null,
+    "aliases": [],
+    "go_package": null,
+    "repository": null,
+    "git_host": null,
+    "download_url": null,
+    "download_urls": null,
+    "binary": "cybersec-hashident",
+    "version_args": [],
+    "checksum_sha256": null,
+    "snap_flags": [],
     "script_path": "cybersec_hashident.py",
-    "binary": "cybersec-hashident"
+    "docker_image": null,
+    "packages": null
   },
   "entrypoints": {
+    "install": null,
+    "uninstall": null,
+    "update": null,
     "launch": "cybersec-hashident",
+    "configure": null,
+    "validate": null,
     "healthCheck": "cybersec-hashident",
+    "selfTest": "cybersec-hashident",
+    "generateReport": null,
     "aiContext": "first-party utility"
   },
+  "docker": null,
   "ai": {
-    "summary": "Fast multi-hash identifier and analyzer",
+    "summary": "Ranked hash/token identifier with ambiguity groups and hashcat/john snippets",
     "capabilities": [
-      "utility"
-    ]
-  }
+      "hash-identify",
+      "token-detect",
+      "json-output"
+    ],
+    "mitre": [],
+    "owasp": []
+  },
+  "documentation": null,
+  "examples": [],
+  "update_url": null,
+  "signature": "cybersec-dev:04ae567542c2389c2926e0496a09d68d18fe505e988a7617b39bb33d67e9370a",
+  "checksum_sha256": "99c9c9bb57ff0c8879da14c74bc90a4c76685d4885a4678eda28ca9289e00969"
 }

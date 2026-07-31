@@ -1,0 +1,31 @@
+{
+  "id": "web-enum",
+  "name": "Web enumeration",
+  "description": "httpx probe then nuclei templates (install --profile web first)",
+  "version": "1.0.0",
+  "variables": { "target": "https://example.com" },
+  "steps": [
+    {
+      "id": "httpx",
+      "name": "HTTP probe",
+      "plugin": "httpx",
+      "command": ["-u", "{{target}}", "-silent", "-status-code"],
+      "depends_on": [],
+      "condition": "always",
+      "capture_as": "httpx_out",
+      "continue_on_error": true,
+      "timeout_secs": 120
+    },
+    {
+      "id": "nuclei",
+      "name": "Nuclei scan",
+      "plugin": "nuclei",
+      "command": ["-u", "{{target}}", "-severity", "medium,high,critical", "-silent"],
+      "depends_on": ["httpx"],
+      "condition": "on_success",
+      "capture_as": "nuclei_out",
+      "continue_on_error": true,
+      "timeout_secs": 600
+    }
+  ]
+}

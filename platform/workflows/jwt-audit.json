@@ -1,0 +1,39 @@
+{
+  "id": "jwt-audit",
+  "name": "JWT Audit",
+  "description": "Inspect a JWT for alg=none, expiry, and privileged roles",
+  "version": "1.1.0",
+  "variables": {
+    "token": "eyJhbGciOiJub25lIn0.eyJzdWIiOiIxIiwicm9sZXMiOlsiYWRtaW4iXX0."
+  },
+  "steps": [
+    {
+      "id": "jwt",
+      "name": "Inspect JWT",
+      "plugin": "cybersec-jwt",
+      "command": ["{{token}}", "--json"],
+      "depends_on": [],
+      "capture_as": "jwt_json",
+      "continue_on_error": true,
+      "timeout_secs": 30
+    },
+    {
+      "id": "encoder",
+      "name": "List related codecs",
+      "plugin": "cybersec-encoder",
+      "command": ["--list", "--json"],
+      "depends_on": [],
+      "parallel_group": "side",
+      "capture_as": "codecs",
+      "continue_on_error": true,
+      "timeout_secs": 15
+    },
+    {
+      "id": "done",
+      "name": "Complete",
+      "command": ["python", "-c", "print('jwt-audit-complete')"],
+      "depends_on": ["jwt"],
+      "timeout_secs": 10
+    }
+  ]
+}

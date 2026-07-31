@@ -10,12 +10,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Platform
 - CyberSec OS Rust core + CLI (`0.1.0`) — see `platform/docs/CHANGELOG_PLATFORM.md`
 - Legacy Bash orchestrator available as `cybersec-legacy`
+- **Custom Tools Excellence:** shared `cybersec_tools` library, hardened recon/hashident/encoder/subnet, seven new first-party tools (jwt, secrets, headers, urlx, tls, passcheck, scope), JSON findings envelope, workflows, and CI pytest goldens
 
 ### Planned Features
 - Remote marketplace registry & ratings
-- Full Tauri desktop release builds
 - Expanded AI agent tool-calling
 - Team server / PostgreSQL mode
+
+### Daily-driver platform (in progress)
+- Positioning, trust/doctor, install profiles, curated catalog tags, workflow pack, Tauri Library/Workflows/Settings — see `platform/docs/CHANGELOG_PLATFORM.md`
 
 ## [3.0.0] - 2026-07-31
 

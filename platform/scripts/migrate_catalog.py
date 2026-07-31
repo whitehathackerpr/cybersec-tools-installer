@@ -95,10 +95,22 @@ def tool_to_manifest(tool_id: str, category: str, tool: dict) -> dict:
 def custom_to_manifest(tool_id: str, tool: dict) -> dict:
     script = tool.get("script", "")
     filename = Path(script).name if script else f"{tool_id.replace('-', '_')}.py"
+    existing = FIRST / tool_id / "plugin.json"
+    if existing.exists():
+        try:
+            current = json.loads(existing.read_text(encoding="utf-8"))
+            # Keep curated first-party manifests; refresh description from config
+            if current.get("version") and current.get("ai", {}).get("capabilities"):
+                if tool.get("description"):
+                    current["description"] = tool["description"]
+                    current.setdefault("ai", {})["summary"] = tool["description"]
+                return current
+        except json.JSONDecodeError:
+            pass
     return {
         "id": tool_id,
         "name": tool_id,
-        "version": "1.0.0",
+        "version": "1.1.0",
         "author": "CyberSec OS",
         "description": tool.get("description", ""),
         "license": "MIT",
@@ -119,7 +131,7 @@ def custom_to_manifest(tool_id: str, tool: dict) -> dict:
         },
         "ai": {
             "summary": tool.get("description", ""),
-            "capabilities": ["utility"],
+            "capabilities": ["utility", "json-output"],
         },
     }
 
@@ -143,7 +155,6 @@ def main() -> int:
             )
             count += 1
 
-    custom_src = ROOT / "custom_tools"
     for tool_id, tool in data.get("custom_tools", {}).items():
         manifest = custom_to_manifest(tool_id, tool)
         out_dir = FIRST / tool_id
@@ -151,12 +162,12 @@ def main() -> int:
         (out_dir / "plugin.json").write_text(
             json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
         )
-        # Copy python source into plugin dir
+        # Prefer in-tree first-party entry scripts; only copy legacy custom_tools if missing
         script = tool.get("script")
         if script:
             src = ROOT / script
-            if src.exists():
-                dest = out_dir / src.name
+            dest = out_dir / Path(script).name
+            if src.exists() and src.resolve() != dest.resolve() and not dest.exists():
                 dest.write_bytes(src.read_bytes())
         count += 1
 

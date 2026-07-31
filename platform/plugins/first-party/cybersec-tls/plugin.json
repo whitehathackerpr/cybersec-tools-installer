@@ -1,0 +1,75 @@
+{
+  "id": "cybersec-tls",
+  "name": "cybersec-tls",
+  "version": "1.1.0",
+  "author": "CyberSec OS",
+  "description": "TLS certificate chain/protocol summary and expiry risk",
+  "homepage": null,
+  "icon": null,
+  "license": "MIT",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "process:spawn",
+    "fs:read",
+    "net"
+  ],
+  "category": "custom",
+  "tags": [
+    "custom",
+    "first-party",
+    "tls",
+    "compliance"
+  ],
+  "dependencies": [],
+  "install": {
+    "method": "python",
+    "package": null,
+    "aliases": [],
+    "go_package": null,
+    "repository": null,
+    "git_host": null,
+    "download_url": null,
+    "download_urls": null,
+    "binary": "cybersec-tls",
+    "version_args": [],
+    "checksum_sha256": null,
+    "snap_flags": [],
+    "script_path": "cybersec_tls.py",
+    "docker_image": null,
+    "packages": null
+  },
+  "entrypoints": {
+    "install": null,
+    "uninstall": null,
+    "update": null,
+    "launch": "cybersec-tls",
+    "configure": null,
+    "validate": null,
+    "healthCheck": "cybersec-tls",
+    "selfTest": "cybersec-tls",
+    "generateReport": null,
+    "aiContext": "first-party utility"
+  },
+  "docker": null,
+  "ai": {
+    "summary": "TLS certificate chain/protocol summary and expiry risk",
+    "capabilities": [
+      "tls-inspect",
+      "cert-expiry",
+      "findings",
+      "json-output"
+    ],
+    "mitre": [],
+    "owasp": []
+  },
+  "documentation": null,
+  "examples": [],
+  "update_url": null,
+  "signature": "cybersec-dev:b6285de3919f349b65b21145a6198c8474b7e11a6ddbbbcf7f6dd52e8a8bb9c4",
+  "checksum_sha256": "711ec637702f1b4fe72191af2cb3f6a4415775dd44d91ed59b3f019f1512ebdc"
+}

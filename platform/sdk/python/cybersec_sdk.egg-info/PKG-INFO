@@ -1,0 +1,53 @@
+Metadata-Version: 2.4
+Name: cybersec-sdk
+Version: 0.1.0
+Summary: CyberSec OS Plugin SDK for Python
+Author: CyberSec OS Contributors
+License: MIT
+Requires-Python: >=3.9
+Description-Content-Type: text/markdown
+Provides-Extra: dev
+Requires-Dist: pytest>=7.0; extra == "dev"
+Dynamic: requires-python
+
+# CyberSec OS Python Plugin SDK
+
+## Install
+
+```bash
+pip install -e platform/sdk/python
+```
+
+## Implement a plugin
+
+```python
+from cybersec_sdk import PluginBase, PluginContext, run_plugin_cli
+
+class MyPlugin(PluginBase):
+    plugin_id = "my-plugin"
+    name = "My Plugin"
+    version = "0.1.0"
+
+    def install(self, ctx: PluginContext):
+        return {"status": "installed"}
+
+    def launch(self, args, ctx: PluginContext) -> int:
+        print(args)
+        return 0
+
+if __name__ == "__main__":
+    run_plugin_cli(MyPlugin)
+```
+
+## Lifecycle commands
+
+```bash
+python my_plugin.py install
+python my_plugin.py launch -- --help
+python my_plugin.py health
+python my_plugin.py self-test
+python my_plugin.py manifest
+python my_plugin.py ai-context
+```
+
+See `examples/echo_plugin.py`.

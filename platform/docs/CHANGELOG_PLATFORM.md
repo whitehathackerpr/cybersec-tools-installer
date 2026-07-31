@@ -1,3 +1,21 @@
+## [Unreleased] — Daily-driver platform push
+
+### Added
+- Positioning docs: daily-driver story, [comparison.md](comparison.md), trust model in SECURITY / architecture
+- Install profiles: `daily`, `recon`, `web`, `password`, `forensics` (`cybersec install --profile`, `cybersec profiles`)
+- Doctor trust checks (signature enforce, keystore, checksum policy, backup env, container engine)
+- Workflow templates: `web-enum`, `ssl-audit`, `hash-crack-assist`; run by bundled name; `--report` hook
+- First-party **Custom Tools Excellence**: shared `cybersec_tools` lib, 11 tools with JSON findings envelope, docs in [custom-tools.md](custom-tools.md)
+- Workflows: `recon-to-report`, `url-triage`, `secrets-scan-repo`, `jwt-audit`
+- CI: `first-party-tools` pytest goldens + offline CLI smoke
+- Catalog curation script + `core` / `experimental` / `daily-driver` tags
+- Desktop: Library / Workflows / Settings wired to cybersec-core IPC (AI/Reports/Marketplace stubs)
+- CI: profile/workflow dry-run, backup smoke, catalog curate, optional desktop frontend build
+
+### Changed
+- Signature policy enforced via platform signer; binary checksum required when enforce env set
+- Official first-party signing via `plugin sign --official`
+
 ## [0.1.0] - 2026-07-31
 
 ### Added — CyberSec OS platform foundation
@@ -15,5 +33,5 @@
 
 ### Notes
 
-- Desktop UI, marketplace remote registry, and full agent suite continue in later phases.
+- Remote marketplace, team/Postgres, and full agent suite remain later phases.
 - Breaking path changes documented in `platform/docs/migration.md`.

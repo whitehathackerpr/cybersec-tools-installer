@@ -1,0 +1,15 @@
+{
+  "id": "recon",
+  "name": "Recon / enumeration",
+  "description": "Core discovery and subdomain / HTTP probe tools",
+  "tools": [
+    "cybersec-recon",
+    "nmap",
+    "masscan",
+    "naabu",
+    "amass",
+    "subfinder",
+    "httpx",
+    "theharvester"
+  ]
+}

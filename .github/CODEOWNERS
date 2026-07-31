@@ -1,0 +1,9 @@
+# Default owner for all paths (PR visibility; not required to merge).
+* @whitehathackerpr
+
+# Critical / security-sensitive areas
+.github/ @whitehathackerpr
+platform/core/ @whitehathackerpr
+install.sh @whitehathackerpr
+scripts/ @whitehathackerpr
+SECURITY.md @whitehathackerpr

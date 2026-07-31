@@ -30,11 +30,12 @@ impl Platform {
         let events = EventBus::new();
         let mut registry = PluginRegistry::new();
 
-        // Default bundled plugin locations relative to cwd / executable
+        // Default bundled plugin locations relative to cwd / executable.
+        // Later directories win — first-party must beat user data copies for signing/source paths.
         let mut dirs = plugin_dirs.to_vec();
+        dirs.push(paths.plugins.clone());
         dirs.push(PathBuf::from("platform/plugins/catalog"));
         dirs.push(PathBuf::from("platform/plugins/first-party"));
-        dirs.push(paths.plugins.clone());
 
         // Also search next to the binary
         if let Ok(exe) = std::env::current_exe() {
@@ -56,7 +57,10 @@ impl Platform {
         }
 
         let engine = InstallEngine::new(paths.clone(), host.clone(), db.clone(), events.clone());
-        let signer = PluginSigner::default_dev();
+        let signer = PluginSigner::from_paths(&paths).unwrap_or_else(|e| {
+            tracing::warn!("signing keystore unavailable ({e}); using ephemeral key");
+            PluginSigner::default_dev()
+        });
 
         // Ensure platform bin is usable in this process
         prepend_path(&paths.bin);
@@ -73,11 +77,39 @@ impl Platform {
     }
 
     pub async fn install(&self, id: &str, force: bool) -> Result<crate::install::InstallResult> {
-        self.engine.install(&self.registry, id, force).await
+        let manifest = self.registry.require(id)?;
+        self.signer.verify_manifest_policy(manifest)?;
+        self.engine
+            .install_with_signer(&self.registry, id, force, &self.signer)
+            .await
     }
 
     pub async fn update(&self, id: &str) -> Result<crate::install::InstallResult> {
+        let manifest = self.registry.require(id)?;
+        self.signer.verify_manifest_policy(manifest)?;
         self.engine.update(&self.registry, id).await
+    }
+
+    pub async fn install_profile(
+        &self,
+        profile: &str,
+        force: bool,
+    ) -> Result<Vec<crate::install::InstallResult>> {
+        let ids = crate::profiles::resolve(profile)?;
+        let mut results = Vec::new();
+        for id in ids {
+            match self.install(&id, force).await {
+                Ok(r) => results.push(r),
+                Err(e) => results.push(crate::install::InstallResult {
+                    plugin_id: id,
+                    method: "unknown".into(),
+                    status: "failed".into(),
+                    binary_path: None,
+                    message: e.to_string(),
+                }),
+            }
+        }
+        Ok(results)
     }
 
     pub async fn remove(&self, id: &str) -> Result<crate::install::InstallResult> {

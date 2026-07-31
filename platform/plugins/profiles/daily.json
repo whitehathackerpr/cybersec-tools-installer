@@ -1,0 +1,19 @@
+{
+  "id": "daily",
+  "name": "Daily driver starter",
+  "description": "Full first-party utility suite + lightweight recon starter",
+  "tools": [
+    "cybersec-recon",
+    "cybersec-hashident",
+    "cybersec-encoder",
+    "cybersec-subnet",
+    "cybersec-jwt",
+    "cybersec-secrets",
+    "cybersec-headers",
+    "cybersec-urlx",
+    "cybersec-tls",
+    "cybersec-passcheck",
+    "cybersec-scope",
+    "nmap"
+  ]
+}

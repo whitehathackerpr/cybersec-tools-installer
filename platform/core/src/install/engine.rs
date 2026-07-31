@@ -64,7 +64,55 @@ impl InstallEngine {
         }
 
         self.check_permissions(manifest)?;
+        let signer = crate::signing::PluginSigner::from_paths(&self.paths)
+            .unwrap_or_else(|_| crate::signing::PluginSigner::default_dev());
+        signer.verify_manifest_policy(manifest)?;
+        self.install_inner(registry, id, force, manifest).await
+    }
 
+    /// Install after caller already enforced signature policy with the platform signer.
+    pub async fn install_with_signer(
+        &self,
+        registry: &PluginRegistry,
+        id: &str,
+        force: bool,
+        signer: &crate::signing::PluginSigner,
+    ) -> Result<InstallResult> {
+        let manifest = registry.require(id)?;
+        if !manifest.supports_os(self.host.os) {
+            return Err(Error::UnsupportedOs {
+                id: id.to_string(),
+                os: self.host.os.to_string(),
+                arch: self.host.arch.as_str().to_string(),
+            });
+        }
+
+        if !force {
+            if let Some(existing) = self.db.get_installation(id).await? {
+                if existing.status == "installed" {
+                    return Ok(InstallResult {
+                        plugin_id: id.to_string(),
+                        method: existing.method,
+                        status: "skipped".into(),
+                        binary_path: existing.binary_path,
+                        message: "already installed".into(),
+                    });
+                }
+            }
+        }
+
+        self.check_permissions(manifest)?;
+        signer.verify_manifest_policy(manifest)?;
+        self.install_inner(registry, id, force, manifest).await
+    }
+
+    async fn install_inner(
+        &self,
+        _registry: &PluginRegistry,
+        id: &str,
+        _force: bool,
+        manifest: &PluginManifest,
+    ) -> Result<InstallResult> {
         let method = manifest
             .install
             .as_ref()

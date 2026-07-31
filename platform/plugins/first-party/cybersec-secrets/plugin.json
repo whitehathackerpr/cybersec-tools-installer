@@ -1,0 +1,75 @@
+{
+  "id": "cybersec-secrets",
+  "name": "cybersec-secrets",
+  "version": "1.1.0",
+  "author": "CyberSec OS",
+  "description": "Scan files/dirs for API keys/tokens via regex and entropy",
+  "homepage": null,
+  "icon": null,
+  "license": "MIT",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "process:spawn",
+    "fs:read"
+  ],
+  "category": "custom",
+  "tags": [
+    "custom",
+    "first-party",
+    "secrets",
+    "devsecops",
+    "CWE-798"
+  ],
+  "dependencies": [],
+  "install": {
+    "method": "python",
+    "package": null,
+    "aliases": [],
+    "go_package": null,
+    "repository": null,
+    "git_host": null,
+    "download_url": null,
+    "download_urls": null,
+    "binary": "cybersec-secrets",
+    "version_args": [],
+    "checksum_sha256": null,
+    "snap_flags": [],
+    "script_path": "cybersec_secrets.py",
+    "docker_image": null,
+    "packages": null
+  },
+  "entrypoints": {
+    "install": null,
+    "uninstall": null,
+    "update": null,
+    "launch": "cybersec-secrets",
+    "configure": null,
+    "validate": null,
+    "healthCheck": "cybersec-secrets",
+    "selfTest": "cybersec-secrets",
+    "generateReport": null,
+    "aiContext": "first-party utility"
+  },
+  "docker": null,
+  "ai": {
+    "summary": "Scan files/dirs for API keys/tokens via regex and entropy",
+    "capabilities": [
+      "secrets-scan",
+      "entropy",
+      "findings",
+      "json-output"
+    ],
+    "mitre": [],
+    "owasp": []
+  },
+  "documentation": null,
+  "examples": [],
+  "update_url": null,
+  "signature": "cybersec-dev:8c328fba667a835338f00cbcc7d9edd9e28e3a85089eef635ab5b37909fa1487",
+  "checksum_sha256": "8c611b09d47d39feaaf075a7f4c326628027636335d0c8ca479ff210b6dcd0ad"
+}

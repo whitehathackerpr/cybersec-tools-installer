@@ -1,22 +1,13 @@
 use async_trait::async_trait;
 
 use super::{command_exists, run_cmd, AdapterResult, Artifact, InstallAdapter};
+use crate::docker::{self, DockerRunProfile};
 use crate::error::Result;
 use crate::paths::PlatformPaths;
 use crate::platform::HostPlatform;
 use crate::plugin::PluginManifest;
 
 pub struct DockerAdapter;
-
-fn runtime(host: &HostPlatform) -> Option<&'static str> {
-    if host.has_docker {
-        Some("docker")
-    } else if host.has_podman {
-        Some("podman")
-    } else {
-        None
-    }
-}
 
 #[async_trait]
 impl InstallAdapter for DockerAdapter {
@@ -31,44 +22,37 @@ impl InstallAdapter for DockerAdapter {
     async fn install(
         &self,
         manifest: &PluginManifest,
-        _paths: &PlatformPaths,
+        paths: &PlatformPaths,
         host: &HostPlatform,
     ) -> Result<AdapterResult> {
-        let rt = runtime(host).ok_or_else(|| crate::Error::AdapterUnavailable("docker".into()))?;
-        let image = manifest
-            .docker
-            .as_ref()
-            .and_then(|d| d.image.clone())
-            .or_else(|| {
-                manifest
-                    .install
-                    .as_ref()
-                    .and_then(|i| i.docker_image.clone())
-            })
-            .ok_or_else(|| crate::Error::msg(format!("no docker image for {}", manifest.id)))?;
-
-        let tag = manifest
-            .docker
-            .as_ref()
-            .and_then(|d| d.tag.clone())
-            .unwrap_or_else(|| "latest".into());
-        let full = if image.contains(':') {
-            image
-        } else {
-            format!("{image}:{tag}")
-        };
-
-        run_cmd(rt, &["pull", &full]).await?;
+        let profile = DockerRunProfile::from_manifest(manifest)?;
+        docker::pull(host, &profile.image)?;
+        let shim = docker::write_docker_shim(paths, host, manifest)?;
 
         Ok(AdapterResult {
             method: "docker".into(),
-            binary_path: Some(full.clone()),
-            install_path: None,
-            artifacts: vec![Artifact {
-                path: full,
-                kind: "package".into(),
-            }],
+            binary_path: Some(shim.display().to_string()),
+            install_path: Some(profile.image.clone()),
+            artifacts: vec![
+                Artifact {
+                    path: profile.image,
+                    kind: "package".into(),
+                },
+                Artifact {
+                    path: shim.display().to_string(),
+                    kind: "symlink".into(),
+                },
+            ],
         })
+    }
+
+    async fn update(
+        &self,
+        manifest: &PluginManifest,
+        paths: &PlatformPaths,
+        host: &HostPlatform,
+    ) -> Result<AdapterResult> {
+        self.install(manifest, paths, host).await
     }
 
     async fn uninstall(
@@ -84,8 +68,16 @@ impl InstallAdapter for DockerAdapter {
         } else {
             return Ok(());
         };
-        for a in artifacts.iter().filter(|a| a.kind == "package") {
-            let _ = run_cmd(rt, &["rmi", &a.path]).await;
+        for a in artifacts {
+            match a.kind.as_str() {
+                "package" => {
+                    let _ = run_cmd(rt, &["rmi", &a.path]).await;
+                }
+                "symlink" | "binary" => {
+                    let _ = std::fs::remove_file(&a.path);
+                }
+                _ => {}
+            }
         }
         Ok(())
     }

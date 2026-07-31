@@ -94,6 +94,11 @@ impl InstallAdapter for BinaryAdapter {
 
         if let Some(exp) = &expected {
             DownloadCache::verify_file(&cached, exp)?;
+        } else if crate::signing::PluginSigner::require_checksum_env() {
+            return Err(Error::msg(format!(
+                "plugin {} binary download missing install.checksum_sha256 (CYBERSEC_REQUIRE_CHECKSUM/SIGNATURE set)",
+                manifest.id
+            )));
         }
 
         let binary_name = manifest

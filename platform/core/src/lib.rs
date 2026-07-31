@@ -6,15 +6,18 @@
 //! - Adapters: package managers, SQLite, HTTP cache
 
 pub mod ai;
+pub mod backup;
 pub mod cache;
 pub mod db;
 pub mod doctor;
+pub mod docker;
 pub mod error;
 pub mod events;
 pub mod install;
 pub mod paths;
 pub mod plugin;
 pub mod platform;
+pub mod profiles;
 pub mod reporting;
 pub mod services;
 pub mod signing;

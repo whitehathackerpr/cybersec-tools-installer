@@ -1,0 +1,75 @@
+{
+  "id": "cybersec-passcheck",
+  "name": "cybersec-passcheck",
+  "version": "1.1.0",
+  "author": "CyberSec OS",
+  "description": "Password entropy/policy checks with optional HIBP k-anonymity",
+  "homepage": null,
+  "icon": null,
+  "license": "MIT",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "process:spawn",
+    "fs:read",
+    "net"
+  ],
+  "category": "custom",
+  "tags": [
+    "custom",
+    "first-party",
+    "awareness",
+    "passwords"
+  ],
+  "dependencies": [],
+  "install": {
+    "method": "python",
+    "package": null,
+    "aliases": [],
+    "go_package": null,
+    "repository": null,
+    "git_host": null,
+    "download_url": null,
+    "download_urls": null,
+    "binary": "cybersec-passcheck",
+    "version_args": [],
+    "checksum_sha256": null,
+    "snap_flags": [],
+    "script_path": "cybersec_passcheck.py",
+    "docker_image": null,
+    "packages": null
+  },
+  "entrypoints": {
+    "install": null,
+    "uninstall": null,
+    "update": null,
+    "launch": "cybersec-passcheck",
+    "configure": null,
+    "validate": null,
+    "healthCheck": "cybersec-passcheck",
+    "selfTest": "cybersec-passcheck",
+    "generateReport": null,
+    "aiContext": "first-party utility"
+  },
+  "docker": null,
+  "ai": {
+    "summary": "Password entropy/policy checks with optional HIBP k-anonymity",
+    "capabilities": [
+      "password-strength",
+      "hibp-kanon",
+      "findings",
+      "json-output"
+    ],
+    "mitre": [],
+    "owasp": []
+  },
+  "documentation": null,
+  "examples": [],
+  "update_url": null,
+  "signature": "cybersec-dev:2ac109be309e5334aba216d0a51f60a97e8e36ab069c903c57ad4a49eb5d93b3",
+  "checksum_sha256": "290bd0ac81adf64052063b9910bfcebc2b431554f8084e45c98fd21ab9ddde6c"
+}

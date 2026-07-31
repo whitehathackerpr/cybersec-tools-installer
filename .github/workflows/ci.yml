@@ -20,18 +20,35 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - name: Migrate plugin catalog
         run: python platform/scripts/migrate_catalog.py
+      - name: Curate core / experimental tags
+        run: python platform/scripts/curate_catalog.py
       - name: Build
         run: cargo build -p cybersec
       - name: Unit tests
         run: cargo test -p cybersec-core -- --nocapture
       - name: Doctor smoke
         run: cargo run -p cybersec -- doctor
-      - name: List plugins smoke
-        run: cargo run -p cybersec -- list
-      - name: Plugin validate nmap
-        run: cargo run -p cybersec -- plugin validate nmap
-      - name: Workflow example
-        run: cargo run -p cybersec -- workflow example
+      - name: List plugins + profiles smoke
+        run: |
+          cargo run -p cybersec -- list
+          cargo run -p cybersec -- profiles
+      - name: Plugin validate core set
+        run: |
+          cargo run -p cybersec -- plugin validate nmap
+          cargo run -p cybersec -- plugin validate nuclei
+          cargo run -p cybersec -- plugin validate cybersec-recon
+      - name: Workflow example + dry-run
+        run: |
+          cargo run -p cybersec -- workflow example
+          cargo run -p cybersec -- workflow list
+          cargo run -p cybersec -- workflow run recon-basic --dry-run --var target=example.com
+      - name: Backup round-trip smoke
+        shell: bash
+        run: |
+          export CYBERSEC_BACKUP_PASSWORD='ci-test-password-not-secret'
+          cargo run -p cybersec -- backup create --password "$CYBERSEC_BACKUP_PASSWORD"
+          cargo run -p cybersec -- backup list
+          cargo run -p cybersec -- doctor
 
   python-sdk:
     runs-on: ubuntu-latest
@@ -41,6 +58,51 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install SDK
-        run: pip install -e platform/sdk/python
+        run: pip install -e "platform/sdk/python[dev]"
       - name: Import check
         run: python -c "from cybersec_sdk import PluginBase; print('ok')"
+      - name: SDK tests
+        run: pytest platform/sdk/python/tests -q
+      - name: Example plugin self-test
+        run: python platform/sdk/python/examples/echo_plugin.py self-test
+
+  first-party-tools:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install cybersec_tools
+        run: pip install -e "platform/plugins/first-party/_lib[dev]"
+      - name: Pytest goldens
+        run: pytest platform/plugins/first-party/_lib/tests -q
+      - name: CLI smoke (offline)
+        run: |
+          python platform/plugins/first-party/cybersec-hashident/cybersec_hashident.py 5f4dcc3b5aa765d61d8327deb882cf99 --json
+          python platform/plugins/first-party/cybersec-encoder/cybersec_encoder.py --list --json
+          python platform/plugins/first-party/cybersec-subnet/cybersec_subnet.py calc 192.168.0.0/24 --json
+          python platform/plugins/first-party/cybersec-jwt/cybersec_jwt.py 'eyJhbGciOiJub25lIn0.eyJzdWIiOiIxIn0.' --json
+          python platform/plugins/first-party/cybersec-passcheck/cybersec_passcheck.py 'password' --json
+          python platform/plugins/first-party/cybersec-scope/cybersec_scope.py --scope platform/plugins/first-party/cybersec-scope/scope.example.json app.example.com --json
+
+  desktop-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: System deps for Tauri
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf
+      - name: Migrate catalog
+        run: python platform/scripts/migrate_catalog.py
+      - name: Install + build desktop
+        working-directory: platform/desktop
+        run: |
+          npm install
+          npm run build
+        continue-on-error: true
