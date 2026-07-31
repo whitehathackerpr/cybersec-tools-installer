@@ -31,7 +31,7 @@ tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 uuid = { version = "1", features = ["v4", "serde"] }
 walkdir = "2"
-which = "6"
+which = "8"
 toml = "0.8"
 futures-util = "0.3"
 regex = "1"
