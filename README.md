@@ -154,7 +154,9 @@ platform/
 
 ## Contributing
 
-Open a pull request against `main` — direct pushes, force pushes, and deleting `main` are blocked by repository rulesets. Required CI must pass before merge. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+Open a pull request against `main` — direct pushes, force pushes, and deleting `main` are blocked by repository rulesets. Required CI must pass before merge.
+
+Community standards: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [SUPPORT.md](SUPPORT.md) · [GOVERNANCE.md](GOVERNANCE.md) · [SECURITY.md](SECURITY.md)
 
 ## Documentation
 
@@ -168,6 +170,9 @@ Open a pull request against `main` — direct pushes, force pushes, and deleting
 - [Signing](platform/docs/signing.md)
 - [Docker](platform/docs/docker.md)
 - [Contributing](CONTRIBUTING.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Support](SUPPORT.md)
+- [Governance](GOVERNANCE.md)
 - [Security](SECURITY.md)
 
 ## Legacy installer
