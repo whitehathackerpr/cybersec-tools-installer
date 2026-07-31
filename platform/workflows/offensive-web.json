@@ -1,0 +1,72 @@
+{
+  "id": "offensive-web",
+  "name": "Offensive web (authorized)",
+  "description": "AUTHORIZED ONLY — scope → webscan → httpx → nuclei → sqlmap. Illegal without permission.",
+  "version": "1.2.0",
+  "variables": {
+    "target": "https://example.com",
+    "scope_file": "platform/plugins/first-party/cybersec-scope/scope.example.json",
+    "sqlmap_extra": "--batch --level=1 --risk=1"
+  },
+  "steps": [
+    {
+      "id": "scope",
+      "name": "Confirm target in scope",
+      "plugin": "cybersec-scope",
+      "command": ["--scope", "{{scope_file}}", "{{target}}", "--json"],
+      "depends_on": [],
+      "condition": "always",
+      "capture_as": "scope_json",
+      "continue_on_error": true,
+      "timeout_secs": 30
+    },
+    {
+      "id": "webscan",
+      "name": "First-party webscan",
+      "plugin": "cybersec-webscan",
+      "command": ["{{target}}", "--i-am-authorized", "--json"],
+      "depends_on": ["scope"],
+      "capture_as": "webscan_json",
+      "continue_on_error": true,
+      "timeout_secs": 300
+    },
+    {
+      "id": "httpx",
+      "name": "HTTP probe",
+      "plugin": "httpx",
+      "command": ["-u", "{{target}}", "-silent", "-status-code"],
+      "depends_on": ["webscan"],
+      "capture_as": "httpx_out",
+      "continue_on_error": true,
+      "timeout_secs": 120
+    },
+    {
+      "id": "nuclei",
+      "name": "Nuclei templates",
+      "plugin": "nuclei",
+      "command": ["-u", "{{target}}", "-severity", "medium,high,critical", "-silent"],
+      "depends_on": ["httpx"],
+      "capture_as": "nuclei_out",
+      "continue_on_error": true,
+      "timeout_secs": 600
+    },
+    {
+      "id": "sqlmap",
+      "name": "sqlmap (operator-tuned)",
+      "plugin": "sqlmap",
+      "command": ["-u", "{{target}}", "--batch", "--level=1", "--risk=1"],
+      "depends_on": ["nuclei"],
+      "capture_as": "sqlmap_out",
+      "continue_on_error": true,
+      "timeout_secs": 600
+    },
+    {
+      "id": "done",
+      "name": "Complete",
+      "command": ["python", "-c", "print('offensive-web-complete — authorized use only')"],
+      "depends_on": ["sqlmap"],
+      "condition": "always",
+      "timeout_secs": 10
+    }
+  ]
+}

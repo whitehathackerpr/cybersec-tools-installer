@@ -1,0 +1,49 @@
+{
+  "id": "offensive-msf-help",
+  "name": "Metasploit smoke (authorized)",
+  "description": "AUTHORIZED ONLY — verifies msfconsole install (version; exit). Does not auto-exploit.",
+  "version": "1.2.0",
+  "variables": {
+    "target": "example.com",
+    "scope_file": "platform/plugins/first-party/cybersec-scope/scope.example.json"
+  },
+  "steps": [
+    {
+      "id": "scope",
+      "name": "Confirm engagement scope file present",
+      "plugin": "cybersec-scope",
+      "command": ["--scope", "{{scope_file}}", "{{target}}", "--json"],
+      "depends_on": [],
+      "condition": "always",
+      "capture_as": "scope_json",
+      "continue_on_error": true,
+      "timeout_secs": 30
+    },
+    {
+      "id": "warn",
+      "name": "Responsible use reminder",
+      "command": ["python", "-c", "print('AUTHORIZED USE ONLY — see platform/docs/responsible-use.md — no auto-exploit')"],
+      "depends_on": ["scope"],
+      "condition": "always",
+      "timeout_secs": 10
+    },
+    {
+      "id": "msf_version",
+      "name": "msfconsole version smoke",
+      "plugin": "metasploit-framework",
+      "command": ["-q", "-x", "version; exit"],
+      "depends_on": ["warn"],
+      "capture_as": "msf_out",
+      "continue_on_error": true,
+      "timeout_secs": 120
+    },
+    {
+      "id": "done",
+      "name": "Complete",
+      "command": ["python", "-c", "print('offensive-msf-help-complete')"],
+      "depends_on": ["msf_version"],
+      "condition": "always",
+      "timeout_secs": 10
+    }
+  ]
+}

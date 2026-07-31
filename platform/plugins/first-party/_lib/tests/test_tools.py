@@ -108,3 +108,130 @@ def test_cli_hashident_json(tmp_path: Path):
     data = json.loads(out.read_text(encoding="utf-8"))
     assert data["tool"] == "cybersec-hashident"
     assert data["data"]["results"]
+
+
+def test_webscan_requires_authorized():
+    from cybersec_tools.webscan import analyze, main
+
+    result = analyze("https://example.com", authorized=False)
+    assert result["ok"] is False
+    assert any("i-am-authorized" in e for e in result["errors"])
+    assert main(["https://example.com", "--json"]) == 2
+
+
+def test_webscan_cors_reflection(monkeypatch):
+    from cybersec_tools import webscan
+    from cybersec_tools.http_client import HttpResponse
+
+    def fake_request(url, **kwargs):
+        origin = (kwargs.get("headers") or {}).get("Origin", "")
+        headers = {}
+        if origin and origin != "null":
+            headers["Access-Control-Allow-Origin"] = origin
+            headers["Access-Control-Allow-Credentials"] = "true"
+        elif origin == "null":
+            headers["Access-Control-Allow-Origin"] = "null"
+        return HttpResponse(url=url, status=200, headers=headers, body=b"ok")
+
+    monkeypatch.setattr(webscan, "http_request", fake_request)
+    part = webscan.scan_cors("https://app.example.com", timeout=1.0, insecure=False)
+    titles = [f.title for f in part["findings"]]
+    assert any("reflects arbitrary Origin" in t for t in titles)
+
+
+def test_webscan_paths_sensitive(monkeypatch):
+    from cybersec_tools import webscan
+    from cybersec_tools.http_client import HttpResponse
+
+    def fake_request(url, **kwargs):
+        if url.endswith("/.env"):
+            return HttpResponse(url=url, status=200, headers={}, body=b"SECRET=1")
+        return HttpResponse(url=url, status=404, headers={}, body=b"")
+
+    monkeypatch.setattr(webscan, "http_request", fake_request)
+    part = webscan.scan_paths("https://app.example.com", timeout=1.0, insecure=False)
+    assert any(h["path"] == "/.env" for h in part["hits"])
+    assert any("/.env" in f.title for f in part["findings"])
+
+
+def test_authprobe_login_form(monkeypatch):
+    from cybersec_tools import authprobe
+    from cybersec_tools.http_client import HttpResponse
+
+    html = b'<html><form method="post"><input type="password" name="password"></form></html>'
+
+    def fake_request(url, **kwargs):
+        if url.rstrip("/").endswith("example.com") or url.endswith("example.com/"):
+            return HttpResponse(url=url, status=200, headers={}, body=html)
+        if "/login" in url:
+            return HttpResponse(url=url, status=200, headers={}, body=html)
+        return HttpResponse(url=url, status=404, headers={}, body=b"")
+
+    monkeypatch.setattr(authprobe, "http_request", fake_request)
+    result = authprobe.probe("https://example.com", authorized=True)
+    assert result["ok"] is True
+    assert result["data"]["surface_count"] >= 1
+    titles = [f["title"] for f in result["findings"]]
+    assert any("Login form" in t for t in titles)
+
+
+def test_authprobe_requires_authorized():
+    from cybersec_tools.authprobe import main, probe
+
+    result = probe("https://example.com", authorized=False)
+    assert result["ok"] is False
+    assert main(["https://example.com"]) == 2
+
+
+def test_urlx_follow_redirects_no_context_kw(monkeypatch):
+    """Regression: opener.open must not receive context= (Python 3.12+)."""
+    from cybersec_tools import urlx
+
+    class FakeResp:
+        status = 200
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+    opens = []
+
+    class FakeOpener:
+        def open(self, req, timeout=None, **kwargs):
+            opens.append({"timeout": timeout, "kwargs": kwargs})
+            assert "context" not in kwargs
+            return FakeResp()
+
+    monkeypatch.setattr(urlx.urllib.request, "build_opener", lambda *a, **k: FakeOpener())
+    out = urlx.follow_redirects("https://example.com/start", timeout=2.0, insecure=False)
+    assert opens
+    assert out["hops"][0]["status"] == 200
+
+
+def test_ethics_require_authorized(monkeypatch):
+    from cybersec_tools import ethics
+
+    monkeypatch.delenv("CYBERSEC_I_AM_AUTHORIZED", raising=False)
+    assert ethics.require_authorized(False, "t") is not None
+    assert ethics.require_authorized(True, "t") is None
+    monkeypatch.setenv("CYBERSEC_I_AM_AUTHORIZED", "1")
+    assert ethics.require_authorized(False, "t") is None
+
+
+def test_offensive_wrapper_denies_without_auth(monkeypatch):
+    from cybersec_tools.offensive_launch import main_sqli
+
+    monkeypatch.delenv("CYBERSEC_I_AM_AUTHORIZED", raising=False)
+    assert main_sqli(["--json"]) == 2
+
+
+def test_offensive_wrapper_missing_binary(monkeypatch):
+    from cybersec_tools import offensive_launch
+
+    monkeypatch.delenv("CYBERSEC_I_AM_AUTHORIZED", raising=False)
+    monkeypatch.setenv("CYBERSEC_I_AM_AUTHORIZED", "1")
+    monkeypatch.setattr(offensive_launch, "find_binary", lambda candidates: None)
+    code = offensive_launch.main_bruteforce(["--i-am-authorized", "--json"])
+    assert code == 1
