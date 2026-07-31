@@ -64,6 +64,9 @@ pub struct WorkflowRunOptions {
     pub variables: HashMap<String, String>,
     #[serde(default)]
     pub work_dir: Option<PathBuf>,
+    /// Operator acknowledged authorized use (also reads CYBERSEC_I_AM_AUTHORIZED).
+    #[serde(default)]
+    pub i_am_authorized: bool,
 }
 
 impl Default for WorkflowRunOptions {
@@ -72,6 +75,7 @@ impl Default for WorkflowRunOptions {
             dry_run: false,
             variables: HashMap::new(),
             work_dir: None,
+            i_am_authorized: false,
         }
     }
 }
@@ -393,6 +397,12 @@ pub fn bundled_names() -> Vec<&'static str> {
         "recon-basic",
         "docker-nmap",
         "web-enum",
+        "web-audit",
+        "web-deep-enum",
+        "web-full",
+        "offensive-web",
+        "offensive-creds",
+        "offensive-msf-help",
         "ssl-audit",
         "hash-crack-assist",
     ]

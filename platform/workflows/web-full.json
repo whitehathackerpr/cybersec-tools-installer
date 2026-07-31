@@ -1,0 +1,114 @@
+{
+  "id": "web-full",
+  "name": "Web full assessment",
+  "description": "First-party web-audit chain then catalog deep enum (continue_on_error if catalog tools missing)",
+  "version": "1.2.0",
+  "variables": {
+    "target": "https://example.com",
+    "scope_file": "platform/plugins/first-party/cybersec-scope/scope.example.json",
+    "wordlist": "platform/workflows/wordlists/web-mini.txt"
+  },
+  "steps": [
+    {
+      "id": "scope",
+      "name": "Confirm target in scope",
+      "plugin": "cybersec-scope",
+      "command": ["--scope", "{{scope_file}}", "{{target}}", "--json"],
+      "depends_on": [],
+      "condition": "always",
+      "capture_as": "scope_json",
+      "continue_on_error": true,
+      "timeout_secs": 30
+    },
+    {
+      "id": "recon",
+      "name": "Hardened recon",
+      "plugin": "cybersec-recon",
+      "command": ["{{target}}", "--only", "dns,http,tls", "--i-am-authorized", "--json"],
+      "depends_on": [],
+      "capture_as": "recon_json",
+      "continue_on_error": true,
+      "timeout_secs": 120
+    },
+    {
+      "id": "headers",
+      "name": "Header audit",
+      "plugin": "cybersec-headers",
+      "command": ["{{target}}", "--json"],
+      "depends_on": ["recon"],
+      "parallel_group": "fp_triage",
+      "capture_as": "headers_json",
+      "continue_on_error": true,
+      "timeout_secs": 60
+    },
+    {
+      "id": "tls",
+      "name": "TLS inspect",
+      "plugin": "cybersec-tls",
+      "command": ["{{target}}", "--json"],
+      "depends_on": ["recon"],
+      "parallel_group": "fp_triage",
+      "capture_as": "tls_json",
+      "continue_on_error": true,
+      "timeout_secs": 60
+    },
+    {
+      "id": "webscan",
+      "name": "Modular webscan",
+      "plugin": "cybersec-webscan",
+      "command": ["{{target}}", "--i-am-authorized", "--json"],
+      "depends_on": ["headers", "tls"],
+      "capture_as": "webscan_json",
+      "continue_on_error": true,
+      "timeout_secs": 300
+    },
+    {
+      "id": "authprobe",
+      "name": "Auth surface probe",
+      "plugin": "cybersec-authprobe",
+      "command": ["{{target}}", "--i-am-authorized", "--json"],
+      "depends_on": ["webscan"],
+      "capture_as": "authprobe_json",
+      "continue_on_error": true,
+      "timeout_secs": 180
+    },
+    {
+      "id": "httpx",
+      "name": "HTTP probe (catalog)",
+      "plugin": "httpx",
+      "command": ["-u", "{{target}}", "-silent", "-status-code"],
+      "depends_on": ["authprobe"],
+      "capture_as": "httpx_out",
+      "continue_on_error": true,
+      "timeout_secs": 120
+    },
+    {
+      "id": "ffuf",
+      "name": "Content discovery (catalog)",
+      "plugin": "ffuf",
+      "command": ["-u", "{{target}}/FUZZ", "-w", "{{wordlist}}", "-mc", "200,204,301,302,401,403", "-t", "20"],
+      "depends_on": ["httpx"],
+      "capture_as": "ffuf_out",
+      "continue_on_error": true,
+      "timeout_secs": 300
+    },
+    {
+      "id": "nuclei",
+      "name": "Nuclei templates (catalog)",
+      "plugin": "nuclei",
+      "command": ["-u", "{{target}}", "-severity", "medium,high,critical", "-silent"],
+      "depends_on": ["ffuf"],
+      "capture_as": "nuclei_out",
+      "continue_on_error": true,
+      "timeout_secs": 600
+    },
+    {
+      "id": "done",
+      "name": "Complete",
+      "command": ["python", "-c", "print('web-full-complete')"],
+      "depends_on": ["nuclei"],
+      "condition": "always",
+      "timeout_secs": 10
+    }
+  ]
+}

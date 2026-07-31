@@ -140,6 +140,13 @@ pub fn run_doctor(paths: &PlatformPaths, host: &HostPlatform) -> Result<DoctorRe
         },
     );
 
+    push(
+        &mut trust,
+        "offensive_auth_gate",
+        true,
+        "Offensive plugins/workflows require --i-am-authorized (or CYBERSEC_I_AM_AUTHORIZED=1). Unauthorized use is illegal.",
+    );
+
     let ok = paths.data.exists() && (host.has_python || host.has_git);
 
     Ok(DoctorReport {

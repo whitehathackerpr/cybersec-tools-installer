@@ -1,0 +1,94 @@
+{
+  "id": "web-audit",
+  "name": "Web audit (first-party)",
+  "description": "Scope-aware first-party web assessment: recon, headers, tls, urlx, webscan, authprobe",
+  "version": "1.2.0",
+  "variables": {
+    "target": "https://example.com",
+    "scope_file": "platform/plugins/first-party/cybersec-scope/scope.example.json"
+  },
+  "steps": [
+    {
+      "id": "scope",
+      "name": "Confirm target in scope",
+      "plugin": "cybersec-scope",
+      "command": ["--scope", "{{scope_file}}", "{{target}}", "--json"],
+      "depends_on": [],
+      "condition": "always",
+      "capture_as": "scope_json",
+      "continue_on_error": true,
+      "timeout_secs": 30
+    },
+    {
+      "id": "recon",
+      "name": "Hardened recon",
+      "plugin": "cybersec-recon",
+      "command": ["{{target}}", "--only", "dns,http,tls", "--i-am-authorized", "--json"],
+      "depends_on": [],
+      "capture_as": "recon_json",
+      "continue_on_error": true,
+      "timeout_secs": 120
+    },
+    {
+      "id": "headers",
+      "name": "Header audit",
+      "plugin": "cybersec-headers",
+      "command": ["{{target}}", "--json"],
+      "depends_on": ["recon"],
+      "parallel_group": "triage",
+      "capture_as": "headers_json",
+      "continue_on_error": true,
+      "timeout_secs": 60
+    },
+    {
+      "id": "tls",
+      "name": "TLS inspect",
+      "plugin": "cybersec-tls",
+      "command": ["{{target}}", "--json"],
+      "depends_on": ["recon"],
+      "parallel_group": "triage",
+      "capture_as": "tls_json",
+      "continue_on_error": true,
+      "timeout_secs": 60
+    },
+    {
+      "id": "urlx",
+      "name": "URL triage",
+      "plugin": "cybersec-urlx",
+      "command": ["{{target}}", "--json"],
+      "depends_on": ["recon"],
+      "parallel_group": "triage",
+      "capture_as": "urlx_json",
+      "continue_on_error": true,
+      "timeout_secs": 60
+    },
+    {
+      "id": "webscan",
+      "name": "Modular webscan",
+      "plugin": "cybersec-webscan",
+      "command": ["{{target}}", "--i-am-authorized", "--json"],
+      "depends_on": ["headers", "tls", "urlx"],
+      "capture_as": "webscan_json",
+      "continue_on_error": true,
+      "timeout_secs": 300
+    },
+    {
+      "id": "authprobe",
+      "name": "Auth surface probe",
+      "plugin": "cybersec-authprobe",
+      "command": ["{{target}}", "--i-am-authorized", "--json"],
+      "depends_on": ["webscan"],
+      "capture_as": "authprobe_json",
+      "continue_on_error": true,
+      "timeout_secs": 180
+    },
+    {
+      "id": "done",
+      "name": "Complete",
+      "command": ["python", "-c", "print('web-audit-complete')"],
+      "depends_on": ["authprobe"],
+      "condition": "always",
+      "timeout_secs": 10
+    }
+  ]
+}

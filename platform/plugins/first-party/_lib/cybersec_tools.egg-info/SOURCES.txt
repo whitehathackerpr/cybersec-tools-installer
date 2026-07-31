@@ -1,10 +1,12 @@
 pyproject.toml
 cybersec_tools/__init__.py
+cybersec_tools/authprobe.py
 cybersec_tools/bootstrap.py
 cybersec_tools/common.py
 cybersec_tools/encoder.py
 cybersec_tools/hashident.py
 cybersec_tools/headers.py
+cybersec_tools/http_client.py
 cybersec_tools/jwt_tool.py
 cybersec_tools/passcheck.py
 cybersec_tools/plugin_adapter.py
@@ -15,6 +17,7 @@ cybersec_tools/secrets.py
 cybersec_tools/subnet.py
 cybersec_tools/tls_tool.py
 cybersec_tools/urlx.py
+cybersec_tools/webscan.py
 cybersec_tools.egg-info/PKG-INFO
 cybersec_tools.egg-info/SOURCES.txt
 cybersec_tools.egg-info/dependency_links.txt
