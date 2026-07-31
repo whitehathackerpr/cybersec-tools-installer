@@ -1,0 +1,50 @@
+{
+  "id": "reaver",
+  "name": "Reaver",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "WPS PIN brute-force recovery tool",
+  "homepage": "https://github.com/t6x/reaver-wps-fork-t6x",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:apt",
+    "pkg:brew",
+    "pkg:winget",
+    "process:spawn"
+  ],
+  "category": "wireless",
+  "tags": [
+    "wireless",
+    "apt"
+  ],
+  "install": {
+    "method": "apt",
+    "package": "reaver",
+    "binary": "reaver",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "reaver",
+      "macos": "reaver",
+      "windows": "reaver"
+    }
+  },
+  "entrypoints": {
+    "launch": "reaver",
+    "healthCheck": "reaver"
+  },
+  "ai": {
+    "summary": "WPS PIN brute-force recovery tool",
+    "capabilities": [
+      "wireless"
+    ]
+  },
+  "examples": []
+}

@@ -1,0 +1,50 @@
+{
+  "id": "whatweb",
+  "name": "Whatweb",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "Web technology fingerprinting tool",
+  "homepage": "https://morningstarsecurity.com/research/whatweb",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:apt",
+    "pkg:brew",
+    "pkg:winget",
+    "process:spawn"
+  ],
+  "category": "web",
+  "tags": [
+    "web",
+    "apt"
+  ],
+  "install": {
+    "method": "apt",
+    "package": "whatweb",
+    "binary": "whatweb",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "whatweb",
+      "macos": "whatweb",
+      "windows": "whatweb"
+    }
+  },
+  "entrypoints": {
+    "launch": "whatweb",
+    "healthCheck": "whatweb"
+  },
+  "ai": {
+    "summary": "Web technology fingerprinting tool",
+    "capabilities": [
+      "web"
+    ]
+  },
+  "examples": []
+}

@@ -1,0 +1,49 @@
+{
+  "id": "wafw00f",
+  "name": "Wafw00F",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "Web Application Firewall detection tool",
+  "homepage": "https://github.com/EnableSecurity/wafw00f",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:pip",
+    "process:spawn",
+    "fs:write"
+  ],
+  "category": "web",
+  "tags": [
+    "web",
+    "pip"
+  ],
+  "install": {
+    "method": "pip",
+    "package": "wafw00f",
+    "binary": "wafw00f",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "wafw00f",
+      "macos": "wafw00f",
+      "windows": "wafw00f"
+    }
+  },
+  "entrypoints": {
+    "launch": "wafw00f",
+    "healthCheck": "wafw00f"
+  },
+  "ai": {
+    "summary": "Web Application Firewall detection tool",
+    "capabilities": [
+      "web"
+    ]
+  },
+  "examples": []
+}

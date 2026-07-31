@@ -1,0 +1,50 @@
+{
+  "id": "binwalk",
+  "name": "Binwalk",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "Firmware analysis and extraction tool",
+  "homepage": "https://github.com/ReFirmLabs/binwalk",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:apt",
+    "pkg:brew",
+    "pkg:winget",
+    "process:spawn"
+  ],
+  "category": "forensics",
+  "tags": [
+    "forensics",
+    "apt"
+  ],
+  "install": {
+    "method": "apt",
+    "package": "binwalk",
+    "binary": "binwalk",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "binwalk",
+      "macos": "binwalk",
+      "windows": "binwalk"
+    }
+  },
+  "entrypoints": {
+    "launch": "binwalk",
+    "healthCheck": "binwalk"
+  },
+  "ai": {
+    "summary": "Firmware analysis and extraction tool",
+    "capabilities": [
+      "forensics"
+    ]
+  },
+  "examples": []
+}

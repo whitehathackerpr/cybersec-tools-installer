@@ -1,0 +1,50 @@
+{
+  "id": "wapiti",
+  "name": "Wapiti",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "Web application vulnerability scanner (black-box)",
+  "homepage": "https://wapiti-scanner.github.io",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:apt",
+    "pkg:brew",
+    "pkg:winget",
+    "process:spawn"
+  ],
+  "category": "web",
+  "tags": [
+    "web",
+    "apt"
+  ],
+  "install": {
+    "method": "apt",
+    "package": "wapiti",
+    "binary": "wapiti",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "wapiti",
+      "macos": "wapiti",
+      "windows": "wapiti"
+    }
+  },
+  "entrypoints": {
+    "launch": "wapiti",
+    "healthCheck": "wapiti"
+  },
+  "ai": {
+    "summary": "Web application vulnerability scanner (black-box)",
+    "capabilities": [
+      "web"
+    ]
+  },
+  "examples": []
+}

@@ -1,0 +1,50 @@
+{
+  "id": "snort",
+  "name": "Snort",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "Network intrusion detection/prevention system",
+  "homepage": "https://www.snort.org",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:apt",
+    "pkg:brew",
+    "pkg:winget",
+    "process:spawn"
+  ],
+  "category": "network",
+  "tags": [
+    "network",
+    "apt"
+  ],
+  "install": {
+    "method": "apt",
+    "package": "snort",
+    "binary": "snort",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "snort",
+      "macos": "snort",
+      "windows": "snort"
+    }
+  },
+  "entrypoints": {
+    "launch": "snort",
+    "healthCheck": "snort"
+  },
+  "ai": {
+    "summary": "Network intrusion detection/prevention system",
+    "capabilities": [
+      "network"
+    ]
+  },
+  "examples": []
+}

@@ -1,0 +1,40 @@
+{
+  "id": "cybersec-subnet",
+  "name": "cybersec-subnet",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "CIDR/Subnet calculator and live host discovery",
+  "license": "MIT",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "process:spawn",
+    "fs:read",
+    "net"
+  ],
+  "category": "custom",
+  "tags": [
+    "custom",
+    "first-party"
+  ],
+  "install": {
+    "method": "python",
+    "script_path": "cybersec_subnet.py",
+    "binary": "cybersec-subnet"
+  },
+  "entrypoints": {
+    "launch": "cybersec-subnet",
+    "healthCheck": "cybersec-subnet",
+    "aiContext": "first-party utility"
+  },
+  "ai": {
+    "summary": "CIDR/Subnet calculator and live host discovery",
+    "capabilities": [
+      "utility"
+    ]
+  }
+}

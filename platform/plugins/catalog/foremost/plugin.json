@@ -1,0 +1,50 @@
+{
+  "id": "foremost",
+  "name": "Foremost",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "File carving and data recovery tool",
+  "homepage": "https://sourceforge.net/projects/foremost/",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:apt",
+    "pkg:brew",
+    "pkg:winget",
+    "process:spawn"
+  ],
+  "category": "forensics",
+  "tags": [
+    "forensics",
+    "apt"
+  ],
+  "install": {
+    "method": "apt",
+    "package": "foremost",
+    "binary": "foremost",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "foremost",
+      "macos": "foremost",
+      "windows": "foremost"
+    }
+  },
+  "entrypoints": {
+    "launch": "foremost",
+    "healthCheck": "foremost"
+  },
+  "ai": {
+    "summary": "File carving and data recovery tool",
+    "capabilities": [
+      "forensics"
+    ]
+  },
+  "examples": []
+}

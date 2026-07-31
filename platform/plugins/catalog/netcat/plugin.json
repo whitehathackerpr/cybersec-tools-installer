@@ -1,0 +1,54 @@
+{
+  "id": "netcat",
+  "name": "Netcat",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "TCP/UDP networking utility (Swiss army knife)",
+  "homepage": "https://nmap.org/ncat/",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:apt",
+    "pkg:brew",
+    "pkg:winget",
+    "process:spawn"
+  ],
+  "category": "network",
+  "tags": [
+    "network",
+    "apt"
+  ],
+  "install": {
+    "method": "apt",
+    "package": "ncat",
+    "aliases": [
+      "netcat-openbsd",
+      "ncat"
+    ],
+    "binary": "ncat",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "ncat",
+      "macos": "ncat",
+      "windows": "ncat"
+    }
+  },
+  "entrypoints": {
+    "launch": "ncat",
+    "healthCheck": "ncat"
+  },
+  "ai": {
+    "summary": "TCP/UDP networking utility (Swiss army knife)",
+    "capabilities": [
+      "network"
+    ]
+  },
+  "examples": []
+}

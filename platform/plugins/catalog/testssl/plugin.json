@@ -1,0 +1,44 @@
+{
+  "id": "testssl",
+  "name": "Testssl",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "Command-line TLS/SSL testing tool",
+  "homepage": "https://testssl.sh",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "process:spawn",
+    "net",
+    "fs:write"
+  ],
+  "category": "web",
+  "tags": [
+    "web",
+    "git"
+  ],
+  "install": {
+    "method": "git",
+    "repository": "drwetter/testssl.sh",
+    "binary": "testssl.sh",
+    "version_args": [
+      "--version"
+    ]
+  },
+  "entrypoints": {
+    "launch": "testssl.sh",
+    "healthCheck": "testssl.sh"
+  },
+  "ai": {
+    "summary": "Command-line TLS/SSL testing tool",
+    "capabilities": [
+      "web"
+    ]
+  },
+  "examples": []
+}

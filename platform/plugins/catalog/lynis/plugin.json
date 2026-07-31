@@ -1,0 +1,50 @@
+{
+  "id": "lynis",
+  "name": "Lynis",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "Security auditing tool for Unix/Linux systems",
+  "homepage": "https://cisofy.com/lynis/",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:apt",
+    "pkg:brew",
+    "pkg:winget",
+    "process:spawn"
+  ],
+  "category": "audit",
+  "tags": [
+    "audit",
+    "apt"
+  ],
+  "install": {
+    "method": "apt",
+    "package": "lynis",
+    "binary": "lynis",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "lynis",
+      "macos": "lynis",
+      "windows": "lynis"
+    }
+  },
+  "entrypoints": {
+    "launch": "lynis",
+    "healthCheck": "lynis"
+  },
+  "ai": {
+    "summary": "Security auditing tool for Unix/Linux systems",
+    "capabilities": [
+      "audit"
+    ]
+  },
+  "examples": []
+}

@@ -1,0 +1,50 @@
+{
+  "id": "nikto",
+  "name": "Nikto",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "Web server vulnerability scanner",
+  "homepage": "https://cirt.net/Nikto2",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:apt",
+    "pkg:brew",
+    "pkg:winget",
+    "process:spawn"
+  ],
+  "category": "web",
+  "tags": [
+    "web",
+    "apt"
+  ],
+  "install": {
+    "method": "apt",
+    "package": "nikto",
+    "binary": "nikto",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "nikto",
+      "macos": "nikto",
+      "windows": "nikto"
+    }
+  },
+  "entrypoints": {
+    "launch": "nikto",
+    "healthCheck": "nikto"
+  },
+  "ai": {
+    "summary": "Web server vulnerability scanner",
+    "capabilities": [
+      "web"
+    ]
+  },
+  "examples": []
+}

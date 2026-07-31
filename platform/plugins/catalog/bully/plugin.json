@@ -1,0 +1,50 @@
+{
+  "id": "bully",
+  "name": "Bully",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "WPS brute-force attack tool",
+  "homepage": "https://github.com/aanarchyy/bully",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:apt",
+    "pkg:brew",
+    "pkg:winget",
+    "process:spawn"
+  ],
+  "category": "wireless",
+  "tags": [
+    "wireless",
+    "apt"
+  ],
+  "install": {
+    "method": "apt",
+    "package": "bully",
+    "binary": "bully",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "bully",
+      "macos": "bully",
+      "windows": "bully"
+    }
+  },
+  "entrypoints": {
+    "launch": "bully",
+    "healthCheck": "bully"
+  },
+  "ai": {
+    "summary": "WPS brute-force attack tool",
+    "capabilities": [
+      "wireless"
+    ]
+  },
+  "examples": []
+}

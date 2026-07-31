@@ -1,0 +1,50 @@
+{
+  "id": "wifite",
+  "name": "Wifite",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "Automated wireless attack tool (WPA/WPS)",
+  "homepage": "https://github.com/derv82/wifite2",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:apt",
+    "pkg:brew",
+    "pkg:winget",
+    "process:spawn"
+  ],
+  "category": "wireless",
+  "tags": [
+    "wireless",
+    "apt"
+  ],
+  "install": {
+    "method": "apt",
+    "package": "wifite",
+    "binary": "wifite",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "wifite",
+      "macos": "wifite",
+      "windows": "wifite"
+    }
+  },
+  "entrypoints": {
+    "launch": "wifite",
+    "healthCheck": "wifite"
+  },
+  "ai": {
+    "summary": "Automated wireless attack tool (WPA/WPS)",
+    "capabilities": [
+      "wireless"
+    ]
+  },
+  "examples": []
+}

@@ -1,0 +1,44 @@
+{
+  "id": "gophish",
+  "name": "Gophish",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "Open-source phishing toolkit with web UI",
+  "homepage": "https://getgophish.com",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "process:spawn",
+    "net",
+    "fs:write"
+  ],
+  "category": "social_engineering",
+  "tags": [
+    "social_engineering",
+    "git"
+  ],
+  "install": {
+    "method": "git",
+    "repository": "gophish/gophish",
+    "binary": "gophish",
+    "version_args": [
+      "--version"
+    ]
+  },
+  "entrypoints": {
+    "launch": "gophish",
+    "healthCheck": "gophish"
+  },
+  "ai": {
+    "summary": "Open-source phishing toolkit with web UI",
+    "capabilities": [
+      "social_engineering"
+    ]
+  },
+  "examples": []
+}

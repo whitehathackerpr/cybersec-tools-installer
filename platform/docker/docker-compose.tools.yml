@@ -1,0 +1,11 @@
+# Example: run nmap via Docker when host package managers unavailable
+services:
+  nmap:
+    image: instrumentisto/nmap:latest
+    profiles: ["tools"]
+  nuclei:
+    image: projectdiscovery/nuclei:latest
+    profiles: ["tools"]
+  httpx:
+    image: projectdiscovery/httpx:latest
+    profiles: ["tools"]

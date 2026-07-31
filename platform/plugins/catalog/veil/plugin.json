@@ -1,0 +1,44 @@
+{
+  "id": "veil",
+  "name": "Veil",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "Payload generation framework for AV evasion",
+  "homepage": "https://github.com/Veil-Framework/Veil",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "process:spawn",
+    "net",
+    "fs:write"
+  ],
+  "category": "exploitation",
+  "tags": [
+    "exploitation",
+    "git"
+  ],
+  "install": {
+    "method": "git",
+    "repository": "Veil-Framework/Veil",
+    "binary": "veil",
+    "version_args": [
+      "--version"
+    ]
+  },
+  "entrypoints": {
+    "launch": "veil",
+    "healthCheck": "veil"
+  },
+  "ai": {
+    "summary": "Payload generation framework for AV evasion",
+    "capabilities": [
+      "exploitation"
+    ]
+  },
+  "examples": []
+}

@@ -1,0 +1,50 @@
+{
+  "id": "macchanger",
+  "name": "Macchanger",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "MAC address spoofing utility",
+  "homepage": "https://github.com/alobbs/macchanger",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:apt",
+    "pkg:brew",
+    "pkg:winget",
+    "process:spawn"
+  ],
+  "category": "network",
+  "tags": [
+    "network",
+    "apt"
+  ],
+  "install": {
+    "method": "apt",
+    "package": "macchanger",
+    "binary": "macchanger",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "macchanger",
+      "macos": "macchanger",
+      "windows": "macchanger"
+    }
+  },
+  "entrypoints": {
+    "launch": "macchanger",
+    "healthCheck": "macchanger"
+  },
+  "ai": {
+    "summary": "MAC address spoofing utility",
+    "capabilities": [
+      "network"
+    ]
+  },
+  "examples": []
+}

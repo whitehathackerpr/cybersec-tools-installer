@@ -1,0 +1,50 @@
+{
+  "id": "crunch",
+  "name": "Crunch",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "Custom wordlist generator",
+  "homepage": "https://sourceforge.net/projects/crunch-wordlist/",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:apt",
+    "pkg:brew",
+    "pkg:winget",
+    "process:spawn"
+  ],
+  "category": "passwords",
+  "tags": [
+    "passwords",
+    "apt"
+  ],
+  "install": {
+    "method": "apt",
+    "package": "crunch",
+    "binary": "crunch",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "crunch",
+      "macos": "crunch",
+      "windows": "crunch"
+    }
+  },
+  "entrypoints": {
+    "launch": "crunch",
+    "healthCheck": "crunch"
+  },
+  "ai": {
+    "summary": "Custom wordlist generator",
+    "capabilities": [
+      "passwords"
+    ]
+  },
+  "examples": []
+}

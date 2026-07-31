@@ -1,0 +1,50 @@
+{
+  "id": "hping3",
+  "name": "Hping3",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "TCP/IP packet assembler and analyzer",
+  "homepage": "http://www.hping.org",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:apt",
+    "pkg:brew",
+    "pkg:winget",
+    "process:spawn"
+  ],
+  "category": "network",
+  "tags": [
+    "network",
+    "apt"
+  ],
+  "install": {
+    "method": "apt",
+    "package": "hping3",
+    "binary": "hping3",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "hping3",
+      "macos": "hping3",
+      "windows": "hping3"
+    }
+  },
+  "entrypoints": {
+    "launch": "hping3",
+    "healthCheck": "hping3"
+  },
+  "ai": {
+    "summary": "TCP/IP packet assembler and analyzer",
+    "capabilities": [
+      "network"
+    ]
+  },
+  "examples": []
+}

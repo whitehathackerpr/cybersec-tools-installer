@@ -1,0 +1,50 @@
+{
+  "id": "fern-wifi-cracker",
+  "name": "Fern Wifi Cracker",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "GUI wireless security auditing tool",
+  "homepage": "https://github.com/savio-code/fern-wifi-cracker",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:apt",
+    "pkg:brew",
+    "pkg:winget",
+    "process:spawn"
+  ],
+  "category": "wireless",
+  "tags": [
+    "wireless",
+    "apt"
+  ],
+  "install": {
+    "method": "apt",
+    "package": "fern-wifi-cracker",
+    "binary": "fern-wifi-cracker",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "fern-wifi-cracker",
+      "macos": "fern-wifi-cracker",
+      "windows": "fern-wifi-cracker"
+    }
+  },
+  "entrypoints": {
+    "launch": "fern-wifi-cracker",
+    "healthCheck": "fern-wifi-cracker"
+  },
+  "ai": {
+    "summary": "GUI wireless security auditing tool",
+    "capabilities": [
+      "wireless"
+    ]
+  },
+  "examples": []
+}

@@ -1,0 +1,50 @@
+{
+  "id": "aircrack-ng",
+  "name": "Aircrack Ng",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "Complete suite for 802.11 WEP/WPA/WPA2 cracking",
+  "homepage": "https://www.aircrack-ng.org",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:apt",
+    "pkg:brew",
+    "pkg:winget",
+    "process:spawn"
+  ],
+  "category": "wireless",
+  "tags": [
+    "wireless",
+    "apt"
+  ],
+  "install": {
+    "method": "apt",
+    "package": "aircrack-ng",
+    "binary": "aircrack-ng",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "aircrack-ng",
+      "macos": "aircrack-ng",
+      "windows": "aircrack-ng"
+    }
+  },
+  "entrypoints": {
+    "launch": "aircrack-ng",
+    "healthCheck": "aircrack-ng"
+  },
+  "ai": {
+    "summary": "Complete suite for 802.11 WEP/WPA/WPA2 cracking",
+    "capabilities": [
+      "wireless"
+    ]
+  },
+  "examples": []
+}

@@ -1,0 +1,49 @@
+{
+  "id": "netexec",
+  "name": "Netexec",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "Network service exploitation tool (successor to CrackMapExec)",
+  "homepage": "https://github.com/Pennyw0rth/NetExec",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:pip",
+    "process:spawn",
+    "fs:write"
+  ],
+  "category": "exploitation",
+  "tags": [
+    "exploitation",
+    "pip"
+  ],
+  "install": {
+    "method": "pip",
+    "package": "netexec",
+    "binary": "nxc",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "netexec",
+      "macos": "netexec",
+      "windows": "netexec"
+    }
+  },
+  "entrypoints": {
+    "launch": "nxc",
+    "healthCheck": "nxc"
+  },
+  "ai": {
+    "summary": "Network service exploitation tool (successor to CrackMapExec)",
+    "capabilities": [
+      "exploitation"
+    ]
+  },
+  "examples": []
+}

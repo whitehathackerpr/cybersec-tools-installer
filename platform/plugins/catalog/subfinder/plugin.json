@@ -1,0 +1,45 @@
+{
+  "id": "subfinder",
+  "name": "Subfinder",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "Fast passive subdomain enumeration tool",
+  "homepage": "https://github.com/projectdiscovery/subfinder",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:go",
+    "process:spawn",
+    "net",
+    "fs:write"
+  ],
+  "category": "osint",
+  "tags": [
+    "osint",
+    "go"
+  ],
+  "install": {
+    "method": "go",
+    "go_package": "github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest",
+    "binary": "subfinder",
+    "version_args": [
+      "--version"
+    ]
+  },
+  "entrypoints": {
+    "launch": "subfinder",
+    "healthCheck": "subfinder"
+  },
+  "ai": {
+    "summary": "Fast passive subdomain enumeration tool",
+    "capabilities": [
+      "osint"
+    ]
+  },
+  "examples": []
+}

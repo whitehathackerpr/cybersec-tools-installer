@@ -1,0 +1,44 @@
+{
+  "id": "hash-identifier",
+  "name": "Hash Identifier",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "Hash type identification tool",
+  "homepage": "https://github.com/blackploit/hash-identifier",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "process:spawn",
+    "net",
+    "fs:write"
+  ],
+  "category": "passwords",
+  "tags": [
+    "passwords",
+    "git"
+  ],
+  "install": {
+    "method": "git",
+    "repository": "blackploit/hash-identifier",
+    "binary": "hash-identifier.py",
+    "version_args": [
+      "--version"
+    ]
+  },
+  "entrypoints": {
+    "launch": "hash-identifier.py",
+    "healthCheck": "hash-identifier.py"
+  },
+  "ai": {
+    "summary": "Hash type identification tool",
+    "capabilities": [
+      "passwords"
+    ]
+  },
+  "examples": []
+}

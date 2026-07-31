@@ -1,0 +1,50 @@
+{
+  "id": "yersinia",
+  "name": "Yersinia",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "Layer 2 protocol attack framework",
+  "homepage": "https://github.com/tomac/yersinia",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:apt",
+    "pkg:brew",
+    "pkg:winget",
+    "process:spawn"
+  ],
+  "category": "network",
+  "tags": [
+    "network",
+    "apt"
+  ],
+  "install": {
+    "method": "apt",
+    "package": "yersinia",
+    "binary": "yersinia",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "yersinia",
+      "macos": "yersinia",
+      "windows": "yersinia"
+    }
+  },
+  "entrypoints": {
+    "launch": "yersinia",
+    "healthCheck": "yersinia"
+  },
+  "ai": {
+    "summary": "Layer 2 protocol attack framework",
+    "capabilities": [
+      "network"
+    ]
+  },
+  "examples": []
+}

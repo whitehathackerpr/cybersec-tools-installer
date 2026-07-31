@@ -1,0 +1,45 @@
+{
+  "id": "gowitness",
+  "name": "Gowitness",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "Fast web screenshot utility using Chrome Headless",
+  "homepage": "https://github.com/sensepost/gowitness",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:go",
+    "process:spawn",
+    "net",
+    "fs:write"
+  ],
+  "category": "osint",
+  "tags": [
+    "osint",
+    "go"
+  ],
+  "install": {
+    "method": "go",
+    "go_package": "github.com/sensepost/gowitness@latest",
+    "binary": "gowitness",
+    "version_args": [
+      "--version"
+    ]
+  },
+  "entrypoints": {
+    "launch": "gowitness",
+    "healthCheck": "gowitness"
+  },
+  "ai": {
+    "summary": "Fast web screenshot utility using Chrome Headless",
+    "capabilities": [
+      "osint"
+    ]
+  },
+  "examples": []
+}

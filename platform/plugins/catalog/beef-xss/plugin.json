@@ -1,0 +1,50 @@
+{
+  "id": "beef-xss",
+  "name": "Beef Xss",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "Browser Exploitation Framework (XSS post-exploitation)",
+  "homepage": "https://beefproject.com",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:apt",
+    "pkg:brew",
+    "pkg:winget",
+    "process:spawn"
+  ],
+  "category": "web",
+  "tags": [
+    "web",
+    "apt"
+  ],
+  "install": {
+    "method": "apt",
+    "package": "beef-xss",
+    "binary": "beef-xss",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "beef-xss",
+      "macos": "beef-xss",
+      "windows": "beef-xss"
+    }
+  },
+  "entrypoints": {
+    "launch": "beef-xss",
+    "healthCheck": "beef-xss"
+  },
+  "ai": {
+    "summary": "Browser Exploitation Framework (XSS post-exploitation)",
+    "capabilities": [
+      "web"
+    ]
+  },
+  "examples": []
+}

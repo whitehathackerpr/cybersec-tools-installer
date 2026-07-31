@@ -1,0 +1,19 @@
+{
+  "name": "cybersec-local-marketplace",
+  "version": "0.1.0",
+  "verified_authors": ["CyberSec OS"],
+  "categories": [
+    "network",
+    "web",
+    "wireless",
+    "passwords",
+    "exploitation",
+    "forensics",
+    "osint",
+    "audit",
+    "sdr",
+    "social_engineering",
+    "custom"
+  ],
+  "premium": []
+}

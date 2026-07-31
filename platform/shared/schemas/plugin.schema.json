@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cybersec-os.dev/schemas/plugin.schema.json",
+  "title": "CyberSec OS Plugin Manifest",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "version",
+    "author",
+    "description",
+    "license",
+    "min_platform_version",
+    "os",
+    "permissions",
+    "category",
+    "entrypoints"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$",
+      "description": "Unique plugin identifier"
+    },
+    "name": { "type": "string", "minLength": 1 },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+(-[a-zA-Z0-9.]+)?$"
+    },
+    "author": { "type": "string" },
+    "homepage": { "type": "string", "format": "uri" },
+    "description": { "type": "string" },
+    "icon": { "type": "string" },
+    "license": { "type": "string" },
+    "min_platform_version": { "type": "string" },
+    "os": {
+      "type": "array",
+      "items": { "enum": ["linux", "macos", "windows"] },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "permissions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "net",
+          "fs:read",
+          "fs:write",
+          "process:spawn",
+          "pkg:apt",
+          "pkg:brew",
+          "pkg:winget",
+          "pkg:dnf",
+          "pkg:pacman",
+          "pkg:snap",
+          "pkg:pip",
+          "pkg:go",
+          "docker",
+          "root"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "category": { "type": "string" },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "properties": {
+          "id": { "type": "string" },
+          "version": { "type": "string" }
+        }
+      }
+    },
+    "install": {
+      "type": "object",
+      "required": ["method"],
+      "properties": {
+        "method": {
+          "enum": [
+            "apt",
+            "brew",
+            "winget",
+            "dnf",
+            "pacman",
+            "snap",
+            "pip",
+            "go",
+            "git",
+            "binary",
+            "docker",
+            "python",
+            "script"
+          ]
+        },
+        "package": { "type": "string" },
+        "aliases": { "type": "array", "items": { "type": "string" } },
+        "go_package": { "type": "string" },
+        "repository": { "type": "string" },
+        "git_host": { "type": "string" },
+        "download_url": { "type": "string" },
+        "download_urls": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "binary": { "type": "string" },
+        "version_args": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "checksum_sha256": { "type": "string" },
+        "snap_flags": { "type": "array", "items": { "type": "string" } },
+        "script_path": { "type": "string" },
+        "docker_image": { "type": "string" }
+      }
+    },
+    "entrypoints": {
+      "type": "object",
+      "properties": {
+        "install": { "type": "string" },
+        "uninstall": { "type": "string" },
+        "update": { "type": "string" },
+        "launch": { "type": "string" },
+        "configure": { "type": "string" },
+        "validate": { "type": "string" },
+        "healthCheck": { "type": "string" },
+        "selfTest": { "type": "string" },
+        "generateReport": { "type": "string" },
+        "aiContext": { "type": "string" }
+      }
+    },
+    "docker": {
+      "type": "object",
+      "properties": {
+        "image": { "type": "string" },
+        "tag": { "type": "string" },
+        "ports": { "type": "array", "items": { "type": "string" } },
+        "volumes": { "type": "array", "items": { "type": "string" } },
+        "env": { "type": "object", "additionalProperties": { "type": "string" } }
+      }
+    },
+    "ai": {
+      "type": "object",
+      "properties": {
+        "summary": { "type": "string" },
+        "capabilities": { "type": "array", "items": { "type": "string" } },
+        "mitre": { "type": "array", "items": { "type": "string" } },
+        "owasp": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "documentation": { "type": "string" },
+    "screenshots": { "type": "array", "items": { "type": "string" } },
+    "examples": { "type": "array", "items": { "type": "string" } },
+    "update_url": { "type": "string" },
+    "signature": { "type": "string" },
+    "checksum_sha256": { "type": "string" }
+  },
+  "additionalProperties": false
+}

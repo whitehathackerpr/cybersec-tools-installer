@@ -1,0 +1,40 @@
+{
+  "id": "cybersec-hashident",
+  "name": "cybersec-hashident",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "Fast multi-hash identifier and analyzer",
+  "license": "MIT",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "process:spawn",
+    "fs:read",
+    "net"
+  ],
+  "category": "custom",
+  "tags": [
+    "custom",
+    "first-party"
+  ],
+  "install": {
+    "method": "python",
+    "script_path": "cybersec_hashident.py",
+    "binary": "cybersec-hashident"
+  },
+  "entrypoints": {
+    "launch": "cybersec-hashident",
+    "healthCheck": "cybersec-hashident",
+    "aiContext": "first-party utility"
+  },
+  "ai": {
+    "summary": "Fast multi-hash identifier and analyzer",
+    "capabilities": [
+      "utility"
+    ]
+  }
+}

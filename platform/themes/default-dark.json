@@ -1,0 +1,10 @@
+{
+  "id": "default-dark",
+  "name": "Default Dark",
+  "tokens": {
+    "bg": "#0f1419",
+    "panel": "#171d25",
+    "text": "#e7ecf3",
+    "accent": "#3dd6c6"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "metasploit-framework",
+  "name": "Metasploit Framework",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "World's most used penetration testing framework",
+  "homepage": "https://www.metasploit.com",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "process:spawn",
+    "net",
+    "root"
+  ],
+  "category": "exploitation",
+  "tags": [
+    "exploitation",
+    "script"
+  ],
+  "install": {
+    "method": "binary",
+    "binary": "msfconsole",
+    "version_args": [
+      "--version"
+    ]
+  },
+  "entrypoints": {
+    "launch": "msfconsole",
+    "healthCheck": "msfconsole"
+  },
+  "ai": {
+    "summary": "World's most used penetration testing framework",
+    "capabilities": [
+      "exploitation"
+    ]
+  },
+  "examples": []
+}

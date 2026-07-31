@@ -1,0 +1,50 @@
+{
+  "id": "ffuf",
+  "name": "Ffuf",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "Fast web fuzzer written in Go",
+  "homepage": "https://github.com/ffuf/ffuf",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:apt",
+    "pkg:brew",
+    "pkg:winget",
+    "process:spawn"
+  ],
+  "category": "web",
+  "tags": [
+    "web",
+    "apt"
+  ],
+  "install": {
+    "method": "apt",
+    "package": "ffuf",
+    "binary": "ffuf",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "ffuf",
+      "macos": "ffuf",
+      "windows": "ffuf"
+    }
+  },
+  "entrypoints": {
+    "launch": "ffuf",
+    "healthCheck": "ffuf"
+  },
+  "ai": {
+    "summary": "Fast web fuzzer written in Go",
+    "capabilities": [
+      "web"
+    ]
+  },
+  "examples": []
+}

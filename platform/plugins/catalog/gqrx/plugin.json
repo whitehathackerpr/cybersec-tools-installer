@@ -1,0 +1,50 @@
+{
+  "id": "gqrx",
+  "name": "Gqrx",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "Open-source SDR receiver with GUI",
+  "homepage": "https://gqrx.dk",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:apt",
+    "pkg:brew",
+    "pkg:winget",
+    "process:spawn"
+  ],
+  "category": "sdr",
+  "tags": [
+    "sdr",
+    "apt"
+  ],
+  "install": {
+    "method": "apt",
+    "package": "gqrx-sdr",
+    "binary": "gqrx",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "gqrx-sdr",
+      "macos": "gqrx-sdr",
+      "windows": "gqrx"
+    }
+  },
+  "entrypoints": {
+    "launch": "gqrx",
+    "healthCheck": "gqrx"
+  },
+  "ai": {
+    "summary": "Open-source SDR receiver with GUI",
+    "capabilities": [
+      "sdr"
+    ]
+  },
+  "examples": []
+}

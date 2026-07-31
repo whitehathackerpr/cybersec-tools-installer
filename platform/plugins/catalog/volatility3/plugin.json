@@ -1,0 +1,49 @@
+{
+  "id": "volatility3",
+  "name": "Volatility3",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "Advanced memory forensics framework (Python 3)",
+  "homepage": "https://github.com/volatilityfoundation/volatility3",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:pip",
+    "process:spawn",
+    "fs:write"
+  ],
+  "category": "forensics",
+  "tags": [
+    "forensics",
+    "pip"
+  ],
+  "install": {
+    "method": "pip",
+    "package": "volatility3",
+    "binary": "vol",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "volatility3",
+      "macos": "volatility3",
+      "windows": "volatility3"
+    }
+  },
+  "entrypoints": {
+    "launch": "vol",
+    "healthCheck": "vol"
+  },
+  "ai": {
+    "summary": "Advanced memory forensics framework (Python 3)",
+    "capabilities": [
+      "forensics"
+    ]
+  },
+  "examples": []
+}

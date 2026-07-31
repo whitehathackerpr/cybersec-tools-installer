@@ -1,0 +1,50 @@
+{
+  "id": "john",
+  "name": "John",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "John the Ripper password cracker",
+  "homepage": "https://www.openwall.com/john/",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:apt",
+    "pkg:brew",
+    "pkg:winget",
+    "process:spawn"
+  ],
+  "category": "passwords",
+  "tags": [
+    "passwords",
+    "apt"
+  ],
+  "install": {
+    "method": "apt",
+    "package": "john",
+    "binary": "john",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "john",
+      "macos": "john",
+      "windows": "john"
+    }
+  },
+  "entrypoints": {
+    "launch": "john",
+    "healthCheck": "john"
+  },
+  "ai": {
+    "summary": "John the Ripper password cracker",
+    "capabilities": [
+      "passwords"
+    ]
+  },
+  "examples": []
+}

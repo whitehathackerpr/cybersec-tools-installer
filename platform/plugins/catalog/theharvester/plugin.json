@@ -1,0 +1,49 @@
+{
+  "id": "theharvester",
+  "name": "Theharvester",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "Email, subdomain, IP, and URL harvester",
+  "homepage": "https://github.com/laramies/theHarvester",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:pip",
+    "process:spawn",
+    "fs:write"
+  ],
+  "category": "osint",
+  "tags": [
+    "osint",
+    "pip"
+  ],
+  "install": {
+    "method": "pip",
+    "package": "theHarvester",
+    "binary": "theHarvester",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "theHarvester",
+      "macos": "theHarvester",
+      "windows": "theHarvester"
+    }
+  },
+  "entrypoints": {
+    "launch": "theHarvester",
+    "healthCheck": "theHarvester"
+  },
+  "ai": {
+    "summary": "Email, subdomain, IP, and URL harvester",
+    "capabilities": [
+      "osint"
+    ]
+  },
+  "examples": []
+}

@@ -1,0 +1,50 @@
+{
+  "id": "pixiewps",
+  "name": "Pixiewps",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "Offline WPS PIN brute-force via pixie-dust attack",
+  "homepage": "https://github.com/wiire-a/pixiewps",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:apt",
+    "pkg:brew",
+    "pkg:winget",
+    "process:spawn"
+  ],
+  "category": "wireless",
+  "tags": [
+    "wireless",
+    "apt"
+  ],
+  "install": {
+    "method": "apt",
+    "package": "pixiewps",
+    "binary": "pixiewps",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "pixiewps",
+      "macos": "pixiewps",
+      "windows": "pixiewps"
+    }
+  },
+  "entrypoints": {
+    "launch": "pixiewps",
+    "healthCheck": "pixiewps"
+  },
+  "ai": {
+    "summary": "Offline WPS PIN brute-force via pixie-dust attack",
+    "capabilities": [
+      "wireless"
+    ]
+  },
+  "examples": []
+}

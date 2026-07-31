@@ -1,0 +1,45 @@
+{
+  "id": "nuclei",
+  "name": "Nuclei",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "Template-based vulnerability scanner",
+  "homepage": "https://github.com/projectdiscovery/nuclei",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:go",
+    "process:spawn",
+    "net",
+    "fs:write"
+  ],
+  "category": "web",
+  "tags": [
+    "web",
+    "go"
+  ],
+  "install": {
+    "method": "go",
+    "go_package": "github.com/projectdiscovery/nuclei/v3/cmd/nuclei@latest",
+    "binary": "nuclei",
+    "version_args": [
+      "--version"
+    ]
+  },
+  "entrypoints": {
+    "launch": "nuclei",
+    "healthCheck": "nuclei"
+  },
+  "ai": {
+    "summary": "Template-based vulnerability scanner",
+    "capabilities": [
+      "web"
+    ]
+  },
+  "examples": []
+}

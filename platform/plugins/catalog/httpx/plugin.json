@@ -1,0 +1,45 @@
+{
+  "id": "httpx",
+  "name": "Httpx",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "Fast multi-purpose HTTP toolkit (probing, tech detect)",
+  "homepage": "https://github.com/projectdiscovery/httpx",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:go",
+    "process:spawn",
+    "net",
+    "fs:write"
+  ],
+  "category": "web",
+  "tags": [
+    "web",
+    "go"
+  ],
+  "install": {
+    "method": "go",
+    "go_package": "github.com/projectdiscovery/httpx/cmd/httpx@latest",
+    "binary": "httpx",
+    "version_args": [
+      "--version"
+    ]
+  },
+  "entrypoints": {
+    "launch": "httpx",
+    "healthCheck": "httpx"
+  },
+  "ai": {
+    "summary": "Fast multi-purpose HTTP toolkit (probing, tech detect)",
+    "capabilities": [
+      "web"
+    ]
+  },
+  "examples": []
+}

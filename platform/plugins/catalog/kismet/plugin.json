@@ -1,0 +1,50 @@
+{
+  "id": "kismet",
+  "name": "Kismet",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "Wireless network detector, sniffer, and IDS",
+  "homepage": "https://www.kismetwireless.net",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:apt",
+    "pkg:brew",
+    "pkg:winget",
+    "process:spawn"
+  ],
+  "category": "wireless",
+  "tags": [
+    "wireless",
+    "apt"
+  ],
+  "install": {
+    "method": "apt",
+    "package": "kismet",
+    "binary": "kismet",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "kismet",
+      "macos": "kismet",
+      "windows": "kismet"
+    }
+  },
+  "entrypoints": {
+    "launch": "kismet",
+    "healthCheck": "kismet"
+  },
+  "ai": {
+    "summary": "Wireless network detector, sniffer, and IDS",
+    "capabilities": [
+      "wireless"
+    ]
+  },
+  "examples": []
+}

@@ -1,0 +1,50 @@
+{
+  "id": "set",
+  "name": "Set",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "Social-Engineer Toolkit (phishing, credential harvesting)",
+  "homepage": "https://github.com/trustedsec/social-engineer-toolkit",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:apt",
+    "pkg:brew",
+    "pkg:winget",
+    "process:spawn"
+  ],
+  "category": "exploitation",
+  "tags": [
+    "exploitation",
+    "apt"
+  ],
+  "install": {
+    "method": "apt",
+    "package": "set",
+    "binary": "setoolkit",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "set",
+      "macos": "set",
+      "windows": "setoolkit"
+    }
+  },
+  "entrypoints": {
+    "launch": "setoolkit",
+    "healthCheck": "setoolkit"
+  },
+  "ai": {
+    "summary": "Social-Engineer Toolkit (phishing, credential harvesting)",
+    "capabilities": [
+      "exploitation"
+    ]
+  },
+  "examples": []
+}

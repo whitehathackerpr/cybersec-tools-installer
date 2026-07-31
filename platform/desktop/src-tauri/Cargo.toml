@@ -1,0 +1,21 @@
+[package]
+name = "cybersec-desktop"
+version = "0.1.0"
+description = "CyberSec OS desktop shell"
+authors = ["CyberSec OS"]
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-shell = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+cybersec-core = { path = "../../core" }
+tokio = { version = "1", features = ["full"] }
+
+[lib]
+name = "cybersec_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]

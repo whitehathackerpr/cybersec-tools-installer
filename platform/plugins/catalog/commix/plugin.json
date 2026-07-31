@@ -1,0 +1,50 @@
+{
+  "id": "commix",
+  "name": "Commix",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "Automated command injection exploitation tool",
+  "homepage": "https://commixproject.com",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:apt",
+    "pkg:brew",
+    "pkg:winget",
+    "process:spawn"
+  ],
+  "category": "web",
+  "tags": [
+    "web",
+    "apt"
+  ],
+  "install": {
+    "method": "apt",
+    "package": "commix",
+    "binary": "commix",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "commix",
+      "macos": "commix",
+      "windows": "commix"
+    }
+  },
+  "entrypoints": {
+    "launch": "commix",
+    "healthCheck": "commix"
+  },
+  "ai": {
+    "summary": "Automated command injection exploitation tool",
+    "capabilities": [
+      "web"
+    ]
+  },
+  "examples": []
+}

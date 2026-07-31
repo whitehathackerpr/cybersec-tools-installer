@@ -1,0 +1,40 @@
+{
+  "id": "cybersec-recon",
+  "name": "cybersec-recon",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "Multi-threaded target reconnaissance (DNS, ports, HTTP, SSL, tech stack)",
+  "license": "MIT",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "process:spawn",
+    "fs:read",
+    "net"
+  ],
+  "category": "custom",
+  "tags": [
+    "custom",
+    "first-party"
+  ],
+  "install": {
+    "method": "python",
+    "script_path": "cybersec_recon.py",
+    "binary": "cybersec-recon"
+  },
+  "entrypoints": {
+    "launch": "cybersec-recon",
+    "healthCheck": "cybersec-recon",
+    "aiContext": "first-party utility"
+  },
+  "ai": {
+    "summary": "Multi-threaded target reconnaissance (DNS, ports, HTTP, SSL, tech stack)",
+    "capabilities": [
+      "utility"
+    ]
+  }
+}

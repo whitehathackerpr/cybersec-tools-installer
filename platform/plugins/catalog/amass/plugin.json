@@ -1,0 +1,50 @@
+{
+  "id": "amass",
+  "name": "Amass",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "In-depth attack surface mapping and asset discovery",
+  "homepage": "https://github.com/owasp-amass/amass",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:apt",
+    "pkg:brew",
+    "pkg:winget",
+    "process:spawn"
+  ],
+  "category": "osint",
+  "tags": [
+    "osint",
+    "apt"
+  ],
+  "install": {
+    "method": "apt",
+    "package": "amass",
+    "binary": "amass",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "amass",
+      "macos": "amass",
+      "windows": "amass"
+    }
+  },
+  "entrypoints": {
+    "launch": "amass",
+    "healthCheck": "amass"
+  },
+  "ai": {
+    "summary": "In-depth attack surface mapping and asset discovery",
+    "capabilities": [
+      "osint"
+    ]
+  },
+  "examples": []
+}

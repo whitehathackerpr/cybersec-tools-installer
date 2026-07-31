@@ -1,0 +1,50 @@
+{
+  "id": "responder",
+  "name": "Responder",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "LLMNR, NBT-NS, and MDNS poisoner with rogue auth server",
+  "homepage": "https://github.com/lgandx/Responder",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:apt",
+    "pkg:brew",
+    "pkg:winget",
+    "process:spawn"
+  ],
+  "category": "network",
+  "tags": [
+    "network",
+    "apt"
+  ],
+  "install": {
+    "method": "apt",
+    "package": "responder",
+    "binary": "responder",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "responder",
+      "macos": "responder",
+      "windows": "responder"
+    }
+  },
+  "entrypoints": {
+    "launch": "responder",
+    "healthCheck": "responder"
+  },
+  "ai": {
+    "summary": "LLMNR, NBT-NS, and MDNS poisoner with rogue auth server",
+    "capabilities": [
+      "network"
+    ]
+  },
+  "examples": []
+}

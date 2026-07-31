@@ -1,0 +1,50 @@
+{
+  "id": "wpscan",
+  "name": "Wpscan",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "WordPress vulnerability scanner",
+  "homepage": "https://wpscan.com",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:apt",
+    "pkg:brew",
+    "pkg:winget",
+    "process:spawn"
+  ],
+  "category": "web",
+  "tags": [
+    "web",
+    "apt"
+  ],
+  "install": {
+    "method": "apt",
+    "package": "wpscan",
+    "binary": "wpscan",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "wpscan",
+      "macos": "wpscan",
+      "windows": "wpscan"
+    }
+  },
+  "entrypoints": {
+    "launch": "wpscan",
+    "healthCheck": "wpscan"
+  },
+  "ai": {
+    "summary": "WordPress vulnerability scanner",
+    "capabilities": [
+      "web"
+    ]
+  },
+  "examples": []
+}

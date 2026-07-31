@@ -1,0 +1,50 @@
+{
+  "id": "ettercap",
+  "name": "Ettercap",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "Comprehensive suite for MITM attacks",
+  "homepage": "https://www.ettercap-project.org",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:apt",
+    "pkg:brew",
+    "pkg:winget",
+    "process:spawn"
+  ],
+  "category": "network",
+  "tags": [
+    "network",
+    "apt"
+  ],
+  "install": {
+    "method": "apt",
+    "package": "ettercap-graphical",
+    "binary": "ettercap",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "ettercap-graphical",
+      "macos": "ettercap-graphical",
+      "windows": "ettercap"
+    }
+  },
+  "entrypoints": {
+    "launch": "ettercap",
+    "healthCheck": "ettercap"
+  },
+  "ai": {
+    "summary": "Comprehensive suite for MITM attacks",
+    "capabilities": [
+      "network"
+    ]
+  },
+  "examples": []
+}

@@ -1,0 +1,50 @@
+{
+  "id": "medusa",
+  "name": "Medusa",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "Speedy, parallel, modular brute-force login tool",
+  "homepage": "https://github.com/jmk-foofus/medusa",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:apt",
+    "pkg:brew",
+    "pkg:winget",
+    "process:spawn"
+  ],
+  "category": "passwords",
+  "tags": [
+    "passwords",
+    "apt"
+  ],
+  "install": {
+    "method": "apt",
+    "package": "medusa",
+    "binary": "medusa",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "medusa",
+      "macos": "medusa",
+      "windows": "medusa"
+    }
+  },
+  "entrypoints": {
+    "launch": "medusa",
+    "healthCheck": "medusa"
+  },
+  "ai": {
+    "summary": "Speedy, parallel, modular brute-force login tool",
+    "capabilities": [
+      "passwords"
+    ]
+  },
+  "examples": []
+}

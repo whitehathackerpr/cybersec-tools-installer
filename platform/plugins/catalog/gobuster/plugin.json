@@ -1,0 +1,50 @@
+{
+  "id": "gobuster",
+  "name": "Gobuster",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "Directory/file, DNS, VHost, S3, GCS, and TFTP busting tool",
+  "homepage": "https://github.com/OJ/gobuster",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:apt",
+    "pkg:brew",
+    "pkg:winget",
+    "process:spawn"
+  ],
+  "category": "web",
+  "tags": [
+    "web",
+    "apt"
+  ],
+  "install": {
+    "method": "apt",
+    "package": "gobuster",
+    "binary": "gobuster",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "gobuster",
+      "macos": "gobuster",
+      "windows": "gobuster"
+    }
+  },
+  "entrypoints": {
+    "launch": "gobuster",
+    "healthCheck": "gobuster"
+  },
+  "ai": {
+    "summary": "Directory/file, DNS, VHost, S3, GCS, and TFTP busting tool",
+    "capabilities": [
+      "web"
+    ]
+  },
+  "examples": []
+}

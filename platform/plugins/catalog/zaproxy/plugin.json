@@ -1,0 +1,46 @@
+{
+  "id": "zaproxy",
+  "name": "Zaproxy",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "OWASP Zed Attack Proxy for automated web security testing",
+  "homepage": "https://www.zaproxy.org",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:snap",
+    "process:spawn"
+  ],
+  "category": "web",
+  "tags": [
+    "web",
+    "snap"
+  ],
+  "install": {
+    "method": "snap",
+    "package": "zaproxy",
+    "binary": "zaproxy",
+    "version_args": [
+      "--version"
+    ],
+    "snap_flags": [
+      "--classic"
+    ]
+  },
+  "entrypoints": {
+    "launch": "zaproxy",
+    "healthCheck": "zaproxy"
+  },
+  "ai": {
+    "summary": "OWASP Zed Attack Proxy for automated web security testing",
+    "capabilities": [
+      "web"
+    ]
+  },
+  "examples": []
+}

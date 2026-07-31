@@ -1,0 +1,50 @@
+{
+  "id": "hashcat",
+  "name": "Hashcat",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "World's fastest GPU-based password recovery",
+  "homepage": "https://hashcat.net/hashcat/",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:apt",
+    "pkg:brew",
+    "pkg:winget",
+    "process:spawn"
+  ],
+  "category": "passwords",
+  "tags": [
+    "passwords",
+    "apt"
+  ],
+  "install": {
+    "method": "apt",
+    "package": "hashcat",
+    "binary": "hashcat",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "hashcat",
+      "macos": "hashcat",
+      "windows": "hashcat"
+    }
+  },
+  "entrypoints": {
+    "launch": "hashcat",
+    "healthCheck": "hashcat"
+  },
+  "ai": {
+    "summary": "World's fastest GPU-based password recovery",
+    "capabilities": [
+      "passwords"
+    ]
+  },
+  "examples": []
+}

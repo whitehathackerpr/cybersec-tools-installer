@@ -1,0 +1,40 @@
+{
+  "id": "cybersec-encoder",
+  "name": "cybersec-encoder",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "Multi-format encoder/decoder (Base64, Hex, URL, HTML, Rot13, XOR, JWT)",
+  "license": "MIT",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "process:spawn",
+    "fs:read",
+    "net"
+  ],
+  "category": "custom",
+  "tags": [
+    "custom",
+    "first-party"
+  ],
+  "install": {
+    "method": "python",
+    "script_path": "cybersec_encoder.py",
+    "binary": "cybersec-encoder"
+  },
+  "entrypoints": {
+    "launch": "cybersec-encoder",
+    "healthCheck": "cybersec-encoder",
+    "aiContext": "first-party utility"
+  },
+  "ai": {
+    "summary": "Multi-format encoder/decoder (Base64, Hex, URL, HTML, Rot13, XOR, JWT)",
+    "capabilities": [
+      "utility"
+    ]
+  }
+}

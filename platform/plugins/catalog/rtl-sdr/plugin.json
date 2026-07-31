@@ -1,0 +1,50 @@
+{
+  "id": "rtl-sdr",
+  "name": "Rtl Sdr",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "RTL-SDR hardware support and utilities",
+  "homepage": "https://osmocom.org/projects/rtl-sdr",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:apt",
+    "pkg:brew",
+    "pkg:winget",
+    "process:spawn"
+  ],
+  "category": "sdr",
+  "tags": [
+    "sdr",
+    "apt"
+  ],
+  "install": {
+    "method": "apt",
+    "package": "rtl-sdr",
+    "binary": "rtl_test",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "rtl-sdr",
+      "macos": "rtl-sdr",
+      "windows": "rtl_test"
+    }
+  },
+  "entrypoints": {
+    "launch": "rtl_test",
+    "healthCheck": "rtl_test"
+  },
+  "ai": {
+    "summary": "RTL-SDR hardware support and utilities",
+    "capabilities": [
+      "sdr"
+    ]
+  },
+  "examples": []
+}

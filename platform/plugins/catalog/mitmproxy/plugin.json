@@ -1,0 +1,49 @@
+{
+  "id": "mitmproxy",
+  "name": "Mitmproxy",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "Interactive TLS-capable HTTP/HTTPS proxy",
+  "homepage": "https://mitmproxy.org",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:pip",
+    "process:spawn",
+    "fs:write"
+  ],
+  "category": "network",
+  "tags": [
+    "network",
+    "pip"
+  ],
+  "install": {
+    "method": "pip",
+    "package": "mitmproxy",
+    "binary": "mitmproxy",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "mitmproxy",
+      "macos": "mitmproxy",
+      "windows": "mitmproxy"
+    }
+  },
+  "entrypoints": {
+    "launch": "mitmproxy",
+    "healthCheck": "mitmproxy"
+  },
+  "ai": {
+    "summary": "Interactive TLS-capable HTTP/HTTPS proxy",
+    "capabilities": [
+      "network"
+    ]
+  },
+  "examples": []
+}

@@ -1,0 +1,50 @@
+{
+  "id": "nmap",
+  "name": "Nmap",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "Network scanner for security auditing and port scanning",
+  "homepage": "https://nmap.org",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:apt",
+    "pkg:brew",
+    "pkg:winget",
+    "process:spawn"
+  ],
+  "category": "network",
+  "tags": [
+    "network",
+    "apt"
+  ],
+  "install": {
+    "method": "apt",
+    "package": "nmap",
+    "binary": "nmap",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "nmap",
+      "macos": "nmap",
+      "windows": "nmap"
+    }
+  },
+  "entrypoints": {
+    "launch": "nmap",
+    "healthCheck": "nmap"
+  },
+  "ai": {
+    "summary": "Network scanner for security auditing and port scanning",
+    "capabilities": [
+      "network"
+    ]
+  },
+  "examples": []
+}

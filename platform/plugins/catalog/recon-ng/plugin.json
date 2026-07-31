@@ -1,0 +1,44 @@
+{
+  "id": "recon-ng",
+  "name": "Recon Ng",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "Full-featured web reconnaissance framework",
+  "homepage": "https://github.com/lanmaster53/recon-ng",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "process:spawn",
+    "net",
+    "fs:write"
+  ],
+  "category": "osint",
+  "tags": [
+    "osint",
+    "git"
+  ],
+  "install": {
+    "method": "git",
+    "repository": "lanmaster53/recon-ng",
+    "binary": "recon-ng",
+    "version_args": [
+      "--version"
+    ]
+  },
+  "entrypoints": {
+    "launch": "recon-ng",
+    "healthCheck": "recon-ng"
+  },
+  "ai": {
+    "summary": "Full-featured web reconnaissance framework",
+    "capabilities": [
+      "osint"
+    ]
+  },
+  "examples": []
+}

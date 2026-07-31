@@ -1,0 +1,45 @@
+{
+  "id": "naabu",
+  "name": "Naabu",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "Fast SYN/CONNECT port scanner written in Go",
+  "homepage": "https://github.com/projectdiscovery/naabu",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:go",
+    "process:spawn",
+    "net",
+    "fs:write"
+  ],
+  "category": "network",
+  "tags": [
+    "network",
+    "go"
+  ],
+  "install": {
+    "method": "go",
+    "go_package": "github.com/projectdiscovery/naabu/v2/cmd/naabu@latest",
+    "binary": "naabu",
+    "version_args": [
+      "--version"
+    ]
+  },
+  "entrypoints": {
+    "launch": "naabu",
+    "healthCheck": "naabu"
+  },
+  "ai": {
+    "summary": "Fast SYN/CONNECT port scanner written in Go",
+    "capabilities": [
+      "network"
+    ]
+  },
+  "examples": []
+}

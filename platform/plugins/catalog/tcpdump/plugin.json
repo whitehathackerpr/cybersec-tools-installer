@@ -1,0 +1,50 @@
+{
+  "id": "tcpdump",
+  "name": "Tcpdump",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "Command-line network packet analyzer",
+  "homepage": "https://www.tcpdump.org",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:apt",
+    "pkg:brew",
+    "pkg:winget",
+    "process:spawn"
+  ],
+  "category": "network",
+  "tags": [
+    "network",
+    "apt"
+  ],
+  "install": {
+    "method": "apt",
+    "package": "tcpdump",
+    "binary": "tcpdump",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "tcpdump",
+      "macos": "tcpdump",
+      "windows": "tcpdump"
+    }
+  },
+  "entrypoints": {
+    "launch": "tcpdump",
+    "healthCheck": "tcpdump"
+  },
+  "ai": {
+    "summary": "Command-line network packet analyzer",
+    "capabilities": [
+      "network"
+    ]
+  },
+  "examples": []
+}

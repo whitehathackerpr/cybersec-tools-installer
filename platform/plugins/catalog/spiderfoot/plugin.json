@@ -1,0 +1,49 @@
+{
+  "id": "spiderfoot",
+  "name": "Spiderfoot",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "OSINT automation and intelligence platform",
+  "homepage": "https://github.com/smicallef/spiderfoot",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:pip",
+    "process:spawn",
+    "fs:write"
+  ],
+  "category": "osint",
+  "tags": [
+    "osint",
+    "pip"
+  ],
+  "install": {
+    "method": "pip",
+    "package": "spiderfoot",
+    "binary": "spiderfoot",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "spiderfoot",
+      "macos": "spiderfoot",
+      "windows": "spiderfoot"
+    }
+  },
+  "entrypoints": {
+    "launch": "spiderfoot",
+    "healthCheck": "spiderfoot"
+  },
+  "ai": {
+    "summary": "OSINT automation and intelligence platform",
+    "capabilities": [
+      "osint"
+    ]
+  },
+  "examples": []
+}

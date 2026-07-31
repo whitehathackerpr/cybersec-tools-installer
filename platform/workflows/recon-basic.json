@@ -1,0 +1,36 @@
+{
+  "id": "recon-basic",
+  "name": "Basic Recon Pipeline",
+  "description": "subfinder → httpx → nuclei → report",
+  "version": "1.0.0",
+  "variables": { "target": "example.com" },
+  "steps": [
+    {
+      "id": "subfinder",
+      "name": "Enumerate subdomains",
+      "plugin": "subfinder",
+      "command": ["-d", "{{target}}"],
+      "depends_on": []
+    },
+    {
+      "id": "httpx",
+      "name": "Probe HTTP",
+      "plugin": "httpx",
+      "command": ["-l", "subdomains.txt"],
+      "depends_on": ["subfinder"]
+    },
+    {
+      "id": "nuclei",
+      "name": "Scan templates",
+      "plugin": "nuclei",
+      "command": ["-l", "alive.txt"],
+      "depends_on": ["httpx"]
+    },
+    {
+      "id": "report",
+      "name": "Generate report",
+      "command": ["report"],
+      "depends_on": ["nuclei"]
+    }
+  ]
+}

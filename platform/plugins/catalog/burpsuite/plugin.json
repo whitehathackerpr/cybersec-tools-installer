@@ -1,0 +1,44 @@
+{
+  "id": "burpsuite",
+  "name": "Burpsuite",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "Web application security testing platform (Community Edition)",
+  "homepage": "https://portswigger.net/burp",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "net",
+    "fs:write",
+    "process:spawn"
+  ],
+  "category": "web",
+  "tags": [
+    "web",
+    "binary"
+  ],
+  "install": {
+    "method": "binary",
+    "download_url": "https://portswigger.net/burp/releases/download?product=community&type=LinuxArm64",
+    "binary": "burpsuite",
+    "version_args": [
+      "--version"
+    ]
+  },
+  "entrypoints": {
+    "launch": "burpsuite",
+    "healthCheck": "burpsuite"
+  },
+  "ai": {
+    "summary": "Web application security testing platform (Community Edition)",
+    "capabilities": [
+      "web"
+    ]
+  },
+  "examples": []
+}

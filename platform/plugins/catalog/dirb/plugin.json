@@ -1,0 +1,50 @@
+{
+  "id": "dirb",
+  "name": "Dirb",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "Web content brute-force scanner",
+  "homepage": "https://dirb.sourceforge.net",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:apt",
+    "pkg:brew",
+    "pkg:winget",
+    "process:spawn"
+  ],
+  "category": "web",
+  "tags": [
+    "web",
+    "apt"
+  ],
+  "install": {
+    "method": "apt",
+    "package": "dirb",
+    "binary": "dirb",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "dirb",
+      "macos": "dirb",
+      "windows": "dirb"
+    }
+  },
+  "entrypoints": {
+    "launch": "dirb",
+    "healthCheck": "dirb"
+  },
+  "ai": {
+    "summary": "Web content brute-force scanner",
+    "capabilities": [
+      "web"
+    ]
+  },
+  "examples": []
+}

@@ -1,0 +1,31 @@
+[package]
+name = "cybersec-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "CyberSec OS platform core — install engine, plugins, persistence"
+
+[dependencies]
+anyhow.workspace = true
+async-trait.workspace = true
+chrono.workspace = true
+dirs.workspace = true
+hex.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+sqlx.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+walkdir.workspace = true
+which.workspace = true
+toml.workspace = true
+futures-util.workspace = true
+regex.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+tokio = { workspace = true, features = ["full", "test-util"] }

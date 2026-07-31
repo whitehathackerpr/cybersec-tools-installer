@@ -1,0 +1,50 @@
+{
+  "id": "sqlmap",
+  "name": "Sqlmap",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "Automatic SQL injection and database takeover tool",
+  "homepage": "https://sqlmap.org",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:apt",
+    "pkg:brew",
+    "pkg:winget",
+    "process:spawn"
+  ],
+  "category": "web",
+  "tags": [
+    "web",
+    "apt"
+  ],
+  "install": {
+    "method": "apt",
+    "package": "sqlmap",
+    "binary": "sqlmap",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "sqlmap",
+      "macos": "sqlmap",
+      "windows": "sqlmap"
+    }
+  },
+  "entrypoints": {
+    "launch": "sqlmap",
+    "healthCheck": "sqlmap"
+  },
+  "ai": {
+    "summary": "Automatic SQL injection and database takeover tool",
+    "capabilities": [
+      "web"
+    ]
+  },
+  "examples": []
+}

@@ -1,0 +1,45 @@
+{
+  "id": "evilginx2",
+  "name": "Evilginx2",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "Man-in-the-middle attack framework for phishing credentials",
+  "homepage": "https://github.com/kgretzky/evilginx2",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:go",
+    "process:spawn",
+    "net",
+    "fs:write"
+  ],
+  "category": "social_engineering",
+  "tags": [
+    "social_engineering",
+    "go"
+  ],
+  "install": {
+    "method": "go",
+    "go_package": "github.com/kgretzky/evilginx2@latest",
+    "binary": "evilginx",
+    "version_args": [
+      "--version"
+    ]
+  },
+  "entrypoints": {
+    "launch": "evilginx",
+    "healthCheck": "evilginx"
+  },
+  "ai": {
+    "summary": "Man-in-the-middle attack framework for phishing credentials",
+    "capabilities": [
+      "social_engineering"
+    ]
+  },
+  "examples": []
+}

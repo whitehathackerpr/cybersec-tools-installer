@@ -1,0 +1,5 @@
+# Default platform policy
+telemetry = false
+allow_untrusted_plugins = false
+require_checksums_for_binary = true
+max_parallel_downloads = 4

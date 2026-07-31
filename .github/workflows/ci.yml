@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Migrate plugin catalog
+        run: python platform/scripts/migrate_catalog.py
+      - name: Build
+        run: cargo build -p cybersec
+      - name: Unit tests
+        run: cargo test -p cybersec-core -- --nocapture
+      - name: Doctor smoke
+        run: cargo run -p cybersec -- doctor
+      - name: List plugins smoke
+        run: cargo run -p cybersec -- list
+      - name: Plugin validate nmap
+        run: cargo run -p cybersec -- plugin validate nmap
+      - name: Workflow example
+        run: cargo run -p cybersec -- workflow example
+
+  python-sdk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install SDK
+        run: pip install -e platform/sdk/python
+      - name: Import check
+        run: python -c "from cybersec_sdk import PluginBase; print('ok')"

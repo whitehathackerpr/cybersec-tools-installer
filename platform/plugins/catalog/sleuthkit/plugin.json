@@ -1,0 +1,50 @@
+{
+  "id": "sleuthkit",
+  "name": "Sleuthkit",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "Collection of forensic analysis CLI tools",
+  "homepage": "https://www.sleuthkit.org",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:apt",
+    "pkg:brew",
+    "pkg:winget",
+    "process:spawn"
+  ],
+  "category": "forensics",
+  "tags": [
+    "forensics",
+    "apt"
+  ],
+  "install": {
+    "method": "apt",
+    "package": "sleuthkit",
+    "binary": "mmls",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "sleuthkit",
+      "macos": "sleuthkit",
+      "windows": "mmls"
+    }
+  },
+  "entrypoints": {
+    "launch": "mmls",
+    "healthCheck": "mmls"
+  },
+  "ai": {
+    "summary": "Collection of forensic analysis CLI tools",
+    "capabilities": [
+      "forensics"
+    ]
+  },
+  "examples": []
+}

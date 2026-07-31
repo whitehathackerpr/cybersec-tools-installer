@@ -1,0 +1,50 @@
+{
+  "id": "dnsenum",
+  "name": "Dnsenum",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "DNS enumeration and zone transfer tool",
+  "homepage": "https://github.com/fwaeytens/dnsenum",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:apt",
+    "pkg:brew",
+    "pkg:winget",
+    "process:spawn"
+  ],
+  "category": "osint",
+  "tags": [
+    "osint",
+    "apt"
+  ],
+  "install": {
+    "method": "apt",
+    "package": "dnsenum",
+    "binary": "dnsenum",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "dnsenum",
+      "macos": "dnsenum",
+      "windows": "dnsenum"
+    }
+  },
+  "entrypoints": {
+    "launch": "dnsenum",
+    "healthCheck": "dnsenum"
+  },
+  "ai": {
+    "summary": "DNS enumeration and zone transfer tool",
+    "capabilities": [
+      "osint"
+    ]
+  },
+  "examples": []
+}

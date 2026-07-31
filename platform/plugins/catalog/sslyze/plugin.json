@@ -1,0 +1,49 @@
+{
+  "id": "sslyze",
+  "name": "Sslyze",
+  "version": "1.0.0",
+  "author": "CyberSec OS",
+  "description": "SSL/TLS server configuration analyzer",
+  "homepage": "https://github.com/nabla-c0d3/sslyze",
+  "license": "Various",
+  "min_platform_version": "0.1.0",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "permissions": [
+    "pkg:pip",
+    "process:spawn",
+    "fs:write"
+  ],
+  "category": "web",
+  "tags": [
+    "web",
+    "pip"
+  ],
+  "install": {
+    "method": "pip",
+    "package": "sslyze",
+    "binary": "sslyze",
+    "version_args": [
+      "--version"
+    ],
+    "packages": {
+      "linux": "sslyze",
+      "macos": "sslyze",
+      "windows": "sslyze"
+    }
+  },
+  "entrypoints": {
+    "launch": "sslyze",
+    "healthCheck": "sslyze"
+  },
+  "ai": {
+    "summary": "SSL/TLS server configuration analyzer",
+    "capabilities": [
+      "web"
+    ]
+  },
+  "examples": []
+}
