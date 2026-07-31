@@ -444,7 +444,7 @@ dependencies = [
  "flate2",
  "futures-util",
  "hex",
- "rand 0.8.7",
+ "rand 0.10.2",
  "regex",
  "reqwest",
  "serde",
