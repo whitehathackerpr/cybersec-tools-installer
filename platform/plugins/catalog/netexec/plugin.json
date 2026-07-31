@@ -20,7 +20,9 @@
   "category": "exploitation",
   "tags": [
     "exploitation",
-    "pip"
+    "pip",
+    "offensive",
+    "authorized-only"
   ],
   "install": {
     "method": "pip",

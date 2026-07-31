@@ -161,7 +161,28 @@ impl Platform {
     }
 
     pub fn launch(&self, id: &str, args: &[String]) -> Result<std::process::ExitStatus> {
+        self.launch_with_auth(id, args, false)
+    }
+
+    /// Launch a plugin binary. When `authorized` is false and the plugin is
+    /// offensive-tagged, returns an error (also accepts CYBERSEC_I_AM_AUTHORIZED=1).
+    pub fn launch_with_auth(
+        &self,
+        id: &str,
+        args: &[String],
+        authorized: bool,
+    ) -> Result<std::process::ExitStatus> {
         let manifest = self.registry.require(id)?;
+        if crate::ethics::plugin_requires_authorization(manifest) {
+            if !crate::ethics::is_authorized(authorized) {
+                crate::ethics::print_warning();
+                return Err(crate::Error::msg(crate::ethics::deny_message(&format!(
+                    "launch {id}"
+                ))));
+            }
+            crate::ethics::print_warning();
+        }
+
         let bin = manifest
             .launch_binary()
             .ok_or_else(|| crate::Error::msg(format!("no launch entrypoint for {id}")))?;

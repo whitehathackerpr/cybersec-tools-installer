@@ -1,10 +1,24 @@
 {
   "id": "web-enum",
   "name": "Web enumeration",
-  "description": "httpx probe then nuclei templates (install --profile web first)",
-  "version": "1.0.0",
-  "variables": { "target": "https://example.com" },
+  "description": "Optional scope check, then httpx probe and nuclei templates (install --profile web first)",
+  "version": "1.2.0",
+  "variables": {
+    "target": "https://example.com",
+    "scope_file": "platform/plugins/first-party/cybersec-scope/scope.example.json"
+  },
   "steps": [
+    {
+      "id": "scope",
+      "name": "Confirm target in scope",
+      "plugin": "cybersec-scope",
+      "command": ["--scope", "{{scope_file}}", "{{target}}", "--json"],
+      "depends_on": [],
+      "condition": "always",
+      "capture_as": "scope_json",
+      "continue_on_error": true,
+      "timeout_secs": 30
+    },
     {
       "id": "httpx",
       "name": "HTTP probe",

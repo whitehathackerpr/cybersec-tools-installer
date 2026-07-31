@@ -21,7 +21,9 @@
   "category": "web",
   "tags": [
     "web",
-    "apt"
+    "apt",
+    "offensive",
+    "authorized-only"
   ],
   "install": {
     "method": "apt",

@@ -13,7 +13,7 @@ from typing import Any, Dict, List, Optional
 from .common import Colors, Finding, add_common_args, emit, envelope, safe_print
 
 TOOL = "cybersec-urlx"
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 
 SUSPICIOUS_TLDS = {".zip", ".mov", ".tk", ".ml", ".ga", ".cf", ".gq", ".xyz", ".top", ".buzz"}
 BRAND_WORDS = ("paypal", "apple", "microsoft", "google", "amazon", "bank", "login", "secure", "verify", "update")
@@ -78,20 +78,23 @@ def follow_redirects(url: str, *, timeout: float = 8.0, insecure: bool = False, 
         ctx.check_hostname = False
         ctx.verify_mode = ssl.CERT_NONE
 
+    class NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, req, fp, code, msg, headers, newurl):  # noqa: N802
+            return None
+
+    # HTTPSHandler(context=...) — opener.open() does not accept context=
+    opener = urllib.request.build_opener(
+        urllib.request.HTTPSHandler(context=ctx),
+        NoRedirect,
+    )
+
     chain: List[Dict[str, Any]] = []
     current = url
     for _ in range(max_hops):
         req = urllib.request.Request(current, method="GET", headers={"User-Agent": f"CyberSecOS-Urlx/{VERSION}"})
         try:
-            opener = urllib.request.build_opener(urllib.request.HTTPRedirectHandler())
-            # manual hop tracking
-            class NoRedirect(urllib.request.HTTPRedirectHandler):
-                def redirect_request(self, req, fp, code, msg, headers, newurl):  # noqa: N802
-                    return None
-
-            opener = urllib.request.build_opener(NoRedirect)
             try:
-                with opener.open(req, timeout=timeout, context=ctx if current.startswith("https") else None) as resp:
+                with opener.open(req, timeout=timeout) as resp:
                     chain.append({"url": current, "status": resp.status, "final": True})
                     break
             except urllib.error.HTTPError as e:
