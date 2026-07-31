@@ -124,7 +124,7 @@ encrypt_files() {
         local relative_path="${file#$source_dir/}"
         local encrypted_path="$target_dir/${relative_path}.enc"
         ensure_dir "$(dirname "$encrypted_path")"
-        openssl enc -aes-256-cbc -salt -in "$file" -out "$encrypted_path" -pass file:"$key_file"
+        openssl enc -aes-256-cbc -pbkdf2 -salt -in "$file" -out "$encrypted_path" -pass file:"$key_file"
         log_message "${GREEN}[+]${NC} Encrypted: $file"
     done
     
@@ -148,7 +148,7 @@ decrypt_files() {
         local relative_path="${file#$source_dir/}"
         local decrypted_path="$target_dir/${relative_path%.enc}"
         ensure_dir "$(dirname "$decrypted_path")"
-        openssl enc -aes-256-cbc -d -in "$file" -out "$decrypted_path" -pass file:"$key_file"
+        openssl enc -aes-256-cbc -pbkdf2 -d -in "$file" -out "$decrypted_path" -pass file:"$key_file"
         log_message "${GREEN}[+]${NC} Decrypted: $file"
     done
 }
@@ -162,13 +162,13 @@ schedule_backup() {
         "linux"|"macos")
             case "$frequency" in
                 "daily")
-                    local cron_time="$time * * *"
+                    local cron_time="0 $time * * *"
                     ;;
                 "weekly")
-                    local cron_time="$time * * 0"
+                    local cron_time="0 $time * * 0"
                     ;;
                 "monthly")
-                    local cron_time="$time 1 * *"
+                    local cron_time="0 $time 1 * *"
                     ;;
                 *)
                     log_message "${RED}[-]${NC} Invalid frequency. Use daily, weekly, or monthly"

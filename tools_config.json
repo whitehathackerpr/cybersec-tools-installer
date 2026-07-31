@@ -1,454 +1,660 @@
 {
-    "tools": {
-        "apt": {
-            "nmap": {
-                "description": "Network scanner for security and port scanning",
-                "version": "7.94+dfsg1-1",
-                "dependencies": ["libpcap0.8", "libssl3"]
-            },
-            "masscan": {
-                "description": "Mass IP port scanner",
-                "version": "1.3.2+ds-2",
-                "dependencies": ["libpcap0.8"]
-            },
-            "netdiscover": {
-                "description": "Network address discovery tool",
-                "version": "0.10-1",
-                "dependencies": ["libpcap0.8"]
-            },
-            "dnsenum": {
-                "description": "DNS enumeration tool",
-                "version": "1.3.0-1",
-                "dependencies": ["perl", "libnet-dns-perl"]
-            },
-            "whatweb": {
-                "description": "Web scanner that identifies web technologies",
-                "version": "0.5.5-3",
-                "dependencies": ["ruby", "ruby-dev"]
-            },
-            "amass": {
-                "description": "In-depth attack surface mapping and asset discovery",
-                "version": "3.23.3",
-                "dependencies": ["golang-go"]
-            },
-            "nikto": {
-                "description": "Web server scanner",
-                "version": "2.5.0-1",
-                "dependencies": ["perl", "libnet-ssleay-perl"]
-            },
-            "wpscan": {
-                "description": "WordPress vulnerability scanner",
-                "version": "3.8.22",
-                "dependencies": ["ruby", "ruby-dev"]
-            },
-            "lynis": {
-                "description": "Security auditing tool for Unix/Linux systems",
-                "version": "3.0.8",
-                "dependencies": []
-            },
-            "nuclei": {
-                "description": "Vulnerability scanner based on templates",
-                "version": "3.1.1",
-                "dependencies": ["golang-go"]
-            },
-            "burpsuite": {
-                "description": "Web application security testing tool",
-                "version": "2023.12.1",
-                "dependencies": ["java", "openjdk-17-jre"]
-            },
-            "owasp-zap": {
-                "description": "OWASP Zed Attack Proxy for web security testing",
-                "version": "2.14.0",
-                "dependencies": ["java", "openjdk-17-jre"]
-            },
-            "sqlmap": {
-                "description": "Automatic SQL injection and database takeover tool",
-                "version": "1.7.7",
-                "dependencies": ["python3", "python3-pip"]
-            },
-            "gobuster": {
-                "description": "Directory/file & DNS busting tool",
-                "version": "3.5",
-                "dependencies": ["golang-go"]
-            },
-            "dirb": {
-                "description": "Web content scanner",
-                "version": "2.22",
-                "dependencies": []
-            },
-            "ffuf": {
-                "description": "Fast web fuzzer",
-                "version": "2.1.0",
-                "dependencies": ["golang-go"]
-            },
-            "hydra": {
-                "description": "Network logon cracker",
-                "version": "9.5",
-                "dependencies": ["libssl-dev"]
-            },
-            "john": {
-                "description": "Password cracker",
-                "version": "1.9.0",
-                "dependencies": ["libssl-dev"]
-            },
-            "hashcat": {
-                "description": "Advanced password recovery",
-                "version": "6.2.6",
-                "dependencies": ["ocl-icd-opencl-dev"]
-            },
-            "aircrack-ng": {
-                "description": "Wireless network security suite",
-                "version": "1.7",
-                "dependencies": ["libpcap0.8", "libssl-dev"]
-            },
-            "wifite": {
-                "description": "Automated wireless attack tool",
-                "version": "2.5.6",
-                "dependencies": ["python3", "python3-pip"]
-            },
-            "reaver": {
-                "description": "WPS PIN recovery tool",
-                "version": "1.6.6",
-                "dependencies": ["libpcap0.8"]
-            },
-            "kismet": {
-                "description": "Wireless network detector, sniffer, and IDS",
-                "version": "2023-07-R1",
-                "dependencies": ["libpcap0.8", "libssl-dev"]
-            },
-            "metasploit-framework": {
-                "description": "Penetration testing framework",
-                "version": "6.3.29",
-                "dependencies": ["ruby", "ruby-dev", "postgresql"]
-            },
-            "wireshark": {
-                "description": "Network protocol analyzer",
-                "version": "4.0.6",
-                "dependencies": ["libpcap0.8", "libssl3"]
-            },
-            "ettercap-graphical": {
-                "description": "Network security tool for MITM attacks",
-                "version": "0.8.3.1",
-                "dependencies": ["libpcap0.8", "libssl-dev"]
-            },
-            "bettercap": {
-                "description": "Swiss army knife for network attacks and monitoring",
-                "version": "2.32",
-                "dependencies": ["golang-go"]
-            },
-            "responder": {
-                "description": "LLMNR, NBT-NS and MDNS poisoner",
-                "version": "3.1.3.0",
-                "dependencies": ["python3", "python3-pip"]
-            },
-            "mitmproxy": {
-                "description": "Interactive TLS-capable intercepting HTTP proxy",
-                "version": "10.2.2",
-                "dependencies": ["python3", "python3-pip"]
-            },
-            "crackmapexec": {
-                "description": "Swiss army knife for pentesting networks",
-                "version": "5.7.0",
-                "dependencies": ["python3", "python3-pip"]
-            },
-            "autopsy": {
-                "description": "Digital forensics platform",
-                "version": "4.19.1",
-                "dependencies": ["java", "openjdk-17-jre"]
-            },
-            "sleuthkit": {
-                "description": "Forensic toolkit",
-                "version": "4.12.1",
-                "dependencies": []
-            },
-            "foremost": {
-                "description": "File carving tool",
-                "version": "1.5.7",
-                "dependencies": []
-            },
-            "binwalk": {
-                "description": "Firmware analysis tool",
-                "version": "2.3.3",
-                "dependencies": ["python3", "python3-pip"]
-            },
-            "volatility": {
-                "description": "Memory forensics framework",
-                "version": "3.0.1",
-                "dependencies": ["python3", "python3-pip"]
-            },
-            "set": {
-                "description": "Social Engineering Toolkit",
-                "version": "8.0.4",
-                "dependencies": ["python3", "python3-pip"]
-            },
-            "eyewitness": {
-                "description": "Web screenshot utility",
-                "version": "2.3.5",
-                "dependencies": ["python3", "python3-pip"]
-            },
-            "netcat": {
-                "description": "Networking utility for reading/writing network connections",
-                "version": "1.219-1",
-                "dependencies": []
-            },
-            "tcpdump": {
-                "description": "Network packet analyzer",
-                "version": "4.99.3",
-                "dependencies": ["libpcap0.8"]
-            },
-            "hping3": {
-                "description": "Network tool for security testing",
-                "version": "3.0.0",
-                "dependencies": ["libpcap0.8"]
-            },
-            "snort": {
-                "description": "Network intrusion detection system",
-                "version": "2.9.20",
-                "dependencies": ["libpcap0.8", "libssl-dev"]
-            },
-            "yersinia": {
-                "description": "Network security testing tool",
-                "version": "0.8.3",
-                "dependencies": ["libpcap0.8", "libssl-dev"]
-            },
-            "macchanger": {
-                "description": "MAC address changer",
-                "version": "1.7.0",
-                "dependencies": []
-            },
-            "golismero": {
-                "description": "Open source security testing framework",
-                "version": "3.0",
-                "dependencies": ["python3", "python3-pip"]
-            },
-            "commix": {
-                "description": "Automated command injection tool",
-                "version": "3.8",
-                "dependencies": ["python3", "python3-pip"]
-            },
-            "wapiti": {
-                "description": "Web application vulnerability scanner",
-                "version": "3.1.6",
-                "dependencies": ["python3", "python3-pip"]
-            },
-            "wafw00f": {
-                "description": "Web Application Firewall detection tool",
-                "version": "2.2.0",
-                "dependencies": ["python3", "python3-pip"]
-            },
-            "sslyze": {
-                "description": "SSL/TLS configuration analyzer",
-                "version": "5.1.0",
-                "dependencies": ["python3", "python3-pip"]
-            },
-            "testssl.sh": {
-                "description": "TLS/SSL encryption testing tool",
-                "version": "3.1",
-                "dependencies": ["openssl"]
-            },
-            "bully": {
-                "description": "WPS brute force attack tool",
-                "version": "1.4",
-                "dependencies": ["libpcap0.8"]
-            },
-            "pixiewps": {
-                "description": "WPS PIN recovery tool",
-                "version": "latest",
-                "dependencies": []
-            },
-            "wifiphisher": {
-                "description": "Automated phishing attacks against WiFi networks",
-                "version": "latest",
-                "dependencies": ["python3-pip"]
-            },
-            "wifite2": {
-                "description": "Wireless network auditing tool",
-                "version": "latest",
-                "dependencies": ["python3-pip"]
-            },
-            "rtlsdr-scanner": {
-                "description": "RF spectrum analyzer",
-                "version": "latest",
-                "dependencies": []
-            },
-            "rtl-433": {
-                "description": "Generic RF data receiver",
-                "version": "latest",
-                "dependencies": []
-            },
-            "gqrx": {
-                "description": "Software defined radio receiver",
-                "version": "latest",
-                "dependencies": []
-            },
-            "sdrangel": {
-                "description": "Software defined radio application",
-                "version": "latest",
-                "dependencies": []
-            },
-            "rtl-sdr": {
-                "description": "Software defined radio hardware support",
-                "version": "latest",
-                "dependencies": []
+    "meta": {
+        "version": "3.0.0",
+        "updated": "2026-07-31",
+        "description": "CyberSec Tools Installer - Tool Definitions",
+        "venv_path": "/opt/cybersec-venv",
+        "install_base": "/opt/cybersec-tools"
+    },
+    "categories": {
+        "network": {
+            "label": "Network Analysis & Scanning",
+            "icon": "🌐",
+            "tools": {
+                "nmap": {
+                    "description": "Network scanner for security auditing and port scanning",
+                    "install_method": "apt",
+                    "apt_package": "nmap",
+                    "binary": "nmap",
+                    "version_cmd": "nmap --version",
+                    "homepage": "https://nmap.org"
+                },
+                "masscan": {
+                    "description": "Fastest Internet port scanner (async SYN scan)",
+                    "install_method": "apt",
+                    "apt_package": "masscan",
+                    "binary": "masscan",
+                    "version_cmd": "masscan --version",
+                    "homepage": "https://github.com/robertdavidgraham/masscan"
+                },
+                "netdiscover": {
+                    "description": "Active/passive ARP reconnaissance tool",
+                    "install_method": "apt",
+                    "apt_package": "netdiscover",
+                    "binary": "netdiscover",
+                    "version_cmd": "netdiscover -h 2>&1 | head -1",
+                    "homepage": "https://github.com/netdiscover-scanner/netdiscover"
+                },
+                "wireshark": {
+                    "description": "Network protocol analyzer with deep inspection",
+                    "install_method": "apt",
+                    "apt_package": "wireshark",
+                    "binary": "wireshark",
+                    "version_cmd": "wireshark --version 2>&1 | head -1",
+                    "pre_install": "echo 'wireshark-common wireshark-common/install-setuid boolean false' | sudo debconf-set-selections",
+                    "homepage": "https://www.wireshark.org"
+                },
+                "tcpdump": {
+                    "description": "Command-line network packet analyzer",
+                    "install_method": "apt",
+                    "apt_package": "tcpdump",
+                    "binary": "tcpdump",
+                    "version_cmd": "tcpdump --version 2>&1 | head -1",
+                    "homepage": "https://www.tcpdump.org"
+                },
+                "hping3": {
+                    "description": "TCP/IP packet assembler and analyzer",
+                    "install_method": "apt",
+                    "apt_package": "hping3",
+                    "binary": "hping3",
+                    "version_cmd": "hping3 --version 2>&1 | head -1",
+                    "homepage": "http://www.hping.org"
+                },
+                "naabu": {
+                    "description": "Fast SYN/CONNECT port scanner written in Go",
+                    "install_method": "go",
+                    "go_package": "github.com/projectdiscovery/naabu/v2/cmd/naabu@latest",
+                    "binary": "naabu",
+                    "version_cmd": "naabu -version 2>&1 | head -1",
+                    "homepage": "https://github.com/projectdiscovery/naabu"
+                },
+                "bettercap": {
+                    "description": "Swiss army knife for 802.11, BLE, IPv4/IPv6 networks",
+                    "install_method": "apt",
+                    "apt_package": "bettercap",
+                    "binary": "bettercap",
+                    "version_cmd": "bettercap -version 2>&1 | head -1",
+                    "homepage": "https://www.bettercap.org"
+                },
+                "ettercap": {
+                    "description": "Comprehensive suite for MITM attacks",
+                    "install_method": "apt",
+                    "apt_package": "ettercap-graphical",
+                    "binary": "ettercap",
+                    "version_cmd": "ettercap --version 2>&1 | head -1",
+                    "homepage": "https://www.ettercap-project.org"
+                },
+                "snort": {
+                    "description": "Network intrusion detection/prevention system",
+                    "install_method": "apt",
+                    "apt_package": "snort",
+                    "binary": "snort",
+                    "version_cmd": "snort --version 2>&1 | head -1",
+                    "homepage": "https://www.snort.org"
+                },
+                "netcat": {
+                    "description": "TCP/UDP networking utility (Swiss army knife)",
+                    "install_method": "apt",
+                    "apt_package": "ncat",
+                    "apt_aliases": ["netcat-openbsd", "ncat"],
+                    "binary": "ncat",
+                    "version_cmd": "ncat --version 2>&1 | head -1",
+                    "homepage": "https://nmap.org/ncat/"
+                },
+                "yersinia": {
+                    "description": "Layer 2 protocol attack framework",
+                    "install_method": "apt",
+                    "apt_package": "yersinia",
+                    "binary": "yersinia",
+                    "version_cmd": "yersinia --version 2>&1 | head -1",
+                    "homepage": "https://github.com/tomac/yersinia"
+                },
+                "responder": {
+                    "description": "LLMNR, NBT-NS, and MDNS poisoner with rogue auth server",
+                    "install_method": "apt",
+                    "apt_package": "responder",
+                    "binary": "responder",
+                    "version_cmd": "responder --version 2>&1 | head -1",
+                    "homepage": "https://github.com/lgandx/Responder"
+                },
+                "mitmproxy": {
+                    "description": "Interactive TLS-capable HTTP/HTTPS proxy",
+                    "install_method": "pip",
+                    "pip_package": "mitmproxy",
+                    "binary": "mitmproxy",
+                    "version_cmd": "mitmproxy --version 2>&1 | head -1",
+                    "homepage": "https://mitmproxy.org"
+                },
+                "macchanger": {
+                    "description": "MAC address spoofing utility",
+                    "install_method": "apt",
+                    "apt_package": "macchanger",
+                    "binary": "macchanger",
+                    "version_cmd": "macchanger --version 2>&1 | head -1",
+                    "homepage": "https://github.com/alobbs/macchanger"
+                }
             }
         },
-        "github": {
-            "theHarvester": {
-                "description": "Email, subdomain and people names harvester",
-                "version": "latest",
-                "repository": "laramies/theHarvester",
-                "dependencies": ["python3-pip"]
-            },
-            "sublist3r": {
-                "description": "Fast subdomains enumeration tool",
-                "version": "latest",
-                "repository": "aboul3la/Sublist3r",
-                "dependencies": ["python3-pip"]
-            },
-            "aquatone": {
-                "description": "Visual inspection tool for websites",
-                "version": "latest",
-                "repository": "michenriksen/aquatone",
-                "dependencies": []
-            },
-            "wfuzz": {
-                "description": "Web application fuzzer",
-                "version": "latest",
-                "repository": "xmendez/wfuzz",
-                "dependencies": ["python3-pip"]
-            },
-            "skipfish": {
-                "description": "Web application security scanner",
-                "version": "latest",
-                "repository": "spinkham/skipfish",
-                "dependencies": []
-            },
-            "arachni": {
-                "description": "Web Application Security Scanner Framework",
-                "version": "latest",
-                "repository": "Arachni/arachni",
-                "dependencies": []
-            },
-            "hash-identifier": {
-                "description": "Software to identify the different types of hashes",
-                "version": "latest",
-                "repository": "blackploit/hash-identifier",
-                "dependencies": ["python3"]
-            },
-            "rainbowcrack": {
-                "description": "Password cracker using rainbow tables",
-                "version": "latest",
-                "repository": "freerainbowtables/rainbowcrack",
-                "dependencies": []
-            },
-            "maltego": {
-                "description": "Open source intelligence and forensics application",
-                "version": "latest",
-                "repository": "paterva/maltego",
-                "dependencies": ["java"]
-            },
-            "spiderfoot": {
-                "description": "Open source intelligence automation tool",
-                "version": "latest",
-                "repository": "smicallef/spiderfoot",
-                "dependencies": ["python3-pip"]
-            },
-            "recon-ng": {
-                "description": "Full-featured Web Reconnaissance framework",
-                "version": "latest",
-                "repository": "lanmaster53/recon-ng",
-                "dependencies": ["python3-pip"]
-            },
-            "gophish": {
-                "description": "Open-source phishing toolkit",
-                "version": "latest",
-                "repository": "gophish/gophish",
-                "dependencies": ["go"]
-            },
-            "evilginx2": {
-                "description": "Standalone man-in-the-middle attack framework",
-                "version": "latest",
-                "repository": "kgretzky/evilginx2",
-                "dependencies": ["go"]
-            },
-            "modlishka": {
-                "description": "Flexible and powerful reverse proxy",
-                "version": "latest",
-                "repository": "dreadl0ck/modlishka",
-                "dependencies": ["go"]
-            },
-            "phishery": {
-                "description": "Simple SSL/TLS enabled HTTP server",
-                "version": "latest",
-                "repository": "ryhanson/phishery",
-                "dependencies": ["go"]
-            },
-            "king-phisher": {
-                "description": "Phishing campaign toolkit",
-                "version": "latest",
-                "repository": "securestate/king-phisher",
-                "dependencies": ["python3-pip"]
-            },
-            "phishbot": {
-                "description": "Automated phishing campaign tool",
-                "version": "latest",
-                "repository": "phishbot/phishbot",
-                "dependencies": ["python3-pip"]
-            },
-            "phishcatch": {
-                "description": "Phishing campaign monitoring tool",
-                "version": "latest",
-                "repository": "phishcatch/phishcatch",
-                "dependencies": ["python3-pip"]
-            },
-            "phishdetect": {
-                "description": "Phishing detection tool",
-                "version": "latest",
-                "repository": "phishdetect/phishdetect",
-                "dependencies": ["python3-pip"]
-            },
-            "phishmonger": {
-                "description": "Phishing campaign management tool",
-                "version": "latest",
-                "repository": "phishmonger/phishmonger",
-                "dependencies": ["python3-pip"]
-            },
-            "phishstats": {
-                "description": "Phishing campaign statistics tool",
-                "version": "latest",
-                "repository": "phishstats/phishstats",
-                "dependencies": ["python3-pip"]
-            },
-            "phishviz": {
-                "description": "Phishing campaign visualization tool",
-                "version": "latest",
-                "repository": "phishviz/phishviz",
-                "dependencies": ["python3-pip"]
-            },
-            "phishwatch": {
-                "description": "Phishing campaign monitoring tool",
-                "version": "latest",
-                "repository": "phishwatch/phishwatch",
-                "dependencies": ["python3-pip"]
-            },
-            "phishx": {
-                "description": "Phishing campaign analysis tool",
-                "version": "latest",
-                "repository": "phishx/phishx",
-                "dependencies": ["python3-pip"]
-            },
-            "phishy": {
-                "description": "Phishing campaign automation tool",
-                "version": "latest",
-                "repository": "phishy/phishy",
-                "dependencies": ["python3-pip"]
-            },
-            "phishz": {
-                "description": "Phishing campaign management tool",
-                "version": "latest",
-                "repository": "phishz/phishz",
-                "dependencies": ["python3-pip"]
+        "web": {
+            "label": "Web Application Security",
+            "icon": "🕸️",
+            "tools": {
+                "burpsuite": {
+                    "description": "Web application security testing platform (Community Edition)",
+                    "install_method": "binary",
+                    "download_url": "https://portswigger.net/burp/releases/download?product=community&type=LinuxArm64",
+                    "binary": "burpsuite",
+                    "version_cmd": "burpsuite --version 2>&1 | head -1",
+                    "homepage": "https://portswigger.net/burp"
+                },
+                "zaproxy": {
+                    "description": "OWASP Zed Attack Proxy for automated web security testing",
+                    "install_method": "snap",
+                    "snap_package": "zaproxy",
+                    "snap_flags": "--classic",
+                    "binary": "zaproxy",
+                    "version_cmd": "zaproxy -version 2>&1 | head -1",
+                    "homepage": "https://www.zaproxy.org"
+                },
+                "nikto": {
+                    "description": "Web server vulnerability scanner",
+                    "install_method": "apt",
+                    "apt_package": "nikto",
+                    "binary": "nikto",
+                    "version_cmd": "nikto -Version 2>&1 | head -1",
+                    "homepage": "https://cirt.net/Nikto2"
+                },
+                "sqlmap": {
+                    "description": "Automatic SQL injection and database takeover tool",
+                    "install_method": "apt",
+                    "apt_package": "sqlmap",
+                    "binary": "sqlmap",
+                    "version_cmd": "sqlmap --version 2>&1 | head -1",
+                    "homepage": "https://sqlmap.org"
+                },
+                "gobuster": {
+                    "description": "Directory/file, DNS, VHost, S3, GCS, and TFTP busting tool",
+                    "install_method": "apt",
+                    "apt_package": "gobuster",
+                    "binary": "gobuster",
+                    "version_cmd": "gobuster version 2>&1 | head -1",
+                    "homepage": "https://github.com/OJ/gobuster"
+                },
+                "ffuf": {
+                    "description": "Fast web fuzzer written in Go",
+                    "install_method": "apt",
+                    "apt_package": "ffuf",
+                    "binary": "ffuf",
+                    "version_cmd": "ffuf -V 2>&1 | head -1",
+                    "homepage": "https://github.com/ffuf/ffuf"
+                },
+                "dirb": {
+                    "description": "Web content brute-force scanner",
+                    "install_method": "apt",
+                    "apt_package": "dirb",
+                    "binary": "dirb",
+                    "version_cmd": "dirb 2>&1 | head -2 | tail -1",
+                    "homepage": "https://dirb.sourceforge.net"
+                },
+                "wpscan": {
+                    "description": "WordPress vulnerability scanner",
+                    "install_method": "apt",
+                    "apt_package": "wpscan",
+                    "binary": "wpscan",
+                    "version_cmd": "wpscan --version 2>&1 | head -1",
+                    "homepage": "https://wpscan.com"
+                },
+                "whatweb": {
+                    "description": "Web technology fingerprinting tool",
+                    "install_method": "apt",
+                    "apt_package": "whatweb",
+                    "binary": "whatweb",
+                    "version_cmd": "whatweb --version 2>&1 | head -1",
+                    "homepage": "https://morningstarsecurity.com/research/whatweb"
+                },
+                "nuclei": {
+                    "description": "Template-based vulnerability scanner",
+                    "install_method": "go",
+                    "go_package": "github.com/projectdiscovery/nuclei/v3/cmd/nuclei@latest",
+                    "binary": "nuclei",
+                    "version_cmd": "nuclei -version 2>&1 | head -1",
+                    "homepage": "https://github.com/projectdiscovery/nuclei"
+                },
+                "httpx": {
+                    "description": "Fast multi-purpose HTTP toolkit (probing, tech detect)",
+                    "install_method": "go",
+                    "go_package": "github.com/projectdiscovery/httpx/cmd/httpx@latest",
+                    "binary": "httpx",
+                    "version_cmd": "httpx -version 2>&1 | head -1",
+                    "homepage": "https://github.com/projectdiscovery/httpx"
+                },
+                "commix": {
+                    "description": "Automated command injection exploitation tool",
+                    "install_method": "apt",
+                    "apt_package": "commix",
+                    "binary": "commix",
+                    "version_cmd": "commix --version 2>&1 | head -1",
+                    "homepage": "https://commixproject.com"
+                },
+                "wapiti": {
+                    "description": "Web application vulnerability scanner (black-box)",
+                    "install_method": "apt",
+                    "apt_package": "wapiti",
+                    "binary": "wapiti",
+                    "version_cmd": "wapiti --version 2>&1 | head -1",
+                    "homepage": "https://wapiti-scanner.github.io"
+                },
+                "wafw00f": {
+                    "description": "Web Application Firewall detection tool",
+                    "install_method": "pip",
+                    "pip_package": "wafw00f",
+                    "binary": "wafw00f",
+                    "version_cmd": "wafw00f --version 2>&1 | head -1",
+                    "homepage": "https://github.com/EnableSecurity/wafw00f"
+                },
+                "sslyze": {
+                    "description": "SSL/TLS server configuration analyzer",
+                    "install_method": "pip",
+                    "pip_package": "sslyze",
+                    "binary": "sslyze",
+                    "version_cmd": "sslyze --version 2>&1 | head -1",
+                    "homepage": "https://github.com/nabla-c0d3/sslyze"
+                },
+                "testssl": {
+                    "description": "Command-line TLS/SSL testing tool",
+                    "install_method": "git",
+                    "repository": "drwetter/testssl.sh",
+                    "binary": "testssl.sh",
+                    "install_path": "/opt/cybersec-tools/testssl.sh",
+                    "version_cmd": "/opt/cybersec-tools/testssl.sh/testssl.sh --version 2>&1 | head -1",
+                    "homepage": "https://testssl.sh"
+                },
+                "beef-xss": {
+                    "description": "Browser Exploitation Framework (XSS post-exploitation)",
+                    "install_method": "apt",
+                    "apt_package": "beef-xss",
+                    "binary": "beef-xss",
+                    "version_cmd": "beef-xss --version 2>&1 | head -1",
+                    "homepage": "https://beefproject.com"
+                }
+            }
+        },
+        "wireless": {
+            "label": "Wireless Security",
+            "icon": "📡",
+            "tools": {
+                "aircrack-ng": {
+                    "description": "Complete suite for 802.11 WEP/WPA/WPA2 cracking",
+                    "install_method": "apt",
+                    "apt_package": "aircrack-ng",
+                    "binary": "aircrack-ng",
+                    "version_cmd": "aircrack-ng --version 2>&1 | head -1",
+                    "homepage": "https://www.aircrack-ng.org"
+                },
+                "wifite": {
+                    "description": "Automated wireless attack tool (WPA/WPS)",
+                    "install_method": "apt",
+                    "apt_package": "wifite",
+                    "binary": "wifite",
+                    "version_cmd": "wifite --version 2>&1 | head -1",
+                    "homepage": "https://github.com/derv82/wifite2"
+                },
+                "reaver": {
+                    "description": "WPS PIN brute-force recovery tool",
+                    "install_method": "apt",
+                    "apt_package": "reaver",
+                    "binary": "reaver",
+                    "version_cmd": "reaver --version 2>&1 | head -1",
+                    "homepage": "https://github.com/t6x/reaver-wps-fork-t6x"
+                },
+                "bully": {
+                    "description": "WPS brute-force attack tool",
+                    "install_method": "apt",
+                    "apt_package": "bully",
+                    "binary": "bully",
+                    "version_cmd": "bully --version 2>&1 | head -1",
+                    "homepage": "https://github.com/aanarchyy/bully"
+                },
+                "kismet": {
+                    "description": "Wireless network detector, sniffer, and IDS",
+                    "install_method": "apt",
+                    "apt_package": "kismet",
+                    "binary": "kismet",
+                    "version_cmd": "kismet --version 2>&1 | head -1",
+                    "homepage": "https://www.kismetwireless.net"
+                },
+                "pixiewps": {
+                    "description": "Offline WPS PIN brute-force via pixie-dust attack",
+                    "install_method": "apt",
+                    "apt_package": "pixiewps",
+                    "binary": "pixiewps",
+                    "version_cmd": "pixiewps --version 2>&1 | head -1",
+                    "homepage": "https://github.com/wiire-a/pixiewps"
+                },
+                "fern-wifi-cracker": {
+                    "description": "GUI wireless security auditing tool",
+                    "install_method": "apt",
+                    "apt_package": "fern-wifi-cracker",
+                    "binary": "fern-wifi-cracker",
+                    "version_cmd": "echo 'GUI tool'",
+                    "homepage": "https://github.com/savio-code/fern-wifi-cracker"
+                }
+            }
+        },
+        "passwords": {
+            "label": "Password Cracking & Recovery",
+            "icon": "🔑",
+            "tools": {
+                "john": {
+                    "description": "John the Ripper password cracker",
+                    "install_method": "apt",
+                    "apt_package": "john",
+                    "binary": "john",
+                    "version_cmd": "john --version 2>&1 | head -1",
+                    "homepage": "https://www.openwall.com/john/"
+                },
+                "hashcat": {
+                    "description": "World's fastest GPU-based password recovery",
+                    "install_method": "apt",
+                    "apt_package": "hashcat",
+                    "binary": "hashcat",
+                    "version_cmd": "hashcat --version 2>&1 | head -1",
+                    "homepage": "https://hashcat.net/hashcat/"
+                },
+                "hydra": {
+                    "description": "Parallelized network login cracker (50+ protocols)",
+                    "install_method": "apt",
+                    "apt_package": "hydra",
+                    "binary": "hydra",
+                    "version_cmd": "hydra -h 2>&1 | head -1",
+                    "homepage": "https://github.com/vanhauser-thc/thc-hydra"
+                },
+                "medusa": {
+                    "description": "Speedy, parallel, modular brute-force login tool",
+                    "install_method": "apt",
+                    "apt_package": "medusa",
+                    "binary": "medusa",
+                    "version_cmd": "medusa -V 2>&1 | head -1",
+                    "homepage": "https://github.com/jmk-foofus/medusa"
+                },
+                "crunch": {
+                    "description": "Custom wordlist generator",
+                    "install_method": "apt",
+                    "apt_package": "crunch",
+                    "binary": "crunch",
+                    "version_cmd": "crunch 2>&1 | head -1",
+                    "homepage": "https://sourceforge.net/projects/crunch-wordlist/"
+                },
+                "hash-identifier": {
+                    "description": "Hash type identification tool",
+                    "install_method": "git",
+                    "repository": "blackploit/hash-identifier",
+                    "binary": "hash-identifier.py",
+                    "install_path": "/opt/cybersec-tools/hash-identifier",
+                    "version_cmd": "echo 'hash-identifier installed'",
+                    "homepage": "https://github.com/blackploit/hash-identifier"
+                }
+            }
+        },
+        "exploitation": {
+            "label": "Exploitation Frameworks",
+            "icon": "💣",
+            "tools": {
+                "metasploit-framework": {
+                    "description": "World's most used penetration testing framework",
+                    "install_method": "script",
+                    "install_script": "curl -fsSL https://raw.githubusercontent.com/rapid7/metasploit-omnibus/master/config/templates/metasploit-framework-wrappers/msfupdate.erb > /tmp/msfinstall && chmod 755 /tmp/msfinstall && /tmp/msfinstall && rm -f /tmp/msfinstall",
+                    "binary": "msfconsole",
+                    "version_cmd": "msfconsole --version 2>&1 | head -1",
+                    "homepage": "https://www.metasploit.com"
+                },
+                "exploitdb": {
+                    "description": "Exploit Database archive with searchsploit CLI",
+                    "install_method": "git",
+                    "repository": "exploit-database/exploitdb",
+                    "git_host": "gitlab.com",
+                    "install_path": "/opt/cybersec-tools/exploitdb",
+                    "post_install": "ln -sf /opt/cybersec-tools/exploitdb/searchsploit /usr/local/bin/searchsploit",
+                    "binary": "searchsploit",
+                    "version_cmd": "searchsploit --version 2>&1 | head -1",
+                    "homepage": "https://www.exploit-db.com"
+                },
+                "veil": {
+                    "description": "Payload generation framework for AV evasion",
+                    "install_method": "git",
+                    "repository": "Veil-Framework/Veil",
+                    "install_path": "/opt/cybersec-tools/Veil",
+                    "post_install": "cd /opt/cybersec-tools/Veil && sudo ./Install.sh --silent",
+                    "binary": "veil",
+                    "version_cmd": "echo 'Veil Framework installed'",
+                    "homepage": "https://github.com/Veil-Framework/Veil"
+                },
+                "set": {
+                    "description": "Social-Engineer Toolkit (phishing, credential harvesting)",
+                    "install_method": "apt",
+                    "apt_package": "set",
+                    "binary": "setoolkit",
+                    "version_cmd": "echo 'SET installed'",
+                    "homepage": "https://github.com/trustedsec/social-engineer-toolkit"
+                },
+                "netexec": {
+                    "description": "Network service exploitation tool (successor to CrackMapExec)",
+                    "install_method": "pip",
+                    "pip_package": "netexec",
+                    "binary": "nxc",
+                    "version_cmd": "nxc --version 2>&1 | head -1",
+                    "homepage": "https://github.com/Pennyw0rth/NetExec"
+                }
+            }
+        },
+        "forensics": {
+            "label": "Digital Forensics",
+            "icon": "🔍",
+            "tools": {
+                "autopsy": {
+                    "description": "Digital forensics platform (GUI front-end for SleuthKit)",
+                    "install_method": "apt",
+                    "apt_package": "autopsy",
+                    "binary": "autopsy",
+                    "version_cmd": "autopsy --version 2>&1 | head -1",
+                    "homepage": "https://www.autopsy.com"
+                },
+                "sleuthkit": {
+                    "description": "Collection of forensic analysis CLI tools",
+                    "install_method": "apt",
+                    "apt_package": "sleuthkit",
+                    "binary": "mmls",
+                    "version_cmd": "mmls -V 2>&1 | head -1",
+                    "homepage": "https://www.sleuthkit.org"
+                },
+                "foremost": {
+                    "description": "File carving and data recovery tool",
+                    "install_method": "apt",
+                    "apt_package": "foremost",
+                    "binary": "foremost",
+                    "version_cmd": "foremost -V 2>&1 | head -1",
+                    "homepage": "https://sourceforge.net/projects/foremost/"
+                },
+                "binwalk": {
+                    "description": "Firmware analysis and extraction tool",
+                    "install_method": "apt",
+                    "apt_package": "binwalk",
+                    "binary": "binwalk",
+                    "version_cmd": "binwalk --version 2>&1 | head -1",
+                    "homepage": "https://github.com/ReFirmLabs/binwalk"
+                },
+                "volatility3": {
+                    "description": "Advanced memory forensics framework (Python 3)",
+                    "install_method": "pip",
+                    "pip_package": "volatility3",
+                    "binary": "vol",
+                    "version_cmd": "vol --help 2>&1 | head -1",
+                    "homepage": "https://github.com/volatilityfoundation/volatility3"
+                }
+            }
+        },
+        "osint": {
+            "label": "OSINT & Reconnaissance",
+            "icon": "🔎",
+            "tools": {
+                "theharvester": {
+                    "description": "Email, subdomain, IP, and URL harvester",
+                    "install_method": "pip",
+                    "pip_package": "theHarvester",
+                    "binary": "theHarvester",
+                    "version_cmd": "theHarvester --version 2>&1 | head -1",
+                    "homepage": "https://github.com/laramies/theHarvester"
+                },
+                "subfinder": {
+                    "description": "Fast passive subdomain enumeration tool",
+                    "install_method": "go",
+                    "go_package": "github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest",
+                    "binary": "subfinder",
+                    "version_cmd": "subfinder -version 2>&1 | head -1",
+                    "homepage": "https://github.com/projectdiscovery/subfinder"
+                },
+                "amass": {
+                    "description": "In-depth attack surface mapping and asset discovery",
+                    "install_method": "apt",
+                    "apt_package": "amass",
+                    "binary": "amass",
+                    "version_cmd": "amass -version 2>&1 | head -1",
+                    "homepage": "https://github.com/owasp-amass/amass"
+                },
+                "dnsenum": {
+                    "description": "DNS enumeration and zone transfer tool",
+                    "install_method": "apt",
+                    "apt_package": "dnsenum",
+                    "binary": "dnsenum",
+                    "version_cmd": "dnsenum --version 2>&1 | head -1",
+                    "homepage": "https://github.com/fwaeytens/dnsenum"
+                },
+                "dmitry": {
+                    "description": "Deepmagic Information Gathering Tool",
+                    "install_method": "apt",
+                    "apt_package": "dmitry",
+                    "binary": "dmitry",
+                    "version_cmd": "dmitry 2>&1 | head -2 | tail -1",
+                    "homepage": "https://github.com/jaygreig86/dmitry"
+                },
+                "recon-ng": {
+                    "description": "Full-featured web reconnaissance framework",
+                    "install_method": "git",
+                    "repository": "lanmaster53/recon-ng",
+                    "install_path": "/opt/cybersec-tools/recon-ng",
+                    "post_install": "cd /opt/cybersec-tools/recon-ng && pip3 install -r REQUIREMENTS 2>/dev/null || true",
+                    "binary": "recon-ng",
+                    "version_cmd": "echo 'recon-ng installed'",
+                    "homepage": "https://github.com/lanmaster53/recon-ng"
+                },
+                "spiderfoot": {
+                    "description": "OSINT automation and intelligence platform",
+                    "install_method": "pip",
+                    "pip_package": "spiderfoot",
+                    "binary": "spiderfoot",
+                    "version_cmd": "spiderfoot --version 2>&1 | head -1",
+                    "homepage": "https://github.com/smicallef/spiderfoot"
+                },
+                "eyewitness": {
+                    "description": "Website screenshot and header capture tool",
+                    "install_method": "git",
+                    "repository": "RedSiege/EyeWitness",
+                    "install_path": "/opt/cybersec-tools/EyeWitness",
+                    "post_install": "cd /opt/cybersec-tools/EyeWitness/Python/setup && sudo ./setup.sh",
+                    "binary": "eyewitness",
+                    "version_cmd": "echo 'EyeWitness installed'",
+                    "homepage": "https://github.com/RedSiege/EyeWitness"
+                },
+                "gowitness": {
+                    "description": "Fast web screenshot utility using Chrome Headless",
+                    "install_method": "go",
+                    "go_package": "github.com/sensepost/gowitness@latest",
+                    "binary": "gowitness",
+                    "version_cmd": "gowitness version 2>&1 | head -1",
+                    "homepage": "https://github.com/sensepost/gowitness"
+                }
+            }
+        },
+        "audit": {
+            "label": "System Auditing & Hardening",
+            "icon": "🛡️",
+            "tools": {
+                "lynis": {
+                    "description": "Security auditing tool for Unix/Linux systems",
+                    "install_method": "apt",
+                    "apt_package": "lynis",
+                    "binary": "lynis",
+                    "version_cmd": "lynis --version 2>&1 | head -1",
+                    "homepage": "https://cisofy.com/lynis/"
+                }
+            }
+        },
+        "sdr": {
+            "label": "Software Defined Radio",
+            "icon": "📻",
+            "tools": {
+                "rtl-sdr": {
+                    "description": "RTL-SDR hardware support and utilities",
+                    "install_method": "apt",
+                    "apt_package": "rtl-sdr",
+                    "binary": "rtl_test",
+                    "version_cmd": "rtl_test 2>&1 | head -1",
+                    "homepage": "https://osmocom.org/projects/rtl-sdr"
+                },
+                "gqrx": {
+                    "description": "Open-source SDR receiver with GUI",
+                    "install_method": "apt",
+                    "apt_package": "gqrx-sdr",
+                    "binary": "gqrx",
+                    "version_cmd": "gqrx --version 2>&1 | head -1",
+                    "homepage": "https://gqrx.dk"
+                }
+            }
+        },
+        "social_engineering": {
+            "label": "Social Engineering & Phishing",
+            "icon": "🎣",
+            "tools": {
+                "gophish": {
+                    "description": "Open-source phishing toolkit with web UI",
+                    "install_method": "git",
+                    "repository": "gophish/gophish",
+                    "install_path": "/opt/cybersec-tools/gophish",
+                    "binary": "gophish",
+                    "version_cmd": "echo 'GoPhish installed'",
+                    "homepage": "https://getgophish.com"
+                },
+                "evilginx2": {
+                    "description": "Man-in-the-middle attack framework for phishing credentials",
+                    "install_method": "go",
+                    "go_package": "github.com/kgretzky/evilginx2@latest",
+                    "binary": "evilginx",
+                    "version_cmd": "echo 'Evilginx2 installed'",
+                    "homepage": "https://github.com/kgretzky/evilginx2"
+                }
             }
         }
+    },
+    "custom_tools": {
+        "cybersec-recon": {
+            "description": "Multi-threaded target reconnaissance (DNS, ports, HTTP, SSL, tech stack)",
+            "script": "custom_tools/cybersec_recon.py",
+            "binary": "cybersec-recon"
+        },
+        "cybersec-hashident": {
+            "description": "Fast multi-hash identifier and analyzer",
+            "script": "custom_tools/cybersec_hashident.py",
+            "binary": "cybersec-hashident"
+        },
+        "cybersec-encoder": {
+            "description": "Multi-format encoder/decoder (Base64, Hex, URL, HTML, Rot13, XOR, JWT)",
+            "script": "custom_tools/cybersec_encoder.py",
+            "binary": "cybersec-encoder"
+        },
+        "cybersec-subnet": {
+            "description": "CIDR/Subnet calculator and live host discovery",
+            "script": "custom_tools/cybersec_subnet.py",
+            "binary": "cybersec-subnet"
+        }
     }
-} 
+}

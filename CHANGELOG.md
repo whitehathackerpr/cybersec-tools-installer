@@ -11,11 +11,87 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **GUI Interface**: Web-based dashboard for tool management
 - **Docker Support**: Containerized tool installations
 - **Automated Testing**: CI/CD pipeline for tool verification
-- **Tool Dependencies**: Automatic dependency resolution
-- **Custom Tool Integration**: Support for user-defined tools
 - **Performance Monitoring**: Resource usage tracking
 - **API Integration**: REST API for remote management
-- **Multi-User Support**: Role-based access control
+
+## [3.0.0] - 2026-07-31
+
+### 🚀 Major Release — Complete Architecture Overhaul
+
+This release transforms the project from a simple installer into a full **CyberSec Tools Suite** — a fast, modular, world-class cybersecurity toolkit manager.
+
+### Added
+
+- **Dynamic JSON Engine**
+  - All scripts now parse `tools_config.json` dynamically instead of using hardcoded tool arrays
+  - Support for 6 install methods: `apt`, `pip`, `go`, `git`, `snap`, `script`
+  - Category-based organization with icons and labels
+  - Tool metadata includes binary names, version commands, and homepages
+
+- **Master CLI (`cybersec`)**
+  - Interactive terminal menu with colored UI
+  - CLI flag mode for headless/automated usage
+  - Commands: `install`, `update`, `verify`, `remove`, `list`, `search`, `launch`, `backup`
+  - Tool search by keyword across all categories
+  - Direct tool launcher with auto-install prompt
+
+- **Custom CyberSec Utilities (`custom_tools/`)**
+  - `cybersec-recon`: Multi-threaded target reconnaissance (DNS, ports, HTTP headers, SSL, tech stack)
+  - `cybersec-hashident`: Fast multi-hash identifier (30+ types, hashcat/john hints, confidence scoring)
+  - `cybersec-encoder`: Multi-format encoder/decoder (Base64, Hex, URL, HTML, ROT13, XOR, JWT, Shellcode)
+  - `cybersec-subnet`: CIDR calculator, IP range expander, host discovery, subnet comparison
+
+- **Selective Installation**
+  - `--all` flag for full installation
+  - `--category <name>` for category-based installation
+  - `--tool <name>` for single tool installation
+  - `--list-categories` and `--list-tools` for browsing
+
+- **PEP 668 Compliance**
+  - Python virtual environment at `/opt/cybersec-venv`
+  - Pip tools installed in isolation, symlinked to `/usr/local/bin`
+  - Compatible with Ubuntu 23.04+, Debian 12+, and modern managed-Python distros
+
+- **New Tools Added**
+  - `naabu` — Fast SYN/CONNECT port scanner (Go)
+  - `httpx` — Multi-purpose HTTP toolkit (Go)
+  - `subfinder` — Passive subdomain enumeration (Go)
+  - `gowitness` — Web screenshot utility (Go)
+  - `nuclei` — Template-based vulnerability scanner (Go, updated install method)
+  - `netexec` — CrackMapExec successor (pip)
+  - `volatility3` — Memory forensics framework v3 (pip)
+  - `macchanger` — MAC address changer (apt)
+
+- **Smart Verification**
+  - System info panel (OS, kernel, architecture, Python, Go versions)
+  - Per-tool status indicators (● installed / ○ missing) with version info
+  - Percentage-based summary statistics
+
+### Changed
+
+- **`install.sh`** — Complete rewrite with dynamic JSON parsing, progress bars, multi-method install dispatcher, and summary reports
+- **`update_tools.sh`** — Complete rewrite; dynamically updates apt, pip, go, git, snap, and metasploit tools from config
+- **`verify_tools.sh`** — Complete rewrite; dynamic verification with visual status report
+- **`remove_tools.sh`** — Complete rewrite; dynamic removal by category/tool/all with cleanup
+- **`tools_config.json`** — Restructured with categories, install methods, binary names, version commands
+- **`README.md`** — Modernized with badges, complete tool matrix, CLI documentation, custom tools guide
+- **`config_backup.sh`** — Fixed cron schedule expressions (was missing minute field)
+
+### Fixed
+
+- **`install.sh`**: Fixed `curl curl` (duplicate keyword) in Metasploit install command
+- **`install.sh`**: Fixed hardcoded tool array that couldn't be extended without editing shell
+- **`update_tools.sh`**: Replaced deprecated `go get -u all` with modern `go install`
+- **`config_backup.sh`**: Added `-pbkdf2` flag to `openssl enc` to fix deprecation warnings
+- **`config_backup.sh`**: Fixed cron time expressions (missing minute field: `$time * * *` → `0 $time * * *`)
+- **`verify_tools.sh`**: Fixed broken burpsuite version check path
+- **`verify_tools.sh`**: Fixed volatility binary name (`vol.py` → `vol`)
+
+### Removed
+
+- Removed fake/non-existent GitHub repositories (phishbot, phishcatch, phishdetect, phishmonger, phishstats, phishviz, phishwatch, phishx, phishy, phishz)
+- Removed deprecated `crackmapexec` (replaced by `netexec`)
+- Removed deprecated `volatility` v2 references (replaced by `volatility3`)
 
 ## [1.2.0] - 2024-04-28
 
