@@ -11,6 +11,8 @@ platform/**/venv/
 .idea/
 .vscode/
 node_modules/
+docs-site/.vitepress/dist/
+docs-site/.vitepress/cache/
 platform/desktop/dist/
 platform/desktop/src-tauri/target/
 *.log
