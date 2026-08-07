@@ -4,7 +4,7 @@ Thanks for using **CyberSec OS**. Use this guide to get help the right way.
 
 ## Before you ask
 
-1. Read the [README](README.md) quick start and [responsible-use](platform/docs/responsible-use.md) policy.
+1. Read the [Getting Started](https://github.com/whitehathackerpr/cybersec-tools-installer/wiki/Getting-Started) guide and [Responsible Use](https://github.com/whitehathackerpr/cybersec-tools-installer/wiki/Responsible-Use) policy (in-repo: [README](README.md), [responsible-use.md](platform/docs/responsible-use.md)).
 2. Run `cybersec doctor` and include its output (redact secrets).
 3. Search [existing issues](https://github.com/whitehathackerpr/cybersec-tools-installer/issues).
 
@@ -12,13 +12,14 @@ Thanks for using **CyberSec OS**. Use this guide to get help the right way.
 
 | Topic | Where |
 |---|---|
-| How do I install / run the CLI? | [README](README.md), [workflows](platform/docs/workflows.md) |
-| Custom / first-party tools | [custom-tools.md](platform/docs/custom-tools.md) |
-| Signing / trust | [signing.md](platform/docs/signing.md), [SECURITY.md](SECURITY.md) |
+| How do I install / run the CLI? | [Wiki: Getting Started](https://github.com/whitehathackerpr/cybersec-tools-installer/wiki/Getting-Started), [Wiki: Workflows](https://github.com/whitehathackerpr/cybersec-tools-installer/wiki/Workflows) |
+| Custom / first-party tools | [Wiki: Custom Tools](https://github.com/whitehathackerpr/cybersec-tools-installer/wiki/Custom-Tools) |
+| Signing / trust | [Wiki: Signing](https://github.com/whitehathackerpr/cybersec-tools-installer/wiki/Signing), [Wiki: Security](https://github.com/whitehathackerpr/cybersec-tools-installer/wiki/Security) |
+| Full documentation | [GitHub Wiki](https://github.com/whitehathackerpr/cybersec-tools-installer/wiki) |
 | Bugs or feature requests | GitHub Issues (use the templates) |
 | Security vulnerabilities in CyberSec OS | [SECURITY.md](SECURITY.md) — **private** advisory preferred |
-| Contributing code | [CONTRIBUTING.md](CONTRIBUTING.md) |
-| Community behavior | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) |
+| Contributing code | [Wiki: Contributing](https://github.com/whitehathackerpr/cybersec-tools-installer/wiki/Contributing) |
+| Community behavior | [Wiki: Code of Conduct](https://github.com/whitehathackerpr/cybersec-tools-installer/wiki/Code-of-Conduct) |
 
 ## What we will not help with
 

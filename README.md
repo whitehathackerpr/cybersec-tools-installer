@@ -160,20 +160,25 @@ Community standards: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) · [CONTRIBUTING.m
 
 ## Documentation
 
-- [Architecture](platform/docs/architecture.md)
-- [Custom tools](platform/docs/custom-tools.md)
-- [Responsible use](platform/docs/responsible-use.md)
-- [Comparison vs Kali / PTF / Katoolin](platform/docs/comparison.md)
-- [Migration](platform/docs/migration.md)
-- [Plugin guide](platform/docs/plugin-guide.md)
-- [Workflows](platform/docs/workflows.md)
-- [Signing](platform/docs/signing.md)
-- [Docker](platform/docs/docker.md)
-- [Contributing](CONTRIBUTING.md)
-- [Code of Conduct](CODE_OF_CONDUCT.md)
-- [Support](SUPPORT.md)
-- [Governance](GOVERNANCE.md)
-- [Security](SECURITY.md)
+Full guides: **[GitHub Wiki](https://github.com/whitehathackerpr/cybersec-tools-installer/wiki)**
+
+| Topic | Wiki | In-repo source |
+|---|---|---|
+| Getting started | [Getting Started](https://github.com/whitehathackerpr/cybersec-tools-installer/wiki/Getting-Started) | [README](README.md) |
+| Architecture | [Architecture](https://github.com/whitehathackerpr/cybersec-tools-installer/wiki/Architecture) | [platform/docs/architecture.md](platform/docs/architecture.md) |
+| Custom tools | [Custom Tools](https://github.com/whitehathackerpr/cybersec-tools-installer/wiki/Custom-Tools) | [platform/docs/custom-tools.md](platform/docs/custom-tools.md) |
+| Responsible use | [Responsible Use](https://github.com/whitehathackerpr/cybersec-tools-installer/wiki/Responsible-Use) | [platform/docs/responsible-use.md](platform/docs/responsible-use.md) |
+| Comparison | [Comparison](https://github.com/whitehathackerpr/cybersec-tools-installer/wiki/Comparison) | [platform/docs/comparison.md](platform/docs/comparison.md) |
+| Migration | [Migration](https://github.com/whitehathackerpr/cybersec-tools-installer/wiki/Migration) | [platform/docs/migration.md](platform/docs/migration.md) |
+| Plugin guide | [Plugin Guide](https://github.com/whitehathackerpr/cybersec-tools-installer/wiki/Plugin-Guide) | [platform/docs/plugin-guide.md](platform/docs/plugin-guide.md) |
+| Workflows | [Workflows](https://github.com/whitehathackerpr/cybersec-tools-installer/wiki/Workflows) | [platform/docs/workflows.md](platform/docs/workflows.md) |
+| Signing | [Signing](https://github.com/whitehathackerpr/cybersec-tools-installer/wiki/Signing) | [platform/docs/signing.md](platform/docs/signing.md) |
+| Docker | [Docker](https://github.com/whitehathackerpr/cybersec-tools-installer/wiki/Docker) | [platform/docs/docker.md](platform/docs/docker.md) |
+| Contributing | [Contributing](https://github.com/whitehathackerpr/cybersec-tools-installer/wiki/Contributing) | [CONTRIBUTING.md](CONTRIBUTING.md) |
+| Code of Conduct | [Code of Conduct](https://github.com/whitehathackerpr/cybersec-tools-installer/wiki/Code-of-Conduct) | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) |
+| Support | [Support](https://github.com/whitehathackerpr/cybersec-tools-installer/wiki/Support) | [SUPPORT.md](SUPPORT.md) |
+| Governance | [Governance](https://github.com/whitehathackerpr/cybersec-tools-installer/wiki/Governance) | [GOVERNANCE.md](GOVERNANCE.md) |
+| Security | [Security](https://github.com/whitehathackerpr/cybersec-tools-installer/wiki/Security) | [SECURITY.md](SECURITY.md) |
 
 ## Legacy installer
 
