@@ -72,15 +72,20 @@ From a local clone:
 .\scripts\install-cybersec.ps1         # Windows
 ```
 
-Then:
+Then (Linux / macOS — reload PATH in this shell if needed):
 
 ```bash
+source ~/.bashrc    # bash — zsh: source ~/.zshrc
 cybersec doctor
 cybersec list
 cybersec install --profile daily
 cybersec launch cybersec-recon -- --help
 cybersec workflow run recon-basic --var target=example.com --dry-run
 ```
+
+Windows: open a **new** terminal so user PATH picks up the CLI, then run the same `cybersec doctor` / `list` / `install` commands.
+
+PATH details: [Getting Started](https://whitehathackerpr.github.io/cybersec-tools-installer/getting-started#path-notes).
 
 ### Trust defaults
 

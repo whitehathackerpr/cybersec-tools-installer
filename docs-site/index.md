@@ -23,10 +23,16 @@ curl -fsSL https://raw.githubusercontent.com/whitehathackerpr/cybersec-tools-ins
 irm https://raw.githubusercontent.com/whitehathackerpr/cybersec-tools-installer/main/scripts/install-cybersec.ps1 | iex
 ```
 
+Then open a **new** terminal on Windows, or on Linux/macOS reload PATH:
+
 ```bash
+source ~/.bashrc    # bash — zsh: source ~/.zshrc
 cybersec doctor
+cybersec list
 cybersec install --profile daily
 ```
+
+More: [Getting Started — PATH notes](/getting-started#path-notes).
 
 </div>
 

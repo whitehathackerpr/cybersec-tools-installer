@@ -43,7 +43,10 @@ cybersec doctor
 
 ## First session checklist
 
+Reload PATH if this shell still cannot find `cybersec` (`source ~/.bashrc`, or open a new shell / new terminal on Windows). Then:
+
 ```bash
+source ~/.bashrc                       # bash — zsh: source ~/.zshrc (skip if already on PATH)
 cybersec doctor                        # runtimes, package managers, trust
 cybersec list                          # catalog visibility
 cybersec profiles                      # curated packs

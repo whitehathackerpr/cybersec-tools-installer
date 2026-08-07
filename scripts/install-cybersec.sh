@@ -256,15 +256,13 @@ main() {
   echo -e "Offensive tools require: cybersec launch <tool> --i-am-authorized"
   echo -e "See platform/docs/responsible-use.md"
   echo ""
-  echo -e "If ${BOLD}cybersec${NC} is not found in this shell, reload PATH then retry:"
-  echo -e "  ${BOLD}source ~/.bashrc${NC}   # bash — or: source ~/.zshrc"
-  echo -e "  ${BOLD}cybersec doctor${NC}"
-  echo ""
-  echo -e "Open a new shell (or source your rc file), then try:"
+  echo -e "Next (reload PATH in this shell if ${BOLD}cybersec${NC} is not found):"
+  echo -e "  ${BOLD}source ~/.bashrc${NC}   # bash — zsh: source ~/.zshrc"
   echo -e "  ${BOLD}cybersec doctor${NC}"
   echo -e "  ${BOLD}cybersec list${NC}"
   echo -e "  ${BOLD}cybersec install --tool cybersec-recon${NC}"
   echo -e "  ${BOLD}cybersec launch cybersec-recon -- --help${NC}"
+  echo -e "Or open a new shell. Full path: ${BOLD}${BIN_DIR}/cybersec${NC}"
   echo ""
 }
 
