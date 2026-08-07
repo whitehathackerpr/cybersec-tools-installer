@@ -629,29 +629,15 @@ html.dark .home-hero__btn--primary:hover {
 
 /* Path command list */
 .path-list {
-  list-style: none !important;
+  display: flex;
+  flex-direction: column;
   margin: 1rem 0 1.5rem;
-  padding: 0 !important;
+  padding: 0;
   border: 1px solid var(--cs-border-soft);
   background: var(--cs-surface-term);
 }
 
-.path-list li {
-  list-style: none !important;
-  margin: 0;
-  padding: 0;
-  border-bottom: 1px solid var(--cs-border-soft);
-}
-
-.path-list li::marker {
-  content: '';
-}
-
-.path-list li:last-child {
-  border-bottom: none;
-}
-
-.path-list a {
+.path-list > a {
   display: grid;
   grid-template-columns: minmax(7.5rem, 9rem) 1fr;
   gap: 0.75rem 1.25rem;
@@ -662,10 +648,15 @@ html.dark .home-hero__btn--primary:hover {
   text-decoration: none !important;
   background-image: none !important;
   color: var(--vp-c-text-1) !important;
+  border-bottom: 1px solid var(--cs-border-soft);
   transition: background-color 0.18s ease, color 0.18s ease;
 }
 
-.path-list a::before {
+.path-list > a:last-child {
+  border-bottom: none;
+}
+
+.path-list > a::before {
   content: '›';
   position: absolute;
   left: 0.7rem;
@@ -673,19 +664,19 @@ html.dark .home-hero__btn--primary:hover {
   transition: color 0.18s ease, transform 0.18s ease;
 }
 
-.path-list a:hover,
-.path-list a:focus-visible {
+.path-list > a:hover,
+.path-list > a:focus-visible {
   background: var(--vp-c-brand-soft);
-  color: var(--cs-accent);
+  color: var(--cs-accent) !important;
 }
 
-.path-list a:hover::before,
-.path-list a:focus-visible::before {
+.path-list > a:hover::before,
+.path-list > a:focus-visible::before {
   color: var(--cs-accent);
   transform: translateX(2px);
 }
 
-.path-list a:focus-visible {
+.path-list > a:focus-visible {
   outline: none;
   box-shadow: inset var(--cs-focus-ring);
 }
@@ -701,8 +692,8 @@ html.dark .home-hero__btn--primary:hover {
   font-size: 0.88rem;
 }
 
-.path-list a:hover .path-list__dest,
-.path-list a:focus-visible .path-list__dest {
+.path-list > a:hover .path-list__dest,
+.path-list > a:focus-visible .path-list__dest {
   color: inherit;
 }
 
