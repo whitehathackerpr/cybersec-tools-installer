@@ -8,7 +8,6 @@ use argon2::Argon2;
 use flate2::read::GzDecoder;
 use flate2::write::GzEncoder;
 use flate2::Compression;
-use rand::RngCore;
 use serde::{Deserialize, Serialize};
 use zeroize::Zeroize;
 
@@ -91,14 +90,15 @@ fn tar_gz_bytes(items: &[(PathBuf, String)]) -> Result<Vec<u8>> {
 fn encrypt(password: &str, plaintext: &[u8]) -> Result<Vec<u8>> {
     let mut salt = [0u8; SALT_LEN];
     let mut nonce_bytes = [0u8; NONCE_LEN];
-    rand::thread_rng().fill_bytes(&mut salt);
-    rand::thread_rng().fill_bytes(&mut nonce_bytes);
+    rand::fill(&mut salt);
+    rand::fill(&mut nonce_bytes);
     let mut key = derive_key(password, &salt)?;
     let cipher = Aes256Gcm::new_from_slice(&key).map_err(|e| Error::msg(e.to_string()))?;
     key.zeroize();
-    let nonce = Nonce::from_slice(&nonce_bytes);
+    let nonce = Nonce::try_from(nonce_bytes.as_slice())
+        .map_err(|_| Error::msg("invalid nonce length"))?;
     let ciphertext = cipher
-        .encrypt(nonce, plaintext)
+        .encrypt(&nonce, plaintext)
         .map_err(|e| Error::msg(format!("encrypt failed: {e}")))?;
 
     let mut out = Vec::with_capacity(MAGIC.len() + SALT_LEN + NONCE_LEN + ciphertext.len());
@@ -122,9 +122,10 @@ fn decrypt(password: &str, blob: &[u8]) -> Result<Vec<u8>> {
     let mut key = derive_key(password, salt)?;
     let cipher = Aes256Gcm::new_from_slice(&key).map_err(|e| Error::msg(e.to_string()))?;
     key.zeroize();
-    let nonce = Nonce::from_slice(nonce_bytes);
+    let nonce = Nonce::try_from(nonce_bytes)
+        .map_err(|_| Error::msg("invalid nonce length"))?;
     cipher
-        .decrypt(nonce, ciphertext)
+        .decrypt(&nonce, ciphertext)
         .map_err(|_| Error::msg("decrypt failed — wrong password or corrupt backup"))
 }
 
