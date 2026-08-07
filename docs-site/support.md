@@ -7,6 +7,7 @@ Thanks for using **CyberSec OS**. Use this guide to get help the right way.
 1. Read the [Getting Started](/getting-started) guide and [Responsible Use](/responsible-use) policy.
 2. Run `cybersec doctor` and include its output (redact secrets).
 3. Search [existing issues](https://github.com/whitehathackerpr/cybersec-tools-installer/issues).
+4. If install finishes but you get `cybersec: command not found`, reload PATH: `source ~/.bashrc` (zsh: `source ~/.zshrc`), or open a new shell — see [Getting Started — PATH notes](/getting-started#path-notes).
 
 ## Where to get help
 

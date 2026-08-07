@@ -8,6 +8,17 @@ No. CyberSec OS keeps your host OS and manages curated plugins with ownership tr
 
 Platform bootstrap does not require sudo/admin. Individual catalog tools may need elevated package managers depending on the adapter.
 
+## Install succeeded but `cybersec: command not found`?
+
+PATH was updated in your rc file, but the current shell has not loaded it yet:
+
+```bash
+source ~/.bashrc
+cybersec doctor
+```
+
+On zsh use `source ~/.zshrc`, or open a new shell. Details: [Getting Started — PATH notes](/getting-started#path-notes).
+
 ## Where is data stored?
 
 SQLite and managed state under the OS data directory:

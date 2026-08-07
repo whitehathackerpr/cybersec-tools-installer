@@ -8,6 +8,7 @@ Thanks for using **CyberSec OS**. Use this guide to get help the right way.
 2. Run `cybersec doctor` and include its output (redact secrets).
 3. Search [existing issues](https://github.com/whitehathackerpr/cybersec-tools-installer/issues).
 4. If the one-command installer fails on a rebuild (diverged `~/.cybersec-os/src`), reset the managed checkout then re-run: `git -C ~/.cybersec-os/src fetch origin && git -C ~/.cybersec-os/src reset --hard origin/main` — or wipe with `rm -rf ~/.cybersec-os/src` and install again.
+5. If install finishes but you get `cybersec: command not found`, reload PATH in that shell: `source ~/.bashrc` (zsh: `source ~/.zshrc`), or open a new shell — then run `cybersec doctor`.
 
 ## Where to get help
 

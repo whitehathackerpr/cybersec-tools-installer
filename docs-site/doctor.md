@@ -33,7 +33,15 @@ cybersec list
 <details>
 <summary>cybersec not found</summary>
 
-Re-run the bootstrap script and open a new shell so PATH picks up platform `bin/` shims. See [Getting Started](/getting-started).
+The binary is usually at `~/.local/bin/cybersec`, but the current shell may not have reloaded PATH yet. In the same terminal after install:
+
+```bash
+source ~/.bashrc    # bash
+# source ~/.zshrc   # zsh
+cybersec doctor
+```
+
+Or open a new shell. Full path: `~/.local/bin/cybersec doctor`. See [Getting Started](/getting-started#path-notes).
 
 </details>
 

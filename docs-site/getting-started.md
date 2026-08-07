@@ -27,8 +27,18 @@ irm https://raw.githubusercontent.com/whitehathackerpr/cybersec-tools-installer/
 
 ### PATH notes
 
-- Platform shims live under the OS data dir `bin/` (not always `/usr/local/bin`).
-- Re-open the shell after install if `cybersec` is not found.
+- The CLI lands in `~/.local/bin/cybersec` (Linux/macOS). The installer appends that directory to your shell rc (`~/.bashrc`, `~/.zshrc`, or `~/.profile`).
+- **If you see `cybersec: command not found` in the same session** after a successful install, reload PATH:
+
+```bash
+source ~/.bashrc
+# zsh: source ~/.zshrc
+# or open a new shell
+cybersec doctor
+```
+
+- Full path always works: `~/.local/bin/cybersec doctor`
+- Platform tool shims live under the OS data dir `bin/` (not always `/usr/local/bin`).
 - Windows: prefer PowerShell or Terminal; legacy Bash needs Git Bash/WSL via `cybersec legacy -- help`.
 
 ## First session checklist
