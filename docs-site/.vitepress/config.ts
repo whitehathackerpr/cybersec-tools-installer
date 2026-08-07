@@ -8,6 +8,7 @@ export default defineConfig({
   base: siteBase,
   cleanUrls: true,
   ignoreDeadLinks: true,
+  appearance: true,
   head: [
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
@@ -18,7 +19,8 @@ export default defineConfig({
         href: 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap',
       },
     ],
-    ['meta', { name: 'theme-color', content: '#0b1210' }],
+    ['meta', { name: 'theme-color', content: '#f4faf6', media: '(prefers-color-scheme: light)' }],
+    ['meta', { name: 'theme-color', content: '#0b1210', media: '(prefers-color-scheme: dark)' }],
   ],
   themeConfig: {
     logo: undefined,
