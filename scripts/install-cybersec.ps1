@@ -8,6 +8,7 @@
 #
 # Env overrides:
 #   $env:CYBERSEC_REPO_URL, $env:CYBERSEC_BRANCH, $env:CYBERSEC_HOME, $env:CYBERSEC_BIN_DIR
+#   $env:CYBERSEC_KEEP_LOCAL = "1" to abort instead of resetting a diverged managed checkout
 
 [CmdletBinding()]
 param(
@@ -18,6 +19,7 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+$KeepLocal = if ($env:CYBERSEC_KEEP_LOCAL) { $env:CYBERSEC_KEEP_LOCAL } else { "0" }
 
 function Write-Info($msg) { Write-Host "[*] $msg" -ForegroundColor Cyan }
 function Write-Ok($msg)   { Write-Host "[+] $msg" -ForegroundColor Green }
@@ -103,11 +105,39 @@ function Fetch-OrUpdateRepo([string]$src) {
         Write-Info "Updating existing checkout at $src..."
         Push-Location $src
         try {
-            git fetch --depth 1 origin $Branch 2>$null
-            git checkout $Branch 2>$null
-            git pull --ff-only origin $Branch 2>$null
-        } catch {
-            Write-Warn "Could not fast-forward; using current tree"
+            $prevEap = $ErrorActionPreference
+            $ErrorActionPreference = "Continue"
+            try {
+                git fetch --depth 1 origin $Branch 2>$null
+                if ($LASTEXITCODE -ne 0) {
+                    git fetch origin $Branch
+                    if ($LASTEXITCODE -ne 0) {
+                        Write-Fail "Failed to fetch origin/$Branch"
+                    }
+                }
+                git checkout $Branch 2>$null
+                git pull --ff-only origin $Branch 2>$null
+                $pulled = ($LASTEXITCODE -eq 0)
+            } finally {
+                $ErrorActionPreference = $prevEap
+            }
+            if (-not $pulled) {
+                if ($KeepLocal -eq "1") {
+                    Write-Fail @"
+Could not fast-forward $src (diverged or dirty). Refusing to reset because CYBERSEC_KEEP_LOCAL=1.
+Recover with:
+  git -C $src fetch origin; git -C $src reset --hard origin/$Branch
+or:
+  Remove-Item -Recurse -Force $src
+then re-run the installer (unset CYBERSEC_KEEP_LOCAL to auto-reset).
+"@
+                }
+                Write-Warn "Could not fast-forward; resetting managed checkout to origin/$Branch"
+                git reset --hard "origin/$Branch"
+                if ($LASTEXITCODE -ne 0) {
+                    Write-Fail "Failed to reset $src to origin/$Branch"
+                }
+            }
         } finally {
             Pop-Location
         }

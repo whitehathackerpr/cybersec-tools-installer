@@ -7,6 +7,7 @@ Thanks for using **CyberSec OS**. Use this guide to get help the right way.
 1. Read [Getting Started](https://whitehathackerpr.github.io/cybersec-tools-installer/getting-started) and [Responsible Use](https://whitehathackerpr.github.io/cybersec-tools-installer/responsible-use) (Wiki mirrors: [Getting Started](https://github.com/whitehathackerpr/cybersec-tools-installer/wiki/Getting-Started), [Responsible Use](https://github.com/whitehathackerpr/cybersec-tools-installer/wiki/Responsible-Use)).
 2. Run `cybersec doctor` and include its output (redact secrets).
 3. Search [existing issues](https://github.com/whitehathackerpr/cybersec-tools-installer/issues).
+4. If the one-command installer fails on a rebuild (diverged `~/.cybersec-os/src`), reset the managed checkout then re-run: `git -C ~/.cybersec-os/src fetch origin && git -C ~/.cybersec-os/src reset --hard origin/main` — or wipe with `rm -rf ~/.cybersec-os/src` and install again.
 
 ## Where to get help
 
