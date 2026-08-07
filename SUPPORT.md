@@ -4,7 +4,7 @@ Thanks for using **CyberSec OS**. Use this guide to get help the right way.
 
 ## Before you ask
 
-1. Read the [Getting Started](https://github.com/whitehathackerpr/cybersec-tools-installer/wiki/Getting-Started) guide and [Responsible Use](https://github.com/whitehathackerpr/cybersec-tools-installer/wiki/Responsible-Use) policy (in-repo: [README](README.md), [responsible-use.md](platform/docs/responsible-use.md)).
+1. Read [Getting Started](https://whitehathackerpr.github.io/cybersec-tools-installer/getting-started) and [Responsible Use](https://whitehathackerpr.github.io/cybersec-tools-installer/responsible-use) (Wiki mirrors: [Getting Started](https://github.com/whitehathackerpr/cybersec-tools-installer/wiki/Getting-Started), [Responsible Use](https://github.com/whitehathackerpr/cybersec-tools-installer/wiki/Responsible-Use)).
 2. Run `cybersec doctor` and include its output (redact secrets).
 3. Search [existing issues](https://github.com/whitehathackerpr/cybersec-tools-installer/issues).
 
@@ -12,14 +12,14 @@ Thanks for using **CyberSec OS**. Use this guide to get help the right way.
 
 | Topic | Where |
 |---|---|
-| How do I install / run the CLI? | [Wiki: Getting Started](https://github.com/whitehathackerpr/cybersec-tools-installer/wiki/Getting-Started), [Wiki: Workflows](https://github.com/whitehathackerpr/cybersec-tools-installer/wiki/Workflows) |
-| Custom / first-party tools | [Wiki: Custom Tools](https://github.com/whitehathackerpr/cybersec-tools-installer/wiki/Custom-Tools) |
-| Signing / trust | [Wiki: Signing](https://github.com/whitehathackerpr/cybersec-tools-installer/wiki/Signing), [Wiki: Security](https://github.com/whitehathackerpr/cybersec-tools-installer/wiki/Security) |
-| Full documentation | [GitHub Wiki](https://github.com/whitehathackerpr/cybersec-tools-installer/wiki) |
+| How do I install / run the CLI? | [Docs: Getting Started](https://whitehathackerpr.github.io/cybersec-tools-installer/getting-started), [Docs: Workflows](https://whitehathackerpr.github.io/cybersec-tools-installer/workflows) |
+| Custom / first-party tools | [Docs: Custom Tools](https://whitehathackerpr.github.io/cybersec-tools-installer/custom-tools) |
+| Signing / trust | [Docs: Signing](https://whitehathackerpr.github.io/cybersec-tools-installer/signing), [Docs: Security](https://whitehathackerpr.github.io/cybersec-tools-installer/security) |
+| Full documentation | [Docs site](https://whitehathackerpr.github.io/cybersec-tools-installer/) · [GitHub Wiki](https://github.com/whitehathackerpr/cybersec-tools-installer/wiki) |
 | Bugs or feature requests | GitHub Issues (use the templates) |
 | Security vulnerabilities in CyberSec OS | [SECURITY.md](SECURITY.md) — **private** advisory preferred |
-| Contributing code | [Wiki: Contributing](https://github.com/whitehathackerpr/cybersec-tools-installer/wiki/Contributing) |
-| Community behavior | [Wiki: Code of Conduct](https://github.com/whitehathackerpr/cybersec-tools-installer/wiki/Code-of-Conduct) |
+| Contributing code | [Docs: Contributing](https://whitehathackerpr.github.io/cybersec-tools-installer/contributing) |
+| Community behavior | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) |
 
 ## What we will not help with
 

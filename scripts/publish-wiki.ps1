@@ -7,7 +7,7 @@
 #   .\scripts\publish-wiki.ps1 -WikiDir "..\cybersec-tools-installer.wiki"
 
 param(
-  [string]$WikiDir = (Join-Path (Split-Path $PSScriptRoot -Parent) "cybersec-tools-installer.wiki")
+  [string]$WikiDir = (Join-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) "cybersec-tools-installer.wiki")
 )
 
 $ErrorActionPreference = "Stop"
