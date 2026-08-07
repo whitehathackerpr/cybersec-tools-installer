@@ -1,5 +1,6 @@
 import DefaultTheme from 'vitepress/theme'
 import './custom.css'
+import HomeHero from './components/HomeHero.vue'
 import { nextTick, onMounted, watch } from 'vue'
 import { useRoute } from 'vitepress'
 import type { EnhanceAppContext } from 'vitepress'
@@ -25,17 +26,29 @@ function bindReveals() {
   nodes.forEach((n) => io.observe(n))
 }
 
+function syncPageAttr(path: string) {
+  const normalized = path.replace(/\/$/, '') || '/'
+  const isHome = normalized === '/' || normalized.endsWith('/cybersec-tools-installer')
+  document.documentElement.dataset.page = isHome ? 'home' : 'docs'
+}
+
 export default {
   extends: DefaultTheme,
   setup() {
     const route = useRoute()
     onMounted(() => {
+      syncPageAttr(route.path)
       bindReveals()
     })
     watch(
       () => route.path,
-      () => nextTick(() => bindReveals()),
+      (path) => {
+        syncPageAttr(path)
+        nextTick(() => bindReveals())
+      },
     )
   },
-  enhanceApp(_ctx: EnhanceAppContext) {},
+  enhanceApp({ app }: EnhanceAppContext) {
+    app.component('HomeHero', HomeHero)
+  },
 }

@@ -2,21 +2,14 @@
 layout: home
 ---
 
-<div class="hero-brand">CyberSec OS</div>
+<HomeHero />
 
-<p class="hero-lead">
-  Authorized operator toolkit — install, update, launch, and orchestrate security tools on Linux, macOS, and Windows. Not another Kali installer.
-</p>
-
-<div class="hero-actions">
-  <a class="primary" href="./getting-started">Get started</a>
-  <a href="./responsible-use">Responsible use</a>
-  <a href="https://github.com/whitehathackerpr/cybersec-tools-installer/wiki">GitHub Wiki</a>
-</div>
-
-<div class="reveal" style="margin-top: 3rem">
+<div class="reveal home-section">
 
 ## Install
+
+<div class="term-panel">
+<div class="term-panel__bar"><span class="term-panel__dot"></span><span class="term-panel__dot"></span><span class="term-panel__dot"></span><span class="term-panel__title">bootstrap</span></div>
 
 **Linux / macOS**
 
@@ -37,7 +30,9 @@ cybersec install --profile daily
 
 </div>
 
-<div class="reveal">
+</div>
+
+<div class="reveal home-section">
 
 ## Platform map
 
@@ -54,9 +49,9 @@ flowchart LR
 
 </div>
 
-<div class="reveal">
+<div class="reveal home-section">
 
-## Where to go next
+## Paths
 
 | Path | Guide |
 |---|---|
