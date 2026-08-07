@@ -470,7 +470,7 @@ button.copy {
   line-height: 0.95;
   letter-spacing: 0.02em;
   margin: 0 0 1rem;
-  color: var(--vp-c-text-1);
+  color: var(--vp-c-text-1) !important;
   animation: heroIn 0.7s ease-out 0.06s both;
 }
 
@@ -538,13 +538,14 @@ button.copy {
   padding: 0.7rem 1.25rem;
   border: 1px solid var(--cs-border-strong);
   border-radius: 0;
-  color: var(--cs-btn-secondary-fg);
+  color: var(--cs-btn-secondary-fg) !important;
   background: var(--cs-btn-secondary-bg);
   font-family: var(--vp-font-family-mono);
   font-size: 0.88rem;
   font-weight: 600;
   letter-spacing: 0.02em;
   text-decoration: none !important;
+  background-image: none !important;
   box-shadow: none;
   transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease,
     transform 0.18s ease, box-shadow 0.18s ease;
@@ -553,7 +554,7 @@ button.copy {
 .home-hero__btn:hover {
   background: var(--vp-c-brand-soft);
   border-color: var(--cs-accent);
-  color: var(--cs-accent);
+  color: var(--cs-accent) !important;
   transform: translateY(-1px);
 }
 
@@ -568,7 +569,7 @@ button.copy {
 
 .home-hero__btn--primary {
   background: var(--cs-btn-primary-bg);
-  color: var(--cs-btn-primary-fg);
+  color: var(--cs-btn-primary-fg) !important;
   border-color: var(--cs-btn-primary-bg);
   box-shadow: var(--cs-btn-inset), var(--cs-btn-shadow);
 }
@@ -576,7 +577,7 @@ button.copy {
 .home-hero__btn--primary:hover {
   background: var(--cs-btn-primary-bg-hover);
   border-color: var(--cs-btn-primary-bg-hover);
-  color: var(--cs-btn-primary-fg);
+  color: var(--cs-btn-primary-fg) !important;
   box-shadow: var(--cs-btn-inset), 0 12px 28px rgba(12, 99, 60, 0.2);
 }
 
@@ -592,8 +593,9 @@ html.dark .home-hero__btn--primary:hover {
 .home-hero__text-link {
   font-family: var(--vp-font-family-mono);
   font-size: 0.88rem;
-  color: var(--vp-c-text-2);
+  color: var(--vp-c-text-2) !important;
   text-decoration: none !important;
+  background-image: none !important;
   border-bottom: 1px solid transparent;
   padding: 0.25rem 0;
   transition: color 0.18s ease, border-color 0.18s ease;
@@ -601,7 +603,7 @@ html.dark .home-hero__btn--primary:hover {
 
 .home-hero__text-link:hover,
 .home-hero__text-link:focus-visible {
-  color: var(--cs-accent);
+  color: var(--cs-accent) !important;
   border-bottom-color: var(--cs-accent);
 }
 
@@ -627,16 +629,22 @@ html.dark .home-hero__btn--primary:hover {
 
 /* Path command list */
 .path-list {
-  list-style: none;
+  list-style: none !important;
   margin: 1rem 0 1.5rem;
-  padding: 0;
+  padding: 0 !important;
   border: 1px solid var(--cs-border-soft);
   background: var(--cs-surface-term);
 }
 
 .path-list li {
+  list-style: none !important;
   margin: 0;
+  padding: 0;
   border-bottom: 1px solid var(--cs-border-soft);
+}
+
+.path-list li::marker {
+  content: '';
 }
 
 .path-list li:last-child {
@@ -653,7 +661,7 @@ html.dark .home-hero__btn--primary:hover {
   font-family: var(--vp-font-family-mono);
   text-decoration: none !important;
   background-image: none !important;
-  color: var(--vp-c-text-1);
+  color: var(--vp-c-text-1) !important;
   transition: background-color 0.18s ease, color 0.18s ease;
 }
 
