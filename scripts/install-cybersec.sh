@@ -13,6 +13,7 @@
 #   CYBERSEC_HOME       Source checkout dir (default: ~/.cybersec-os/src)
 #   CYBERSEC_BIN_DIR    Where to place the binary (default: ~/.local/bin)
 #   CYBERSEC_SKIP_PATH  Set to 1 to skip shell PATH updates
+#   CYBERSEC_KEEP_LOCAL Set to 1 to abort instead of resetting a diverged managed checkout
 
 set -euo pipefail
 
@@ -21,6 +22,7 @@ BRANCH="${CYBERSEC_BRANCH:-main}"
 INSTALL_HOME="${CYBERSEC_HOME:-${HOME}/.cybersec-os/src}"
 BIN_DIR="${CYBERSEC_BIN_DIR:-${HOME}/.local/bin}"
 SKIP_PATH="${CYBERSEC_SKIP_PATH:-0}"
+KEEP_LOCAL="${CYBERSEC_KEEP_LOCAL:-0}"
 
 RED='\033[0;31m'
 GREEN='\033[0;32m'
@@ -119,7 +121,18 @@ fetch_or_update_repo() {
     info "Updating existing checkout at ${src}..."
     git -C "$src" fetch --depth 1 origin "$BRANCH" 2>/dev/null || git -C "$src" fetch origin "$BRANCH"
     git -C "$src" checkout "$BRANCH" 2>/dev/null || true
-    git -C "$src" pull --ff-only origin "$BRANCH" 2>/dev/null || warn "Could not fast-forward; using current tree"
+    if ! git -C "$src" pull --ff-only origin "$BRANCH" 2>/dev/null; then
+      if [[ "$KEEP_LOCAL" == "1" ]]; then
+        fail "Could not fast-forward ${src} (diverged or dirty). Refusing to reset because CYBERSEC_KEEP_LOCAL=1.
+Recover with:
+  git -C ${src} fetch origin && git -C ${src} reset --hard origin/${BRANCH}
+or:
+  rm -rf ${src}
+then re-run the installer (unset CYBERSEC_KEEP_LOCAL to auto-reset)."
+      fi
+      warn "Could not fast-forward; resetting managed checkout to origin/${BRANCH}"
+      git -C "$src" reset --hard "origin/${BRANCH}"
+    fi
   else
     info "Cloning CyberSec OS into ${src}..."
     mkdir -p "$(dirname "$src")"
