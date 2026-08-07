@@ -17,8 +17,16 @@ import { withBase } from 'vitepress'
       Install, update, launch, and orchestrate tools on Linux, macOS, and Windows. Not another Kali installer.
     </p>
     <div class="home-hero__actions">
-      <a class="home-hero__btn home-hero__btn--primary" :href="withBase('/getting-started')">Get started</a>
-      <a class="home-hero__btn" :href="withBase('/responsible-use')">Responsible use</a>
+      <a class="home-hero__btn home-hero__btn--primary" :href="withBase('/getting-started')">
+        <span class="home-hero__btn-label">Get started</span>
+      </a>
+      <a class="home-hero__btn home-hero__btn--secondary" :href="withBase('/responsible-use')">
+        <span class="home-hero__btn-label">Responsible use</span>
+      </a>
+      <a class="home-hero__text-link" :href="withBase('/cli')">CLI reference →</a>
     </div>
+    <p class="home-hero__session" aria-hidden="true">
+      linux · macos · windows · authorized
+    </p>
   </section>
 </template>

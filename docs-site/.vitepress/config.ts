@@ -26,11 +26,40 @@ export default defineConfig({
     logo: undefined,
     siteTitle: 'CyberSec OS',
     nav: [
-      { text: 'Start', link: '/getting-started' },
-      { text: 'CLI', link: '/cli' },
-      { text: 'Catalog', link: '/tool-catalog' },
+      { text: 'Docs', link: '/getting-started' },
+      {
+        text: 'Operate',
+        items: [
+          { text: 'Getting Started', link: '/getting-started' },
+          { text: 'Doctor', link: '/doctor' },
+          { text: 'CLI', link: '/cli' },
+          { text: 'Profiles', link: '/profiles' },
+          { text: 'Tool Catalog', link: '/tool-catalog' },
+          { text: 'Workflows', link: '/workflows' },
+          { text: 'Desktop', link: '/desktop' },
+          { text: 'Docker', link: '/docker' },
+          { text: 'FAQ', link: '/faq' },
+        ],
+      },
+      {
+        text: 'Build',
+        items: [
+          { text: 'Architecture', link: '/architecture' },
+          { text: 'Plugin Guide', link: '/plugin-guide' },
+          { text: 'Custom Tools', link: '/custom-tools' },
+          { text: 'Signing', link: '/signing' },
+          { text: 'Comparison', link: '/comparison' },
+        ],
+      },
+      {
+        text: 'Policy',
+        items: [
+          { text: 'Responsible Use', link: '/responsible-use' },
+          { text: 'Security', link: '/security' },
+          { text: 'Support', link: '/support' },
+        ],
+      },
       { text: 'Wiki', link: 'https://github.com/whitehathackerpr/cybersec-tools-installer/wiki' },
-      { text: 'GitHub', link: 'https://github.com/whitehathackerpr/cybersec-tools-installer' },
     ],
     sidebar: [
       {

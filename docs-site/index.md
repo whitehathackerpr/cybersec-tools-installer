@@ -59,13 +59,13 @@ flowchart LR
 
 ## Paths
 
-| Path | Guide |
-|---|---|
-| First hour | [Getting Started](./getting-started) · [Doctor](./doctor) |
-| Day-to-day | [CLI](./cli) · [Profiles](./profiles) · [Workflows](./workflows) |
-| Catalog | [Tool Catalog](./tool-catalog) |
-| Build plugins | [Architecture](./architecture) · [Plugin Guide](./plugin-guide) |
-| Policy | [Responsible Use](./responsible-use) |
+<ul class="path-list">
+  <li><a href="./getting-started"><span class="path-list__cmd">first-hour</span><span class="path-list__dest">Getting Started · Doctor</span></a></li>
+  <li><a href="./cli"><span class="path-list__cmd">day-to-day</span><span class="path-list__dest">CLI · Profiles · Workflows</span></a></li>
+  <li><a href="./tool-catalog"><span class="path-list__cmd">catalog</span><span class="path-list__dest">Tool Catalog</span></a></li>
+  <li><a href="./architecture"><span class="path-list__cmd">build</span><span class="path-list__dest">Architecture · Plugin Guide</span></a></li>
+  <li><a href="./responsible-use"><span class="path-list__cmd">policy</span><span class="path-list__dest">Responsible Use</span></a></li>
+</ul>
 
 Docs site = polished UI · [Wiki](https://github.com/whitehathackerpr/cybersec-tools-installer/wiki) = GitHub-native · `platform/docs` = specs.
 
